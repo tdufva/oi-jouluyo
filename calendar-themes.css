@@ -41,7 +41,12 @@
 
 .door-body { max-width: 68ch; margin: 1.5rem auto; font-size: 1rem; line-height: 1.8; overflow-wrap: anywhere; }
 .door-body .door-paragraph { margin: 0 0 1.2em; }
-.door-body a { text-underline-offset: .18em; }
+#book-modal .door-body a {
+  color: #134a46; text-decoration: underline; text-decoration-thickness: .09em;
+  text-underline-offset: .2em; text-decoration-skip-ink: auto;
+}
+#book-modal .door-body a:hover { text-decoration-thickness: .16em; }
+.door-body .door-quote { font-style: italic; font-weight: 600; }
 
 .door-close-bottom { margin-top: 1rem; min-height: 44px; padding: .55rem 1.1rem; color: #071e22; background: transparent; border: 1px solid currentColor; font: inherit; cursor: pointer; }
 .door-close-bottom:hover { background: #071e22; color: #fff0da; }

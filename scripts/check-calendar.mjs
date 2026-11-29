@@ -74,6 +74,19 @@ assert.ok(content.formatInline('[recension](https://example.com/review?a=1&b=2)'
 assert.ok(content.formatInline('<img src=x onerror=alert(1)>').startsWith('&lt;img'));
 assert.ok(!content.formatInline('[x](javascript:alert(1))').includes('<a '));
 assert.ok(!content.formatInline('[x](https://user:pass@example.com/)').includes('<a '));
+for (const quote of ['”Ljus & hopp”','“Ljus & hopp”','"Ljus & hopp"','«Ljus & hopp»']) {
+ const formatted=content.formatInline(quote);
+ assert.match(formatted,/^<em class="door-quote">/);
+ assert.ok(formatted.includes('Ljus &amp; hopp'));
+ assert.ok(formatted.endsWith('</em>'));
+}
+assert.equal(content.formatInline('Ett ensamt " citattecken'),'Ett ensamt &quot; citattecken');
+assert.equal(content.formatInline("Lundells ’idiot-talet’"),"Lundells ’idiot-talet’");
+assert.equal(content.formatInline('”Läs *Vardagar*”'),'<em class="door-quote">”Läs <em>Vardagar</em>”</em>');
+assert.ok(!content.formatInline('”<img src=x onerror=alert(1)>”').includes('<img'));
+const quotedLink=content.formatInline('”[Läs](https://example.com/?q=%22test%22)”');
+assert.ok(quotedLink.includes('<em class="door-quote">”<a href="https://example.com/?q=%22test%22"'));
+assert.ok(!quotedLink.includes('href=<em'));
 assert.equal(new URL(content.appleMusicEmbed(url,'sv')).searchParams.get('l'),'sv');
 assert.equal(new URL(content.appleMusic(url,'fi')).searchParams.get('l'),'fi');
 const first=JSON.parse(await readFile(new URL('luukut/01.json',root),'utf8'));
@@ -101,6 +114,17 @@ assert.ok(swedish.includes('https://www.aftonbladet.se/kultur/bokrecensioner/a/z
 assert.ok(swedish.includes('som ens påminner om jul bortputsat'));
 assert.ok(swedish.includes('class="door-body"'));
 assert.ok(swedish.includes('id="close-door">Stäng</button>'));
+assert.match(swedish,/<a [^>]+>Aftonbladet<\/a> i maj 2018/);
+assert.ok(!swedish.includes('(länk:'));
+assert.equal((swedish.match(/class="door-quote"/g)||[]).length,2);
+assert.match(swedish,/<section class="door-share" aria-labelledby="door-share-title">/);
+assert.match(swedish,/<section class="door-share-instagram"/);
+assert.ok(!swedish.includes('<details'));
+context.lang='fi'; context.renderDoorEntry(1,first);
+const finnish=nodes.get('modal-content').innerHTML;
+assert.match(finnish,/<a [^>]+>Aftonbladetissa<\/a> toukokuussa 2018/);
+assert.ok(!finnish.includes('(linkki:'));
+assert.equal((finnish.match(/class="door-quote"/g)||[]).length,2);
 console.log('Door 1 bilingual content, Swedish metadata/player locale and safe links/emphasis verified.');
 
 const pastedMedia=parseSubmission('Luukku: 1\nOtsikko: X\nKuvan linkki: [https://example.com/cover.jpg](https://example.com/cover.jpg)\nApple music linkki: <iframe src="[https://embed.music.apple.com/fi/album/a/123?i=456](https://embed.music.apple.com/fi/album/a/123?i=456)"></iframe>\nLuukun teksti: Y');

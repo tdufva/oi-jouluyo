@@ -26,7 +26,7 @@ const copy = {
     close: 'Sulje',
     applePlayer: 'Apple Music -soitin',
     musicSection: 'Musiikki',
-    share: 'Jaa linkki',
+    share: 'Jaa luukku',
     shareApp: 'Jaa sovelluksessa…',
     shareCopy: 'Kopioi linkki',
     shareEmail: 'Sähköposti',
@@ -68,7 +68,7 @@ const copy = {
     close: 'Stäng',
     applePlayer: 'Apple Music-spelare',
     musicSection: 'Musik',
-    share: 'Dela länk',
+    share: 'Dela luckan',
     shareApp: 'Dela i en app…',
     shareCopy: 'Kopiera länk',
     shareEmail: 'E-post',
@@ -339,10 +339,8 @@ function bindDoorSharing(day, title) {
   const story = $('door-share-story');
   const preview = $('door-share-story-preview');
   const art = new Image();
-  const instagram = story.closest('details');
-  instagram.addEventListener('toggle', () => {
-    if (instagram.open && !art.hasAttribute('src')) art.src = `assets/door-art/${doorContent.number(day)}.svg`;
-  });
+  // Reuse the already cached window illustration; create the large share image only on request.
+  art.src = `assets/door-art/${doorContent.number(day)}.svg`;
   story.onclick = () => {
     story.href = makeDoorStory(day, title, art);
     story.download = `${lang === 'sv' ? 'lucka' : 'luukku'}-${doorContent.number(day)}.png`;
@@ -398,33 +396,36 @@ function renderDoorEntry(day, entry) {
       <div id="video-player" class="video-player"><button id="play-video" type="button">${t.play}</button></div>
       <a href="https://www.youtube.com/watch?v=${video}&amp;hl=${lang}" target="_blank" rel="noopener noreferrer">${t.watch}</a>
     </section>` : ''}
-    <details class="door-share">
-      <summary>${t.share}</summary>
+    <section class="door-share" aria-labelledby="door-share-title">
+      <h3 id="door-share-title">${t.share}</h3>
       <div class="door-share-panel">
-        <input id="door-share-url" type="url" readonly aria-label="${t.shareLinkLabel}">
-        <div class="door-share-actions">
-          <button type="button" id="door-share-copy">${t.shareCopy}</button>
-          <button type="button" id="door-share-app" hidden>${t.shareApp}</button>
-          <a id="door-share-email">${t.shareEmail}</a>
-          <a id="door-share-whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-          <a id="door-share-facebook" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <div class="door-share-links">
+          <div class="door-share-actions">
+            <button type="button" id="door-share-copy">${t.shareCopy}</button>
+            <button type="button" id="door-share-app" hidden>${t.shareApp}</button>
+            <a id="door-share-email">${t.shareEmail}</a>
+            <a id="door-share-whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a id="door-share-facebook" target="_blank" rel="noopener noreferrer">Facebook</a>
+          </div>
+          <label class="door-share-address" for="door-share-url">${t.shareLinkLabel}</label>
+          <input id="door-share-url" type="url" readonly>
         </div>
-        <p id="door-share-status" role="status"></p>
-        <details class="door-share-instagram">
-          <summary>Instagram</summary>
-          <p>${t.storyHelp}</p>
+        <section class="door-share-instagram" aria-labelledby="door-share-instagram-title">
+          <h4 id="door-share-instagram-title">Instagram</h4>
           <div class="door-share-actions">
             <a id="door-share-story" href="#" download>${t.storyDownload}</a>
             <button type="button" id="door-share-event">${t.storyEvent}</button>
           </div>
+          <p>${t.storyHelp}</p>
           <textarea id="door-share-event-text" rows="4" aria-label="${t.storyEvent}" readonly hidden></textarea>
           <div id="door-share-story-preview" hidden>
             <p>${t.storySave}</p>
             <img alt="${t.storyImage}" width="180" height="320">
           </div>
-        </details>
+        </section>
       </div>
-    </details>
+      <p id="door-share-status" role="status"></p>
+    </section>
     <div class="modal-nav">
       <button id="prev" ${day === 1 ? 'disabled' : ''}>${t.previous}</button>
       <span>${day} / ${doorContent.total}</span>

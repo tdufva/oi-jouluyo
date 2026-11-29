@@ -57,19 +57,23 @@ const doorContent = (() => {
     return url.href;
   }
 
-  // A deliberately small inline format: links, italics and bold; raw HTML stays text.
+  // A deliberately small inline format; quoted prose is emphasized and raw HTML stays text.
   function formatInline(value) {
     const input = text(value);
     const escape = fragment => String(fragment).replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
-    const tokens = /\[([^\]\n]+)\]\(([^)\s]+)\)|\*\*([^*\n]+)\*\*|\*([^*\n]+)\*/g;
+    const tokens = /\[([^\]\n]+)\]\(([^)\s]+)\)|\*\*([^*\n]+)\*\*|\*([^*\n]+)\*|”([^”]+)”|“([^”]+)”|"([^"]+)"|«([^»]+)»/g;
     let result = '', end = 0;
     for (const match of input.matchAll(tokens)) {
       result += escape(input.slice(end, match.index));
       if (match[1] !== undefined) {
         const url = httpsUrl(match[2]);
         result += url ? '<a href="' + escape(url.href) + '" target="_blank" rel="noopener noreferrer">' + escape(match[1]) + '</a>' : escape(match[0]);
-      } else if (match[3] !== undefined) result += '<strong>' + escape(match[3]) + '</strong>';
-      else result += '<em>' + escape(match[4]) + '</em>';
+      } else if (match[3] !== undefined) result += '<strong>' + formatInline(match[3]) + '</strong>';
+      else if (match[4] !== undefined) result += '<em>' + formatInline(match[4]) + '</em>';
+      else {
+        const quoted = match.slice(5).find(part => part !== undefined);
+        result += '<em class="door-quote">' + escape(match[0][0]) + formatInline(quoted) + escape(match[0].at(-1)) + '</em>';
+      }
       end = match.index + match[0].length;
     }
     return result + escape(input.slice(end));
