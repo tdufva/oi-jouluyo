@@ -21,6 +21,9 @@ const copy = {
     play: 'Toista YouTube-video',
     watch: 'Avaa YouTubessa ↗',
     music: 'Kuuntele Apple Musicissa ↗',
+    book: 'Kirja',
+    applePlayer: 'Apple Music -soitin',
+    musicSection: 'Musiikki',
     share: 'Jaa linkki',
     shareApp: 'Jaa sovelluksessa…',
     shareCopy: 'Kopioi linkki',
@@ -58,6 +61,9 @@ const copy = {
     play: 'Spela YouTube-videon',
     watch: 'Öppna på YouTube ↗',
     music: 'Lyssna på Apple Music ↗',
+    book: 'Bok',
+    applePlayer: 'Apple Music-spelare',
+    musicSection: 'Musik',
     share: 'Dela länk',
     shareApp: 'Dela i en app…',
     shareCopy: 'Kopiera länk',
@@ -82,6 +88,30 @@ const editorPreview = query.get('esikatselu') === '1';
 $('preview-control').hidden = !editorPreview && !['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
 $('preview').checked = editorPreview;
 const doorRequests = new Map();
+const doorThemes = new Map([...document.querySelectorAll('.door[data-day]')].map(button => [Number(button.dataset.day), calendarDesign.split(button.dataset.themes)]));
+function applyTheme(button, themes) {
+  const values = calendarDesign.split(themes);
+  const color = calendarDesign.color(values[0] || 'Toivo');
+  button.dataset.themeColor = color;
+  button.dataset.themes = values.join(', ');
+  const styles = calendarDesign.style(values);
+  for (const property of styles.split(';').filter(Boolean)) {
+    const colon = property.indexOf(':');
+    button.style.setProperty(property.slice(0, colon), property.slice(colon + 1));
+  }
+}
+fetch('luukut/teemat.json', {cache: 'no-cache'}).then(response => {
+  if (!response.ok) throw new Error('Theme index unavailable');
+  return response.json();
+}).then(index => {
+  for (let day = 1; day <= doorContent.total; day++) {
+    if (!Array.isArray(index[day])) continue;
+    doorThemes.set(day, calendarDesign.split(index[day]));
+    const button = document.querySelector('.door[data-day="' + day + '"]');
+    if (button) applyTheme(button, index[day]);
+  }
+}).catch(() => {});
+
 let contentRevision = 0;
 const effects = ['starlight', 'aurora', 'snow', 'halo', 'candle', 'comet'];
 let opening = false;
@@ -164,13 +194,14 @@ function render() {
     b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
     b.setAttribute('aria-label', b.dataset.lang === 'fi' ? 'Suomi' : 'Svenska');
   });
-  $('doors').innerHTML = Array.from({ length: doorContent.total }, (_, i) => {
-    const day = i + 1, unlocked = available(day);
+  $('doors').innerHTML = calendarDesign.order.map((day, slot) => {
+    const unlocked = available(day), bay = slot === 22;
     const entryLabel = day === 24 ? (lang === 'fi' ? 'Pääsisäänkäynti, pariovet. ' : 'Huvudingång, pardörrar. ') : '';
     const label = `${entryLabel}${day}. ${t.day}${unlocked ? '' : ', '+t.locked+' '+day+'. '+t.day}`;
-    return `<button class="door ${day===24?'door-entrance':day===23?'door-bay':''} ${opened.includes(day)?'opened':''}" data-day="${day}" data-effect="${effectFor(day)}" aria-label="${escapeHTML(label)}" aria-haspopup="dialog" style="${effectStyle(day)}"><span class="door-enchantment" aria-hidden="true"></span><span class="door-light" aria-hidden="true"></span>${day===24?entranceArt():`<span class="door-surface">${coverArt(i)}<span class="door-shimmer" aria-hidden="true"></span><span class="door-number" aria-hidden="true">${String(day).padStart(2,'0')}</span></span>${day===23?'<span class="bay-rail" aria-hidden="true"></span>':''}`}<span class="door-sparks" aria-hidden="true"></span></button>`;
+    return `<button class="door ${day===24?'door-entrance':bay?'door-bay':''} ${opened.includes(day)?'opened':''}" data-day="${day}" data-effect="${effectFor(day)}" aria-label="${escapeHTML(label)}" aria-haspopup="dialog" style="${effectStyle(day)}"><span class="door-enchantment" aria-hidden="true"></span><span class="door-light" aria-hidden="true"></span>${day===24?entranceArt():`<span class="door-surface">${coverArt(day - 1)}<span class="door-shimmer" aria-hidden="true"></span><span class="door-number" aria-hidden="true">${String(day).padStart(2,'0')}</span></span>${bay?'<span class="bay-rail" aria-hidden="true"></span>':''}`}<span class="door-sparks" aria-hidden="true"></span></button>`;
   }).join('') + '<button type="button" class="facade-relief" id="winter-window" aria-label="Jouluikkunan yllätykset"><span aria-hidden="true">✦</span></button>';
   document.querySelectorAll('.door').forEach(button => {
+    applyTheme(button, doorThemes.get(Number(button.dataset.day)));
     button.onpointerenter = button.onmouseenter = button.onfocus = () => prepareDoor(button);
     button.onclick = () => {prepareDoor(button);openDoor(+button.dataset.day,button);};
   });
@@ -321,13 +352,18 @@ function renderDoorEntry(day, entry) {
   const field = key => doorContent.text(chosen[key]) || doorContent.text(other[key]);
   const title = field('otsikko') || `${t.door} ${day}`;
   const author = doorContent.text(entry.tekija);
-  const theme = field('teema');
+  const bookTitle = doorContent.text(entry.kirjanNimi);
+  const performer = doorContent.text(entry.esittaja);
+  const trackTitle = doorContent.text(entry.kappaleenNimi);
+  const themes = calendarDesign.split(field('teema'));
+  const canonicalThemes = calendarDesign.split(entry.fi?.teema || field('teema'));
   const image = doorContent.imageUrl(entry.kuva);
   const video = doorContent.youtubeId(entry.youtube);
   const music = doorContent.appleMusic(entry.appleMusic);
+  const musicEmbed = doorContent.appleMusicEmbed(entry.appleMusic);
   const paragraphs = field('teksti').split(/\n\s*\n/).filter(Boolean)
     .map(text => `<p class="door-paragraph">${escapeHTML(text)}</p>`).join('');
-  const finnaQuery = encodeURIComponent([title, author].filter(Boolean).join(' '));
+  const finnaQuery = encodeURIComponent([bookTitle || title, author].filter(Boolean).join(' '));
   const art = image
     ? `<img class="modal-illustration" src="${escapeHTML(image)}" alt="${escapeHTML(field('kuvateksti'))}" decoding="async">`
     : `<div class="modal-cover">${coverArt(day - 1, false)}<span class="door-number" aria-hidden="true">${doorContent.number(day)}</span></div>`;
@@ -336,9 +372,10 @@ function renderDoorEntry(day, entry) {
     <div class="modal-grid">
       <figure class="modal-art">${art}</figure>
       <div class="modal-text">
-        <div class="modal-date">${day}. ${t.day}${theme ? ' · ' + escapeHTML(theme) : ''}</div>
+        <div class="modal-date">${day}. ${t.day}</div>
         <h2 id="door-title">${escapeHTML(title)}</h2>
-        ${author ? `<div class="author">${escapeHTML(author)}</div>` : ''}
+        ${themes.length ? `<div class="door-themes">${themes.map((name, index) => `<span class="door-theme" style="--theme-color:${calendarDesign.color(canonicalThemes[index] || name)};--theme-ink:${calendarDesign.foreground(calendarDesign.color(canonicalThemes[index] || name))}">${escapeHTML(name)}</span>`).join('')}</div>` : ''}
+        ${bookTitle ? `<div class="door-book"><span>${t.book}</span><strong>${escapeHTML(bookTitle)}</strong>${author ? `<span class="author">${escapeHTML(author)}</span>` : ''}</div>` : author ? `<div class="author">${escapeHTML(author)}</div>` : ''}
         ${paragraphs}
         <div class="door-links">
           <a href="https://www.finna.fi/Search/Results?lookfor=${finnaQuery}&amp;type=AllFields&amp;lng=${lang}" target="_blank" rel="noopener noreferrer">${day === doorContent.total ? t.listen : t.link}</a>
@@ -346,6 +383,11 @@ function renderDoorEntry(day, entry) {
         </div>
       </div>
     </div>
+    ${performer || trackTitle || musicEmbed ? `<section class="door-music" aria-label="${t.musicSection}">
+      ${trackTitle ? `<h3 class="door-track-title">${escapeHTML(trackTitle)}</h3>` : ''}
+      ${performer ? `<p class="door-performer">${escapeHTML(performer)}</p>` : ''}
+      ${musicEmbed ? `<iframe class="apple-music-player" src="${escapeHTML(musicEmbed)}" title="${escapeHTML([t.applePlayer, performer, trackTitle].filter(Boolean).join(' · '))}" height="${new URL(musicEmbed).searchParams.has('i') || new URL(musicEmbed).pathname.includes('/song/') ? 175 : 450}" loading="lazy" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" referrerpolicy="strict-origin-when-cross-origin"></iframe>` : ''}
+    </section>` : ''}
     ${video ? `<section class="door-video">
       <div id="video-player" class="video-player"><button id="play-video" type="button">${t.play}</button></div>
       <a href="https://www.youtube.com/watch?v=${video}" target="_blank" rel="noopener noreferrer">${t.watch}</a>

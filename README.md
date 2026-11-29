@@ -8,6 +8,12 @@ Kaksikielinen kirjallinen joulukalenteri, jossa jugendtalon 24 luukkua avautuvat
 
 Podcastarkistossa on 77 jaksoa alkuperäisissä osoitepoluissaan. [Siirto-ohje](MIGRATION.md) kertoo RedCircle-äänitiedostoista, RSS-tilaajien säilyttämisestä ja Hover-verkkotunnuksen asetuksista.
 
+## Sisällöt suoraan keskusteluun
+
+Voit liittää täytetyt luukkutiedot tähän Codex-keskusteluun yhdellä kielellä. Lisää alkuun **Luukku: 1** (tai haluttu numero). Avustaja kääntää tekstin ja päivittää sisällön sekä teemavärit. [Valmis tekstipohja ja kentät](SISALLOT.md).
+
+Luukut ovat pysyvästi sekoitetussa järjestyksessä; 24 on edelleen pariovi. Ensimmäinen pilkulla erotettu teema määrää päävärin ja muut teemat näkyvät väriraidoissa. Avatussa luukussa kirjan ja kappaleen tiedot näkyvät erikseen, ja Apple Musicin iframe-koodista syntyy upotettu soitin.
+
 ## Luukkujen muokkaaminen
 
 Kaksoisnapsauta projektikansiossa **Avaa luukkujen muokkaus.command**. Muokkain avautuu osoitteeseen [localhost:4174/muokkaa.html](http://localhost:4174/muokkaa.html). Vaihtoehtoisesti aja `python3 editor_server.py --open`. Pidä käynnistynyt pääteikkuna auki muokatessasi; Ctrl+C sulkee palvelimen.

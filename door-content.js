@@ -28,9 +28,31 @@ const doorContent = (() => {
     return id && /^[\w-]{11}$/.test(id) ? id : '';
   }
 
+  function appleMusicUrl(value) {
+    value = text(value);
+    if (value.startsWith('<')) {
+      const frame = value.match(/^<iframe\b[\s\S]*?\ssrc\s*=\s*(?:"([^"]+)"|'([^']+)')[\s\S]*?>\s*<\/iframe>$/i);
+      if (!frame) return null;
+      value = (frame[1] || frame[2]).replace(/&amp;/g, '&');
+    }
+    const url = httpsUrl(value);
+    if (!url || url.port || !['music.apple.com', 'geo.music.apple.com', 'embed.music.apple.com'].includes(url.hostname)) return null;
+    if (!/^\/[a-z]{2}\/(?:album|song|playlist)\/[^/]+(?:\/[^/]+)?\/?$/i.test(url.pathname)) return null;
+    url.hash = '';
+    url.searchParams.delete('autoplay');
+    return url;
+  }
   function appleMusic(value) {
-    const url = httpsUrl(text(value));
-    return url && ['music.apple.com', 'geo.music.apple.com'].includes(url.hostname) ? url.href : '';
+    const url = appleMusicUrl(value);
+    if (!url) return '';
+    url.hostname = 'music.apple.com';
+    return url.href;
+  }
+  function appleMusicEmbed(value) {
+    const url = appleMusicUrl(value);
+    if (!url) return '';
+    url.hostname = 'embed.music.apple.com';
+    return url.href;
   }
 
   function imageUrl(value) {
@@ -42,5 +64,5 @@ const doorContent = (() => {
     return url.origin === assets.origin && url.pathname.startsWith(assets.pathname) ? url.href : '';
   }
 
-  return { total, repo, number, path, text, youtubeId, appleMusic, imageUrl };
+  return { total, repo, number, path, text, youtubeId, appleMusic, appleMusicEmbed, imageUrl };
 })();

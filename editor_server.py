@@ -11,6 +11,7 @@ import shutil
 import subprocess
 import tempfile
 import threading
+from html.parser import HTMLParser
 from http.server import ThreadingHTTPServer
 from urllib.parse import unquote, urlsplit
 import webbrowser
@@ -90,6 +91,13 @@ def valid_entry(entry):
         if not isinstance(value, str) or len(value) > 4000:
             raise EditorError('Linkki tai tiedostopolku on virheellinen.')
         clean[key] = value.strip()
+    for key in ('kirjanNimi', 'esittaja', 'kappaleenNimi'):
+        if key not in entry:
+            continue
+        value = entry[key]
+        if not isinstance(value, str) or len(value) > 4000:
+            raise EditorError('Kirjan tai kappaleen tiedot ovat virheelliset.')
+        clean[key] = value.strip()
     image = clean['kuva']
     url = urlsplit(image)
     if image and not (url.scheme == 'https' and url.netloc and not url.username and not url.password):
@@ -100,9 +108,24 @@ def valid_entry(entry):
         if not clean[lang]['otsikko'] or not clean[lang]['teksti']:
             raise EditorError('Täytä otsikko ja teksti molemmilla kielillä ennen julkaisua.')
     if clean['appleMusic']:
-        music = urlsplit(clean['appleMusic'])
-        if music.scheme != 'https' or music.hostname not in ('music.apple.com', 'geo.music.apple.com') or music.username or music.password:
+        value = clean['appleMusic']
+        if value.startswith('<'):
+            class FrameSource(HTMLParser):
+                frames = None
+                def handle_starttag(self, tag, attrs):
+                    if tag == 'iframe':
+                        self.frames.append(dict(attrs).get('src', ''))
+            parser = FrameSource()
+            parser.frames = []
+            parser.feed(value)
+            value = parser.frames[0] if len(parser.frames) == 1 else ''
+        music = urlsplit(value)
+        import re
+        if (music.scheme != 'https' or music.hostname not in ('music.apple.com', 'geo.music.apple.com', 'embed.music.apple.com')
+                or music.username or music.password or music.port not in (None, 443)
+                or not re.fullmatch(r'/[a-zA-Z]{2}/(?:album|song|playlist)/[^/]+(?:/[^/]+)?/?', music.path)):
             raise EditorError('Tarkista Apple Music -linkki.')
+        clean['appleMusic'] = music._replace(netloc='music.apple.com', fragment='').geturl()
     if clean['youtube']:
         import re
         video = clean['youtube']
@@ -247,6 +270,12 @@ def publish(day, entry, base_sha):
         content = json.dumps(entry, ensure_ascii=False, indent=2) + '\n'
         blob = github(f'repos/{REPO}/git/blobs', 'POST', {'content': content, 'encoding': 'utf-8'})
         entries = [{'path': f'luukut/{day:02}.json', 'mode': '100644', 'type': 'blob', 'sha': blob['sha']}]
+        # Keep homepage colours in sync without downloading all 24 stories to every visitor.
+        theme_file = github(f'repos/{REPO}/contents/luukut/teemat.json?ref={ref}')
+        theme_index = json.loads(base64.b64decode(theme_file['content']))
+        theme_index[str(day)] = list(dict.fromkeys(part.strip() for part in entry['fi']['teema'].split(',') if part.strip()))
+        theme_blob = github(f'repos/{REPO}/git/blobs', 'POST', {'content': json.dumps(theme_index, ensure_ascii=False, indent=2) + '\n', 'encoding': 'utf-8'})
+        entries.append({'path': 'luukut/teemat.json', 'mode': '100644', 'type': 'blob', 'sha': theme_blob['sha']})
         image_path = Path(entry['kuva'])
         # Only locally uploaded, content-addressed images can be read by this bridge.
         if len(image_path.parts) == 3 and image_path.parts[:2] == ('assets', 'luukut'):

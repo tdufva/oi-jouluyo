@@ -41,6 +41,18 @@ class EditorChecks(unittest.TestCase):
         for value in ['assets/../.env', 'assets/%2e%2e/.env', 'file:///tmp/a', 'http://example.com/a', 'https://user:pass@example.com/a']:
             entry = copy.deepcopy(ENTRY); entry['kuva'] = value
             with self.assertRaises(app.EditorError): app.valid_entry(entry)
+    def test_chat_metadata_and_apple_iframe_survive_publication_validation(self):
+        entry = copy.deepcopy(ENTRY)
+        entry.update(kirjanNimi='Kirjan nimi', esittaja='Laulaja', kappaleenNimi='O helga natt',
+                     appleMusic='<iframe src="https://embed.music.apple.com/fi/album/o-helga-natt/123?i=456&amp;l=fi" onload="alert(1)"></iframe>')
+        clean = app.valid_entry(entry)
+        self.assertEqual(clean['kirjanNimi'], 'Kirjan nimi')
+        self.assertEqual(clean['esittaja'], 'Laulaja')
+        self.assertEqual(clean['kappaleenNimi'], 'O helga natt')
+        self.assertEqual(clean['appleMusic'], 'https://music.apple.com/fi/album/o-helga-natt/123?i=456&l=fi')
+        for url in ['https://evil.test/fi/song/a/1', 'https://music.apple.com:8443/fi/song/a/1']:
+            entry['appleMusic'] = '<iframe src="'+url+'"></iframe>'
+            with self.assertRaises(app.EditorError): app.valid_entry(entry)
     def test_restore_keeps_a_recoverable_backup(self):
         first = app.save_draft(1, {'entry': ENTRY, 'language': 'sv'}, None)
         with patch.object(app, 'remote_entry', return_value={'entry':ENTRY,'sha':'a'*40}):
@@ -59,6 +71,8 @@ class EditorChecks(unittest.TestCase):
             if '/git/ref/' in route: return {'object': {'sha': 'head'}}
             if '/contents/' in route:
                 self.assertTrue(route.endswith('?ref=head'), 'Read content from the exact branch head being updated')
+                if '/teemat.json?' in route:
+                    return {'content': base64.b64encode(b'{"1":["Anteliaisuus"]}').decode()}
                 return {'sha':'a'*40, 'content':base64.b64encode(json.dumps(ENTRY).encode()).decode()}
             if '/git/commits/' in route: return {'tree':{'sha':'base-tree'}}
             if route.endswith('/git/blobs'): return {'sha': 'b'*40}
@@ -69,7 +83,7 @@ class EditorChecks(unittest.TestCase):
         with patch.object(app, 'github', github):
             result = app.publish(1, entry, 'a'*40)
         tree = next(data for route, method, data in calls if route.endswith('/git/trees'))
-        self.assertEqual({e['path'] for e in tree['tree']}, {'luukut/01.json', image['path']})
+        self.assertEqual({e['path'] for e in tree['tree']}, {'luukut/01.json', 'luukut/teemat.json', image['path']})
         updates = [data for route, method, data in calls if method == 'PATCH']
         self.assertEqual(updates, [{'sha':'new-commit','force':False}])
         self.assertEqual(result['sha'], 'b'*40)

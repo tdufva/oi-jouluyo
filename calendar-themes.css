@@ -1,0 +1,40 @@
+/* The same riso inks as the house, mixed into coloured window frames. */
+.house .door[data-theme-color]:not(.door-entrance) .door-surface {
+  background: var(--theme-color);
+  border: 5px solid var(--theme-color);
+  box-shadow: inset 0 0 0 1px #071e2280;
+}
+.house .door[data-theme-color]:not(.door-entrance) .door-surface::before {
+  content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: var(--theme-color); opacity: .16; mix-blend-mode: screen;
+}
+.house .door[data-theme-color]:not(.door-entrance) .door-surface::after {
+  inset: 0; opacity: 1;
+  background-image: var(--theme-bands), radial-gradient(#071e2226 .55px, transparent .8px);
+  background-position: bottom, 0 0;
+  background-size: 100% 5px, 3px 3px;
+  background-repeat: no-repeat, repeat;
+}
+.house .door[data-theme-color]:not(.door-entrance) .door-number {
+  background: var(--theme-color); color: var(--theme-ink);
+  border-color: #071e22; box-shadow: 2px 2px 0 #071e22;
+}
+.house .door-entrance[data-theme-color] .entrance-number { background: var(--theme-color); color: var(--theme-ink); }
+.door-themes { display: flex; flex-wrap: wrap; gap: .4rem; margin: .6rem 0 1rem; }
+.door-theme {
+  display: inline-block; padding: .2rem .55rem; border: 1px solid #071e22;
+  background: var(--theme-color); color: var(--theme-ink);
+  font-size: .8rem; line-height: 1.5; box-shadow: 2px 2px 0 #071e2233;
+}
+.door-book { margin: 1rem 0 1.2rem; padding-left: .8rem; border-left: 3px solid #1d7874; }
+.door-book span, .door-book strong { display: block; }
+.door-book strong { font-size: 1rem; }
+.door-book .author { margin-top: .25rem; }
+.door-music { margin: 1.4rem 0 .6rem; }
+.door-track-title { font-size: 1.05rem; margin: 0 0 .25rem; }
+.door-performer { margin: 0 0 .8rem; font-size: .9rem; }
+.apple-music-player { display: block; width: 100%; max-width: 660px; border: 0; border-radius: 10px; margin-top: 1rem; background: #fff0da; }
+@media(max-width:700px) {
+  .house .door[data-theme-color]:not(.door-entrance) .door-surface { border-width: 3px; }
+  .house .door[data-theme-color]:not(.door-entrance) .door-surface::after { background-size: 100% 4px, 3px 3px; }
+}
