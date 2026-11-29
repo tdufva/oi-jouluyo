@@ -1,18 +1,21 @@
 {
   "fi": {
-    "otsikko": "Muumilaakson marraskuu",
-    "teema": "Odotus",
-    "teksti": "Tyhjän talon ympärille kokoontuu joukko odottajia. Marraskuun hiljaisuudessa on tilaa kaipaukselle ja uuden yhteyden syntymiselle.",
-    "kuvateksti": ""
+    "otsikko": "80-luvun nostalgiamaxxausta",
+    "teema": "nostalgia, nuoruus, aika, ikääntyminen",
+    "teksti": "Joulu tulla jullattaa ja tänä vuonna Oi jouluyö -lauluja ei syynätä podcastissa, vaan kirjojen kautta. Olemme kaksin yksinvaltiaan oikeuksilla valinneet viimeisten parin vuoden aikana luetuista kirjoistamme joulukalenteriin soljuvia teoksia ja, huolellisen harkinnan jälkeen, löytäneet niihin sopivasti epäsopivan, jollain lailla resonoivan Oi jouluyö -kappaleen. Tässä luukussa avautuu Westön viimeisin kirja *Coda* paritettuna Forkin O helga natt -kappaleeseen.\n\nEnnen kuin Westön viimeisin kirja, *Coda*, tuli edes julki, osui silmiini lööppejä, joissa Westö toi esiin, että tämä on kenties hänen viimeisin kirjansa, että hänen kirjallinen lähteensä on kuivumassa. Mielenkiintoista (tai laskelmoitua) kyllä, myös kirjan teema on hieman sama, vanheneminen ja uuden luomisen vaikeus. *Codassa* uuden luominen käy sitä vaikeammaksi, mitä vanhemmaksi tulee, ja ajatukset palaavat toistuvasti nuoruuteen, joka kirjassa nostalgiamaxataan kymppiin. Vaikka olenkin perso nostalgialle, tuntui *Codan* nuoruuden nostalgia, ja ennen kaikkea nuoruuden korostus, liiallisilta.\n\nJoka tapauksessa kirja tarjoaa hyviä lukuhetkiä ja mietintää siitä, josko aika ajaa ohi. Kyytipojaksi ajelulle sopii suomenruotsalaisen a cappella -yhtye FORKin versio O helga nattista albumilta *So... This Is Christmas?*. FORK oli kaveriporukka, joka sinkoutui jopa kansainväliseen maineeseen hieman *Coda*-kirjan nuoruusnostalgian jälkeen, ja lopetti toimintansa vuonna 2020. Heistä kertova dokumentti ”FORK – Kuka tahtoo elää ikuisesti” löytyy muuten [YLE Areenasta](https://areena.yle.fi/1-50764899), ja sitä voi katsella Westön seuraavaa kirjaa odotellessa.",
+    "kuvateksti": "Kjell Westön kirjan Coda kansi."
   },
   "sv": {
-    "otsikko": "Sent i november",
-    "teema": "Väntan",
-    "teksti": "Kring ett tomt hus samlas en skara som väntar. I novembers stillhet finns plats för längtan och nya gemenskaper.",
-    "kuvateksti": ""
+    "otsikko": "80-talsnostalgi på max",
+    "teema": "nostalgi, ungdom, tid, åldrande",
+    "teksti": "Julen kommer trallande, och i år granskar vi inte O helga natt-tolkningar i podden, utan genom böcker. Med envåldshärskares rätt har vi två valt ut böcker till julkalendern bland det vi läst under de senaste åren. Efter noggrant övervägande har vi hittat en passande opassande version av O helga natt som på något sätt slår an en sträng. I den här luckan möter Westös senaste bok *Coda* FORKs O helga natt.\n\nRedan innan Westös senaste bok, *Coda*, ens hade kommit ut fick jag syn på löpsedlar där Westö berättade att det här kanske blir hans sista bok, att hans litterära källa håller på att sina. Intressant nog (eller kanske beräknat) är bokens tema också lite detsamma: att bli äldre och svårigheten att skapa något nytt. I *Coda* blir det allt svårare att skapa nytt ju äldre man blir, och tankarna återvänder gång på gång till ungdomen, som i boken nostalgimaxxas till tio. Även om jag är svag för nostalgi kändes *Codas* ungdomsnostalgi, och framför allt betoningen på ungdomen, överdriven.\n\nHur som helst bjuder boken på fina lässtunder och funderingar kring om man håller på att bli omkörd av tiden. Som sällskap på färden passar finlandssvenska a cappella-gruppen FORKs version av O helga natt från albumet *So... This Is Christmas?*. FORK var ett kompisgäng som rentav nådde internationell berömmelse strax efter den ungdomstid som *Coda* nostalgiserar kring, och gruppen lade ner verksamheten 2020. Dokumentären om dem, ”FORK – Vem vill leva för evigt”, finns förresten på [Yle Arenan](https://arenan.yle.fi/1-50764899). Den kan man titta på i väntan på Westös nästa bok.",
+    "kuvateksti": "Omslaget till Kjell Westös bok Coda."
   },
-  "tekija": "Tove Jansson",
-  "kuva": "",
+  "tekija": "Kjell Westö",
+  "kirjanNimi": "Coda",
+  "kuva": "assets/luukut/02-coda-kjell-westo.jpg",
+  "esittaja": "Fork",
+  "kappaleenNimi": "O helga natt",
   "youtube": "",
-  "appleMusic": ""
+  "appleMusic": "https://music.apple.com/fi/album/o-helga-natt/1438133166?i=1438133603"
 }

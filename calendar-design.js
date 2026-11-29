@@ -20,7 +20,9 @@ const calendarDesign = (() => {
     ['Oikeudenmukaisuus', 'Rättvisa', '#c65548'], ['Luonto', 'Natur', '#78986b'],
     ['Usko', 'Tro', '#9da5af'], ['Muistot', 'Minnen', '#b49b87'],
     ['Inhimillisyys', 'Medmänsklighet', '#c77e6b'],
-    ['Maailmantuska', 'Världssmärta', '#668489'], ['Paatos', 'Patos', '#cd5b4b']
+    ['Maailmantuska', 'Världssmärta', '#668489'], ['Paatos', 'Patos', '#cd5b4b'],
+    ['Nostalgia', 'Nostalgi', '#bd9678'], ['Nuoruus', 'Ungdom', '#e6aa72'],
+    ['Aika', 'Tid', '#678f88'], ['Ikääntyminen', 'Åldrande', '#9296a0']
   ];
   const key = value => String(value).normalize('NFC').trim().toLocaleLowerCase('fi');
   const lookup = new Map(themes.flatMap(([fi, sv, color]) => [[key(fi), color], [key(sv), color]]));
