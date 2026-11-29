@@ -22,6 +22,8 @@ const copy = {
     watch: 'Avaa YouTubessa ↗',
     music: 'Kuuntele Apple Musicissa ↗',
     book: 'Kirja',
+    home: 'Etusivu',
+    close: 'Sulje',
     applePlayer: 'Apple Music -soitin',
     musicSection: 'Musiikki',
     share: 'Jaa linkki',
@@ -62,6 +64,8 @@ const copy = {
     watch: 'Öppna på YouTube ↗',
     music: 'Lyssna på Apple Music ↗',
     book: 'Bok',
+    home: 'Startsida',
+    close: 'Stäng',
     applePlayer: 'Apple Music-spelare',
     musicSection: 'Musik',
     share: 'Dela länk',
@@ -181,6 +185,8 @@ function save() {
 function render() {
   const t = copy[lang];
   document.documentElement.lang = lang;
+  document.querySelector('header .brand').setAttribute('aria-label', t.home);
+  $('close').setAttribute('aria-label', t.close);
   document.title = lang === 'fi' ? 'Oi jouluyö — 24 kirjaa kohti valoa' : 'O helga natt — 24 böcker mot ljuset';
   for (const [id,key] of Object.entries({'heading':'heading','description':'description','date-note':'date','preview-label':'preview','footer-copy':'footer','back-top':'top'})) { const target = $(id); if (target) target.innerHTML = t[key]; }
   const archiveLink = $('archive-link');
@@ -359,10 +365,10 @@ function renderDoorEntry(day, entry) {
   const canonicalThemes = calendarDesign.split(entry.fi?.teema || field('teema'));
   const image = doorContent.imageUrl(entry.kuva);
   const video = doorContent.youtubeId(entry.youtube);
-  const music = doorContent.appleMusic(entry.appleMusic);
-  const musicEmbed = doorContent.appleMusicEmbed(entry.appleMusic);
+  const music = doorContent.appleMusic(entry.appleMusic, lang);
+  const musicEmbed = doorContent.appleMusicEmbed(entry.appleMusic, lang);
   const paragraphs = field('teksti').split(/\n\s*\n/).filter(Boolean)
-    .map(text => `<p class="door-paragraph">${escapeHTML(text)}</p>`).join('');
+    .map(text => `<p class="door-paragraph">${doorContent.formatInline(text)}</p>`).join('');
   const finnaQuery = encodeURIComponent([bookTitle || title, author].filter(Boolean).join(' '));
   const art = image
     ? `<img class="modal-illustration" src="${escapeHTML(image)}" alt="${escapeHTML(field('kuvateksti'))}" decoding="async">`
@@ -372,17 +378,17 @@ function renderDoorEntry(day, entry) {
     <div class="modal-grid">
       <figure class="modal-art">${art}</figure>
       <div class="modal-text">
-        <div class="modal-date">${day}. ${t.day}</div>
+        <div class="modal-date">${day}${lang === 'sv' ? '' : '.'} ${t.day}</div>
         <h2 id="door-title">${escapeHTML(title)}</h2>
         ${themes.length ? `<div class="door-themes">${themes.map((name, index) => `<span class="door-theme" style="--theme-color:${calendarDesign.color(canonicalThemes[index] || name)};--theme-ink:${calendarDesign.foreground(calendarDesign.color(canonicalThemes[index] || name))}">${escapeHTML(name)}</span>`).join('')}</div>` : ''}
         ${bookTitle ? `<div class="door-book"><span>${t.book}</span><strong>${escapeHTML(bookTitle)}</strong>${author ? `<span class="author">${escapeHTML(author)}</span>` : ''}</div>` : author ? `<div class="author">${escapeHTML(author)}</div>` : ''}
-        ${paragraphs}
         <div class="door-links">
           <a href="https://www.finna.fi/Search/Results?lookfor=${finnaQuery}&amp;type=AllFields&amp;lng=${lang}" target="_blank" rel="noopener noreferrer">${day === doorContent.total ? t.listen : t.link}</a>
           ${music ? `<a href="${escapeHTML(music)}" target="_blank" rel="noopener noreferrer">${t.music}</a>` : ''}
         </div>
       </div>
     </div>
+    <div class="door-body">${paragraphs}</div>
     ${performer || trackTitle || musicEmbed ? `<section class="door-music" aria-label="${t.musicSection}">
       ${trackTitle ? `<h3 class="door-track-title">${escapeHTML(trackTitle)}</h3>` : ''}
       ${performer ? `<p class="door-performer">${escapeHTML(performer)}</p>` : ''}
@@ -390,7 +396,7 @@ function renderDoorEntry(day, entry) {
     </section>` : ''}
     ${video ? `<section class="door-video">
       <div id="video-player" class="video-player"><button id="play-video" type="button">${t.play}</button></div>
-      <a href="https://www.youtube.com/watch?v=${video}" target="_blank" rel="noopener noreferrer">${t.watch}</a>
+      <a href="https://www.youtube.com/watch?v=${video}&amp;hl=${lang}" target="_blank" rel="noopener noreferrer">${t.watch}</a>
     </section>` : ''}
     <details class="door-share">
       <summary>${t.share}</summary>
@@ -423,7 +429,9 @@ function renderDoorEntry(day, entry) {
       <button id="prev" ${day === 1 ? 'disabled' : ''}>${t.previous}</button>
       <span>${day} / ${doorContent.total}</span>
       <button id="next" ${day === doorContent.total ? 'disabled' : ''}>${t.next}</button>
-    </div>`;
+    </div>
+    <button type="button" class="door-close-bottom" id="close-door">${t.close}</button>`;
+  $('close-door').onclick = () => $('book-modal').close();
   $('prev').onclick = () => show(day - 1);
   $('next').onclick = () => show(day + 1);
   bindDoorSharing(day, title);
@@ -431,7 +439,7 @@ function renderDoorEntry(day, entry) {
   if (play) play.onclick = () => {
     const frame = document.createElement('iframe');
     frame.title = `YouTube · ${title}`;
-    frame.src = `https://www.youtube-nocookie.com/embed/${video}?autoplay=1`;
+    frame.src = `https://www.youtube-nocookie.com/embed/${video}?autoplay=1&hl=${lang}`;
     frame.allow = 'autoplay; encrypted-media; picture-in-picture';
     frame.allowFullscreen = true;
     frame.referrerPolicy = 'strict-origin-when-cross-origin';

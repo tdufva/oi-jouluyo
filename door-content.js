@@ -42,17 +42,37 @@ const doorContent = (() => {
     url.searchParams.delete('autoplay');
     return url;
   }
-  function appleMusic(value) {
+  function appleMusic(value, locale) {
     const url = appleMusicUrl(value);
     if (!url) return '';
     url.hostname = 'music.apple.com';
+    if (locale === 'fi' || locale === 'sv') url.searchParams.set('l', locale);
     return url.href;
   }
-  function appleMusicEmbed(value) {
+  function appleMusicEmbed(value, locale) {
     const url = appleMusicUrl(value);
     if (!url) return '';
     url.hostname = 'embed.music.apple.com';
+    if (locale === 'fi' || locale === 'sv') url.searchParams.set('l', locale);
     return url.href;
+  }
+
+  // A deliberately small inline format: links, italics and bold; raw HTML stays text.
+  function formatInline(value) {
+    const input = text(value);
+    const escape = fragment => String(fragment).replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
+    const tokens = /\[([^\]\n]+)\]\(([^)\s]+)\)|\*\*([^*\n]+)\*\*|\*([^*\n]+)\*/g;
+    let result = '', end = 0;
+    for (const match of input.matchAll(tokens)) {
+      result += escape(input.slice(end, match.index));
+      if (match[1] !== undefined) {
+        const url = httpsUrl(match[2]);
+        result += url ? '<a href="' + escape(url.href) + '" target="_blank" rel="noopener noreferrer">' + escape(match[1]) + '</a>' : escape(match[0]);
+      } else if (match[3] !== undefined) result += '<strong>' + escape(match[3]) + '</strong>';
+      else result += '<em>' + escape(match[4]) + '</em>';
+      end = match.index + match[0].length;
+    }
+    return result + escape(input.slice(end));
   }
 
   function imageUrl(value) {
@@ -64,5 +84,5 @@ const doorContent = (() => {
     return url.origin === assets.origin && url.pathname.startsWith(assets.pathname) ? url.href : '';
   }
 
-  return { total, repo, number, path, text, youtubeId, appleMusic, appleMusicEmbed, imageUrl };
+  return { total, repo, number, path, text, youtubeId, appleMusic, appleMusicEmbed, formatInline, imageUrl };
 })();

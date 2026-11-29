@@ -38,3 +38,12 @@
   .house .door[data-theme-color]:not(.door-entrance) .door-surface { border-width: 3px; }
   .house .door[data-theme-color]:not(.door-entrance) .door-surface::after { background-size: 100% 4px, 3px 3px; }
 }
+
+.door-body { max-width: 68ch; margin: 1.5rem auto; font-size: 1rem; line-height: 1.8; overflow-wrap: anywhere; }
+.door-body .door-paragraph { margin: 0 0 1.2em; }
+.door-body a { text-underline-offset: .18em; }
+
+.door-close-bottom { margin-top: 1rem; min-height: 44px; padding: .55rem 1.1rem; color: #071e22; background: transparent; border: 1px solid currentColor; font: inherit; cursor: pointer; }
+.door-close-bottom:hover { background: #071e22; color: #fff0da; }
+/* Decorative print layers can extend a couple of pixels; reading scrolls vertically. */
+#book-modal { overflow-x: hidden; }

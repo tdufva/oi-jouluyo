@@ -5,7 +5,7 @@ const names = {
   'luukku':'day', 'otsikko':'otsikko', 'teema':'teema', 'kirjan tekijä':'tekija',
   'kirjan nimi':'kirjanNimi', 'kuvan linkki':'kuva', 'esittäjä':'esittaja',
   'kappaleen nimi':'kappaleenNimi', 'youtube linkki':'youtube', 'youtube-linkki':'youtube',
-  'apple music embed iframe koodi':'appleMusic', 'apple music -linkki':'appleMusic',
+  'apple music embed iframe koodi':'appleMusic', 'apple music -linkki':'appleMusic', 'apple music linkki':'appleMusic',
   'luukun teksti':'teksti'
 };
 export function parseSubmission(input) {
@@ -22,6 +22,11 @@ export function parseSubmission(input) {
     else if (line.trim()) throw new Error('Aloita rivillä Luukku: 1 tai Otsikko:.');
   }
   for (const key of Object.keys(values)) values[key] = values[key].trim();
+  for (const name of ['kuva', 'youtube', 'appleMusic']) {
+    if (!values[name]) continue;
+    values[name] = values[name].replace(/\[(https:\/\/[^\]]+)\]\((https:\/\/[^)]+)\)/g, (_, label, url) => url);
+    if (name === 'appleMusic') values[name] = values[name].replace(/\\([<>*])/g, '$1');
+  }
   if (!values.otsikko || !values.teksti) throw new Error('Otsikko ja luukun teksti tarvitaan.');
   if (values.day && !/^(?:0?[1-9]|1\d|2[0-4])$/.test(values.day)) throw new Error('Luukun numeron pitää olla 1–24.');
   if (values.day) values.day = Number(values.day);
