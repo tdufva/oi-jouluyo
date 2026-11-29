@@ -12,8 +12,6 @@ const copy = {
     lockedText: 'Tarina odottaa vielä omaa päiväänsä.',
     link: 'Etsi teos Finnasta ↗',
     listen: 'Etsi laulu Finnasta ↗',
-    previous: '← Edellinen',
-    next: 'Seuraava →',
     illustration: 'Luukun kuvitus',
     loading: 'Avataan luukkua…',
     loadError: 'Luukun sisältöä ei saatu ladattua.',
@@ -24,6 +22,7 @@ const copy = {
     book: 'Kirja',
     home: 'Etusivu',
     close: 'Sulje',
+    closeDoor: 'Sulje luukku',
     applePlayer: 'Apple Music -soitin',
     musicSection: 'Musiikki',
     share: 'Jaa luukku',
@@ -54,8 +53,6 @@ const copy = {
     lockedText: 'Berättelsen väntar på sin dag.',
     link: 'Sök boken i Finna ↗',
     listen: 'Sök sången i Finna ↗',
-    previous: '← Föregående',
-    next: 'Nästa →',
     illustration: 'Luckans illustration',
     loading: 'Öppnar luckan…',
     loadError: 'Luckans innehåll kunde inte laddas.',
@@ -66,6 +63,7 @@ const copy = {
     book: 'Bok',
     home: 'Startsida',
     close: 'Stäng',
+    closeDoor: 'Stäng luckan',
     applePlayer: 'Apple Music-spelare',
     musicSection: 'Musik',
     share: 'Dela luckan',
@@ -88,8 +86,9 @@ let lang='fi', current=1;const $=id=>document.getElementById(id);let opened=[];t
 const query = new URLSearchParams(location.search);
 const linkedLanguage = query.get('lang');
 if (linkedLanguage === 'fi' || linkedLanguage === 'sv') lang = linkedLanguage;
-const editorPreview = query.get('esikatselu') === '1';
-$('preview-control').hidden = !editorPreview && !['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+const localPreview = calendarAccess.localHost(location.hostname);
+const editorPreview = localPreview && query.get('esikatselu') === '1';
+$('preview-control').hidden = !localPreview;
 $('preview').checked = editorPreview;
 const doorRequests = new Map();
 const doorThemes = new Map([...document.querySelectorAll('.door[data-day]')].map(button => [Number(button.dataset.day), calendarDesign.split(button.dataset.themes)]));
@@ -119,6 +118,8 @@ fetch('luukut/teemat.json', {cache: 'no-cache'}).then(response => {
 let contentRevision = 0;
 const effects = ['starlight', 'aurora', 'snow', 'halo', 'candle', 'comet'];
 let opening = false;
+let closing = false;
+let closeTimer;
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const escapeHTML = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function effectFor(day) { return effects[(day - 1) % effects.length]; }
@@ -132,6 +133,7 @@ function coverArt(index, decorative = true) {
 }
 
 function loadDoor(day) {
+  if (!available(day)) return Promise.resolve(null);
   if (!doorRequests.has(day)) {
     const request = fetch(doorContent.path(day), { cache: 'no-cache' })
       .then(response => {
@@ -173,8 +175,8 @@ function prepareDoor(button) {
   button.querySelector('.door-sparks').innerHTML=particles(Number(button.dataset.day));
 }
 function available(day, now = new Date()) {
-  return $('preview').checked || now.getFullYear() > 2026 ||
-    (now.getFullYear() === 2026 && now.getMonth() === 11 && now.getDate() >= day);
+  if (!Number.isInteger(day) || day < 1 || day > doorContent.total) return false;
+  return (localPreview && $('preview').checked) || calendarAccess.available(day, now);
 }
 function save() {
   try {
@@ -232,7 +234,7 @@ function startChristmasReveal(day, button) {
   window.setTimeout(()=>overlay.remove(),2450);
 }
 function openDoor(day, button) {
-  if (opening) return;
+  if (opening || closing) return;
   if (!available(day) || reducedMotion.matches) { show(day); return; }
   opening = true;
   const content = loadDoor(day);
@@ -349,6 +351,50 @@ function bindDoorSharing(day, title) {
   };
 }
 
+function closeDoorButton() {
+  return `<div class="door-close-area"><button type="button" class="door-close-bottom" id="close-door">
+    <svg class="door-close-symbol" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 4h22v32H5z" fill="#f4c095"/><path d="M11 9l17-5v32l-17-5z" fill="#ee2e31"/><circle cx="23" cy="20" r="1.8" fill="#071e22"/><path d="M34 9v12m-6-6h12" stroke="#f4c095" stroke-width="2"/></svg>
+    <span>${copy[lang].closeDoor}</span><span class="door-close-star" aria-hidden="true">✦</span>
+  </button></div>`;
+}
+
+function closeDoor() {
+  const modal = $('book-modal');
+  if (!modal.open || closing) return;
+  closing = true;
+  contentRevision++;
+  modal.classList.remove('revealing');
+  modal.classList.add('closing');
+  // Stop playback immediately, keeping the player's dimensions during the exit.
+  modal.querySelectorAll('iframe').forEach(frame => { frame.src = 'about:blank'; });
+  if (reducedMotion.matches) modal.close();
+  else closeTimer = setTimeout(() => { if (modal.open) modal.close(); }, 360);
+}
+
+function finishDoorClose() {
+  const modal = $('book-modal');
+  if (modal.open) return;
+  clearTimeout(closeTimer);
+  closing = false;
+  contentRevision++;
+  modal.classList.remove('closing', 'revealing');
+  $('modal-content').replaceChildren();
+  const home = new URL(location.href);
+  home.searchParams.delete('luukku');
+  if (!localPreview) home.searchParams.delete('esikatselu');
+  home.hash = '';
+  history.replaceState(null, '', home.pathname + home.search);
+  const door = document.querySelector(`.door[data-day="${current}"]`);
+  if (door) {
+    door.focus({preventScroll: true});
+    door.scrollIntoView({block: 'center', behavior: reducedMotion.matches ? 'instant' : 'smooth'});
+    if (!reducedMotion.matches) {
+      door.classList.add('homecoming');
+      setTimeout(() => door.classList.remove('homecoming'), 900);
+    }
+  }
+}
+
 function renderDoorEntry(day, entry) {
   const t = copy[lang];
   const chosen = entry[lang];
@@ -426,15 +472,8 @@ function renderDoorEntry(day, entry) {
       </div>
       <p id="door-share-status" role="status"></p>
     </section>
-    <div class="modal-nav">
-      <button id="prev" ${day === 1 ? 'disabled' : ''}>${t.previous}</button>
-      <span>${day} / ${doorContent.total}</span>
-      <button id="next" ${day === doorContent.total ? 'disabled' : ''}>${t.next}</button>
-    </div>
-    <button type="button" class="door-close-bottom" id="close-door">${t.close}</button>`;
-  $('close-door').onclick = () => $('book-modal').close();
-  $('prev').onclick = () => show(day - 1);
-  $('next').onclick = () => show(day + 1);
+    ${closeDoorButton()}`;
+  $('close-door').onclick = closeDoor;
   bindDoorSharing(day, title);
   const play = $('play-video');
   if (play) play.onclick = () => {
@@ -450,6 +489,7 @@ function renderDoorEntry(day, entry) {
 }
 
 async function show(day, content) {
+  if (closing || !Number.isInteger(day) || day < 1 || day > doorContent.total) return;
   current = day;
   const revision = ++contentRevision;
   const t = copy[lang];
@@ -461,17 +501,19 @@ async function show(day, content) {
   modal.classList.remove('revealing');
   target.innerHTML = unlocked
     ? `<p class="modal-date">${doorContent.number(day)} / ${doorContent.total}</p><p role="status">${t.loading}</p>`
-    : `<p class="modal-date">${doorContent.number(day)} / ${doorContent.total}</p><h2 id="door-title">${t.locked} ${day}. ${t.day}</h2><p>${t.lockedText}</p>`;
+    : `<p class="modal-date">${doorContent.number(day)} / ${doorContent.total}</p><h2 id="door-title">${t.locked} ${day}${lang === 'sv' ? '' : '.'} ${t.day}</h2><p>${t.lockedText}</p>${closeDoorButton()}`;
   if (unlocked) modal.setAttribute('aria-label', `${t.door} ${day}`);
-  else modal.setAttribute('aria-label', `${t.locked} ${day}. ${t.day}`);
+  else modal.setAttribute('aria-label', `${t.locked} ${day}${lang === 'sv' ? '' : '.'} ${t.day}`);
   if (!modal.open) modal.showModal();
-  if (!unlocked) return;
+  if (!unlocked) { $('close-door').onclick = closeDoor; return; }
 
   const entry = await (content || loadDoor(day));
   if (revision !== contentRevision || !modal.open) return;
+  if (!available(day)) { show(day); return; }
   if (!entry) {
-    target.innerHTML = `<p role="status">${t.loadError}</p><button type="button" id="retry-door" class="door-retry">${t.retry}</button>`;
+    target.innerHTML = `<p role="status">${t.loadError}</p><button type="button" id="retry-door" class="door-retry">${t.retry}</button>${closeDoorButton()}`;
     $('retry-door').onclick = () => show(day);
+    $('close-door').onclick = closeDoor;
     return;
   }
   if (!opened.includes(day)) {
@@ -489,23 +531,26 @@ document.querySelectorAll('.lang').forEach(button => button.onclick = () => {
   lang = button.dataset.lang; save(); render();
   if ($('book-modal').open) show(current);
 });
-$('preview').onchange = render;
-$('close').onclick = () => $('book-modal').close();
-$('book-modal').addEventListener('close', () => {
-  if ($('book-modal').open) return;
-  contentRevision++;
-  $('modal-content').replaceChildren();
-});
+$('preview').onchange = () => { render(); if ($('book-modal').open) show(current); };
+$('close').onclick = closeDoor;
+$('book-modal').addEventListener('cancel', event => { event.preventDefault(); closeDoor(); });
+$('book-modal').addEventListener('close', finishDoorClose);
 $('book-modal').addEventListener('click', e => {
   if (e.target !== $('book-modal')) return;
   const r = e.target.getBoundingClientRect();
-  if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) e.target.close();
+  if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeDoor();
 });
 render();
 const linkedDay = Number(query.get('luukku'));
 if (Number.isInteger(linkedDay) && linkedDay >= 1 && linkedDay <= doorContent.total) show(linkedDay);
-let calendarDate = new Date().toDateString();
-setInterval(() => {
-  const nextDate = new Date().toDateString();
-  if (nextDate !== calendarDate) { calendarDate = nextDate; render(); }
-}, 30000);
+let calendarDate = calendarAccess.dateKey();
+function refreshCalendarDate() {
+  const nextDate = calendarAccess.dateKey();
+  if (nextDate !== calendarDate) {
+    calendarDate = nextDate;
+    render();
+    if ($('book-modal').open) show(current);
+  }
+}
+setInterval(refreshCalendarDate, 30000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshCalendarDate(); });

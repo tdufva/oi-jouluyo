@@ -51,11 +51,11 @@ console.log('Door identity/order, portal and bay positions, theme colours, safe 
 const nodes=new Map();
 context.$=id=>{if(!nodes.has(id))nodes.set(id,{innerHTML:'',onclick:null});return nodes.get(id);};
 context.lang='fi';
-context.copy={fi:{door:'Luukku',day:'joulukuuta',book:'Kirja',applePlayer:'Apple Music -soitin',musicSection:'Musiikki',close:'Sulje'}};
+context.copy={fi:{door:'Luukku',day:'joulukuuta',book:'Kirja',applePlayer:'Apple Music -soitin',musicSection:'Musiikki',close:'Sulje',closeDoor:'Sulje luukku'}};
 context.escapeHTML=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 context.coverArt=()=>'<img alt="">'; context.bindDoorSharing=()=>{};
 const app=await readFile(new URL('app.js',root),'utf8');
-vm.runInContext(app.slice(app.indexOf('function renderDoorEntry('),app.indexOf('\nasync function show(')),context);
+vm.runInContext(app.slice(app.indexOf('function closeDoorButton('),app.indexOf('\nasync function show(')),context);
 context.renderDoorEntry(1,{
  fi:{otsikko:'Luukun otsikko',teema:'Toivo, Rauha',teksti:'Kappale yksi.\n\nKappale kaksi.',kuvateksti:''},sv:{},
  tekija:'Kirjailija',kirjanNimi:'Kirjan nimi <script>',esittaja:'Laulaja',kappaleenNimi:'O helga natt',appleMusic:iframe,kuva:'',youtube:''
@@ -100,7 +100,7 @@ assert.equal(first.tekija,'Ulf Lundell');
 assert.equal(first.kirjanNimi,'Vardagar 1');
 assert.equal(first.esittaja,'Rickard Söderberg');
 assert.ok((await readFile(new URL(first.kuva,root))).length>1000);
-context.copy.sv={door:'Lucka',day:'december',book:'Bok',applePlayer:'Apple Music-spelare',musicSection:'Musik',music:'Lyssna på Apple Music',watch:'Öppna på YouTube',play:'Spela YouTube-videon',link:'Sök boken i Finna',close:'Stäng'};
+context.copy.sv={door:'Lucka',day:'december',book:'Bok',applePlayer:'Apple Music-spelare',musicSection:'Musik',music:'Lyssna på Apple Music',watch:'Öppna på YouTube',play:'Spela YouTube-videon',link:'Sök boken i Finna',close:'Stäng',closeDoor:'Stäng luckan'};
 context.lang='sv'; context.renderDoorEntry(1,first);
 const swedish=nodes.get('modal-content').innerHTML;
 assert.ok(swedish.includes('Patos och gubbmurr alla dagar'));
@@ -113,7 +113,9 @@ assert.ok(swedish.includes('<em>Vardagar I</em>'));
 assert.ok(swedish.includes('https://www.aftonbladet.se/kultur/bokrecensioner/a/zLywB1/en-jack-for-en-ny-tid'));
 assert.ok(swedish.includes('som ens påminner om jul bortputsat'));
 assert.ok(swedish.includes('class="door-body"'));
-assert.ok(swedish.includes('id="close-door">Stäng</button>'));
+assert.ok(swedish.includes('<span>Stäng luckan</span>'));
+assert.ok(!swedish.includes('modal-nav'));
+assert.ok(!swedish.includes('id="prev"') && !swedish.includes('id="next"'));
 assert.match(swedish,/<a [^>]+>Aftonbladet<\/a> i maj 2018/);
 assert.ok(!swedish.includes('(länk:'));
 assert.equal((swedish.match(/class="door-quote"/g)||[]).length,2);

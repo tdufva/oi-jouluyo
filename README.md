@@ -46,6 +46,8 @@ python3 serve.py
 
 Avaa [kalenteri](http://localhost:4173/) tai [muokkauslomake](http://localhost:4173/muokkaa.html). Paikallisella sivulla voit avata kaikki luukut esikatselukytkimellä.
 
+Julkisessa kalenterissa esikatselukytkin ja `esikatselu=1` eivät ohita aikarajoja. Luukut avautuvat 1.–24.12.2026 keskiyöllä Suomen aikaa. Aiemmat luukut jäävät auki; vuoden jälkeen kalenteria voi lukea arkistona. Luukusta palataan kalenteriin sulkemispainikkeella, eikä luukkujen välillä ole edellinen/seuraava-navigointia. GitHub Pages on staattinen sivusto: tämä rajaa kalenterin käyttöliittymää, eikä salaa julkisen repositorion tai palvelimen sisältötiedostoja.
+
 Päivämäärälukitus käyttää kävijän selaimen paikallista aikaa. Vuoden 2026 jälkeen luukut jäävät auki. GitHub Pages on staattinen ja luukkutiedostot ovat julkisia. Tavallinen kalenterinäkymä näyttää luukut päivämäärän mukaan.
 
 ## Julkaisu ja kuvitus

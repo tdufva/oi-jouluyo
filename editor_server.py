@@ -291,7 +291,7 @@ def publish(day, entry, base_sha):
             # Never blindly retry a possibly completed write or overwrite a newer branch head.
             if remote_entry(day)['sha'] != blob['sha']:
                 raise EditorError('Julkaisun valmistumista ei voitu vahvistaa tai GitHub muuttui samaan aikaan. Luonnos on tallessa; tarkista GitHub ennen uutta yritystä.', 409)
-        return {'sha': blob['sha'], 'commit': commit['sha'], 'url': f'https://ohelga.blog/?esikatselu=1&luukku={day}', 'deploymentUrl': f'https://github.com/{REPO}/actions'}
+        return {'sha': blob['sha'], 'commit': commit['sha'], 'url': f'https://ohelga.blog/?luukku={day}', 'deploymentUrl': f'https://github.com/{REPO}/actions'}
 
 
 class EditorHandler(PreviewHandler):
