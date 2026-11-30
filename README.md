@@ -34,6 +34,8 @@ Muokkaimen tarkistukset: `python3 scripts/check-editor.py` (ei oikeita GitHub-ki
 
 ## Talon pienet yllätykset
 
+Vaalea, aprikoosikorvainen ja musta maltipoo on piirretty pieninä, pelkistettyinä SVG-hahmoina. Mustat nappisilmät seuraavat osoitinta ja muuttavat kokoaan ilmeen mukaan. Kolme napautusta samalle koiralle 1,6 sekunnin sisällä tuo sille tonttulakin vierailun loppuajaksi. Napautukset lasketaan kummallekin erikseen, myös kosketusnäytöllä ja näppäimistöllä. Katseen seuranta yhdistää osoitintapahtumat yhteen piirtoon molemmille koirille eikä käynnistä jatkuvaa ajastinta; se pysähtyy näkymän ulkopuolella, luukkua luettaessa ja vähennetyn liikkeen asetuksella.
+
 Kahdeksan kohtausta vaihtuu päivän ja kuuden tunnin aikajakson mukaan. Aikataulu käyttää Suomen aikaa. Kohtaus alkaa, kun sen kohta talosta on hetken näkyvissä. Samalla vierailulla kohtauksia on muutaman minuutin välein. Lumipyry tarvitsee lumisateen päälle ja määrän nollaa suuremmaksi.
 
 Yksittäistä kohtausta voi kokeilla lisäämällä kalenterin osoitteeseen `?kohtaus=koira`, `?kohtaus=tonttu`, `?kohtaus=lintu`, `?kohtaus=lyhty`, `?kohtaus=lumipyry`, `?kohtaus=poro`, `?kohtaus=tahti` tai `?kohtaus=tietajat`.

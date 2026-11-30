@@ -1,39 +1,39 @@
 function makeBookPerformer(who) {
-  const angular = who === 'jussi';
-  const body = angular
-    ? '<path d="M43 91l9-8 10 3 8-7 12 4 10-3 12 10 15 3 3 22-14 9-17-4-14 4-16-6-15 1-6-12Z" fill="#d69a70"/><path d="m52 92 25-4 7 29-22-3Z" fill="#b77158" stroke="none"/><path d="m88 88 18 5 6 19-19 6Z" fill="#f4c095" stroke="none"/><path d="m48 98 7-3m13 1 5-4m9 13 6-4m12-6 6 2" class="dog-fur"/>'
-    : '<path d="M39 100q-2-11 7-15 3-9 13-6 7-8 16-3 10-5 18 1 12-2 17 8 12 2 12 13 6 9-1 17-5 10-17 8-8 5-18 0-11 4-19-1-12 4-18-5-12-2-10-17Z" fill="#f4dfbf"/><path d="M47 96q3-15 19-12l10 33q-21 5-29-8Z" fill="#679289" stroke="none"/><path d="m83 88 7-2m8 9 7 2m-27 13 6 2m18-6 6-3" class="dog-fur"/>';
-  const head = angular
-    ? '<path d="m108 70-2-18 9-9 2-11 11 5 9-7 9 13 10 3 6 15 13 3-1 16-16 8-17-3-14 6-15-9Z" fill="#e8b68a"/><path d="m142 62 19-2 14 6-2 12-16 7-18-8Z" fill="#f8d9ae" stroke="none"/><path d="m126 37 6 8m5-9 4 7m-22 35 6 4" class="dog-fur"/>'
-    : '<path d="M105 64q-7-7-2-15-3-10 6-15 1-10 12-10 6-9 16-4 10-3 16 6 12 1 14 12 8 5 6 15 7 8 1 16 1 11-11 14-9 9-20 4-11 5-19-3-12 0-16-11-7-2-3-9Z" fill="#fff0da"/><path d="M145 61q17-8 27 2 7 11-8 17-15 3-22-7Z" fill="#e8c9a4" stroke="none"/><path d="m116 34 5 2m17-11 3 5m12 8 5 3m-32 37 5 3" class="dog-fur"/>';
-  const ear = angular
-    ? '<path d="m115 43-14 5-8 32 7 15 14-11 7-27Z" fill="#825849"/><path d="m107 54-5 24 3 7" class="dog-fur" stroke="#f4c095"/>'
-    : '<path d="M111 40q-9-5-16 3-6 8-2 15-5 10 3 15 1 9 12 7 9-4 8-14 6-8 1-15 1-8-6-11Z" fill="#1d7874"/><path d="m100 48-2 10m4 7 3 6" class="dog-fur" stroke="#f4dfbf"/>';
-  const tail = angular
-    ? '<path d="M46 98Q24 90 24 73q-1-13 9-16l6 7-4 7-5-1q-3 12 10 17" fill="none" stroke="#bc7b5d" stroke-width="9"/><path d="m23 73-6-2m8-6-4-5m15-2 3-5" class="dog-fur"/>'
-    : '<path d="M44 98Q23 92 20 76q-10-5-5-13-6-10 3-15 1-10 12-8 7-7 13 1 11 1 11 11 6 7-2 14-2 12-14 10-4 9 7 14" fill="#fff0da"/><path d="M24 57q10-7 15 2m-16 8 7 1" class="dog-fur"/>';
-  const farLegs = '<g class="dog-part dog-hind dog-hind-far"><path d="m63 111-1 29 9 7H54l-2-9 3-27Z" fill="var(--dog-leg-shadow)"/></g><g class="dog-part dog-front dog-front-far"><path d="m112 111 2 28 11 8h-19l-4-36Z" fill="var(--dog-leg-shadow)"/></g>';
-  const front = angular ? 'm113 107 8 4-1 27 12 7-2 5h-23l-4-8 1-32Z' : 'M108 108q6-4 13 0l-2 29q12 3 10 10-7 4-22 1l-3-9Z';
-  const hind = angular ? 'm54 108 11 3-2 25 9 8-3 5H48l-3-8Z' : 'M47 109q8-6 16 1l-2 27q13 2 11 10-8 4-25 1l-5-10Z';
-  return `<button type="button" class="book-figure book-figure-${who}" data-activity="idle" data-emotion="curious">
-    <svg class="book-figure-print" viewBox="0 0 180 164" aria-hidden="true" stroke="#263331" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  const cream = who === 'jussi';
+  const coat = cream ? '#fff0da' : '#202727';
+  const shade = cream ? '#e8c9a4' : '#3a4542';
+  const earInk = cream ? '#dcae83' : '#141c1d';
+  const body = cream
+    ? '<path d="M42 96q-3-10 8-14 5-9 15-5 8-7 17-2 10-4 18 2 11-2 15 8 10 2 9 13 5 9-3 16-4 10-16 8-9 6-18 1-10 4-19-1-11 3-17-5-12-1-9-21Z" fill="#fff0da"/><path d="m48 94 22-12 12 36-21-2Z" fill="#e8c9a4" stroke="none"/><path d="m87 87 19 5-9 19Z" fill="#f4dfbf" stroke="none"/><path d="M50 102q-4-6 2-8t6 3m25 11q-5-6 1-8t6 2m11-12q-3-5 3-5" class="dog-fur"/>'
+    : '<path d="M41 97q-5-9 5-14 3-10 14-8 6-8 17-4 9-6 18 1 11-3 17 5 12 1 12 12 7 8 1 16 1 12-11 15-7 9-18 5-12 6-20 0-11 5-18-4-12 1-15-9-8-3-2-15Z" fill="#202727"/><path d="m49 90 22-10 8 40-21-5Z" fill="#3a4542" stroke="none"/><path d="m91 85 20 10-12 18Z" fill="#2b3835" stroke="none"/><path d="M53 94q-5-5 0-8t7 4m24 23q-5-6 1-9t6 3m15-11q5-4 7 1" class="dog-fur"/>';
+  const head = cream
+    ? '<path d="M105 68q-8-6-4-15-6-8 1-15-1-10 10-12 3-10 13-7 7-10 16-4 10-5 16 4 11-1 14 9 10 4 8 14 8 7 2 16 5 10-4 15-1 11-13 12-8 8-18 3-10 5-19-2-13 0-17-10-8 0-5-8Z" fill="#fff0da"/><path d="M118 67q6-12 19-7 8-8 18 0 12-3 15 9 0 14-15 16-15 6-25-2-12 0-12-16Z" fill="#f4dfbf" stroke="none"/><path d="M116 30q-4-6 1-8t8 3m10-2q0-6 5-5t4 6m11 8q7-2 7 4m-49 29q-3 5 3 7" class="dog-fur"/>'
+    : '<path d="M102 63q-7-8-1-15-5-9 3-15 1-11 12-11 5-9 15-5 7-7 16-1 12-2 16 8 11 2 12 13 9 5 5 15 6 10-1 18 0 11-12 13-9 9-20 4-10 7-19 0-12 1-17-10-10-3-9-14Z" fill="#202727"/><path d="m113 35 19-10 14 16-21 9Z" fill="#35423e" stroke="none"/><path d="M122 66q9-10 19-4 11-7 21 3 10 13-5 19-17 5-30-2-9-5-5-16Z" fill="#55605a" stroke="none"/><path d="M116 30q-5-5 1-7t8 4m12-7q6-4 8 3m14 11q7-2 7 4m-52 34q-4 4 2 6" class="dog-fur"/>';
+  const ears = `<g class="dog-part dog-ear"><path d="${cream ? 'M109 36q-13-5-18 6-6 7-1 16-5 8 1 15 0 10 11 11 10 2 14-9 7-4 5-14 6-10-1-16-1-8-11-9Z' : 'M110 34q-12-5-18 5-7 6-3 14-6 8 0 16-2 10 9 13 10 4 15-6 7-4 4-15 5-9-1-14 2-9-6-13Z'}" fill="${earInk}"/><path d="M98 46q-6 5-2 10m8 7q-5 6 1 10" class="dog-fur"/></g><g class="dog-part dog-ear-far"><path d="${cream ? 'M163 33q11-4 15 8 7 5 3 14 5 8-1 15-1 11-11 9-10-1-10-12-6-7-1-16-3-11 5-18Z' : 'M165 33q10-3 13 8 8 6 2 15 4 10-3 15-2 10-12 6-9-4-6-14-6-9 0-16-2-10 6-14Z'}" fill="${cream ? '#e2b991' : '#172122'}"/><path d="m171 44 2 7-3 8" class="dog-fur"/></g>`;
+  const tail = `<path d="M45 99Q27 94 24 80q-12-3-9-13-6-8 2-14 0-10 11-9 7-7 14 0 11 1 10 12 5 8-2 14-5 9-15 6-1 12 10 17" fill="${coat}"/><path d="M23 60q7-7 13 0m-11 9 8 0" class="dog-fur"/>`;
+  const front = 'M108 108q6-4 13 0l-2 29q12 3 10 10-7 4-22 1l-3-9Z';
+  const hind = 'M47 109q8-6 16 1l-2 27q13 2 11 10-8 4-25 1l-5-10Z';
+  const eyes = [126, 151].map((x, index) => `<g class="dog-eye" style="--eye-cx:${x}px;--eye-cy:${index ? 55 : 54}px"><circle cx="${x}" cy="${index ? 55 : 54}" r="7" fill="${cream ? '#efd4b4' : '#8b9587'}" stroke="none" opacity="${cream ? '.7' : '.62'}"/><g class="dog-gaze"><g class="dog-iris"><circle class="dog-pupil" cx="${x}" cy="${index ? 55 : 54}" r="4.6" fill="#070d0e" stroke="none"/><circle cx="${x - 1.2}" cy="${index ? 53.4 : 52.4}" r=".85" fill="#fff0da" stroke="none"/></g></g></g>`).join('');
+  return `<button type="button" class="book-figure book-figure-${who}" data-coat="${cream ? 'cream' : 'black'}" data-activity="idle" data-emotion="curious">
+    <svg class="book-figure-print" viewBox="0 0 190 164" aria-hidden="true" stroke="${cream ? '#5c5545' : '#b8b39c'}" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
       <path class="dog-ground" d="M23 152q59-3 134 0" fill="none" stroke="#679289" stroke-width="1.2"/>
-      <g class="dog-locomotion dog-motion"><g ${angular ? '' : 'transform="translate(180 0) scale(-1 1)"'}>
-        ${farLegs}<g class="dog-part dog-tail-anchor"><g class="dog-motion dog-tail">${tail}</g></g>
+      <g class="dog-locomotion dog-motion"><g ${cream ? '' : 'transform="translate(190 0) scale(-1 1)"'}>
+        <g class="dog-part dog-hind dog-hind-far"><path d="m63 111-1 29 9 7H54l-2-9 3-27Z" fill="${shade}"/></g><g class="dog-part dog-front dog-front-far"><path d="m112 111 2 28 11 8h-19l-4-36Z" fill="${shade}"/></g>
+        <g class="dog-part dog-tail-anchor"><g class="dog-motion dog-tail">${tail}</g></g>
         <g class="dog-part dog-torso"><g class="dog-motion dog-breath">${body}</g></g>
-        <g class="dog-part dog-hind dog-hind-near"><path d="${hind}" fill="${angular ? '#ce926a' : '#f9e8ce'}"/><path d="m52 144 5 1m5 0 4 1" class="dog-fur"/></g>
-        <g class="dog-part dog-front dog-front-near"><path d="${front}" fill="${angular ? '#edb886' : '#fff0da'}"/><path d="m111 145 5 1m5 0 4 1" class="dog-fur"/></g>
-        <g class="dog-part dog-head"><g class="dog-motion dog-head-life">${head}
-          <path d="${angular ? 'm122 85 18 1-2 8-17-1Z' : 'm119 83 23 4-2 7-23-5Z'}" fill="${angular ? '#ee2e31' : '#1d7874'}"/>
-          <path d="m128 92 7 1-1 8-7-1Z" fill="#f4c095" stroke-width="1"/><path d="m130 94 2 0m-2 3 2 0" stroke-width=".7"/>
-          <path class="dog-brow dog-part" d="M132 46q5-4 10-1" fill="none"/>
-          <g class="dog-eyes-open dog-motion"><ellipse cx="139" cy="55" rx="4.4" ry="5.4" fill="#fff8e9" stroke-width="1.1"/><circle class="dog-pupil dog-part" cx="140" cy="55" r="2.4" fill="#071e22" stroke="none"/></g>
-          <path class="dog-eyes-closed" d="m134 56 4 2 5-3" fill="none" stroke-width="2.2"/>
-          <path d="m169 62 8 2-2 5-7 1-3-4Z" fill="#071e22" stroke="none"/>
-          <path class="dog-mouth-smile" d="M159 72q5 5 11-1" fill="none" stroke-width="1.5"/>
-          <ellipse class="dog-mouth-howl" cx="170" cy="74" rx="4.2" ry="6" fill="#071e22" stroke="none"/>
-          <path class="dog-tongue" d="M162 75v6q4 5 7-1l-1-6Z" fill="#ee6c62" stroke-width=".8"/>
-          <g class="dog-part dog-ear">${ear}</g>
+        <g class="dog-part dog-hind dog-hind-near"><path d="${hind}" fill="${coat}"/><path d="m52 144 5 1m5 0 4 1" class="dog-fur"/></g>
+        <g class="dog-part dog-front dog-front-near"><path d="${front}" fill="${coat}"/><path d="m111 145 5 1m5 0 4 1" class="dog-fur"/></g>
+        <g class="dog-part dog-head"><g class="dog-motion dog-head-life">${head}${ears}
+          <path d="m120 86 28 1-3 7-24-1Z" fill="${cream ? '#ee2e31' : '#1d7874'}"/>
+          <path d="m131 94 7-1 2 7-7 1Z" fill="#f4c095" stroke-width=".8"/>
+          <path class="dog-brow dog-part" d="M121 45q4-3 9-1m17 1q5-3 9 1" fill="none"/>
+          <g class="dog-eyes-open dog-motion">${eyes}</g>
+          <path class="dog-eyes-closed" d="m122 55 4 2 5-2m16 1 4 2 5-3" fill="none" stroke-width="1.8"/>
+          <path d="M133 69q7-4 14 0l-2 7-5 2-6-3Z" fill="#070d0e" stroke="none"/>
+          <path class="dog-mouth-smile" d="M140 77v4m-8 0q4 5 8 0 5 5 9-1" fill="none" stroke="${cream ? '#5c5545' : '#d0c4a9'}" stroke-width="1.2"/>
+          <ellipse class="dog-mouth-howl" cx="141" cy="82" rx="4.2" ry="5.2" fill="#070d0e" stroke="none"/>
+          <path class="dog-tongue" d="M138 82v5q3 4 6-1l-1-4Z" fill="#ee6c62" stroke-width=".8"/>
+          <g class="dog-hat"><path d="M108 29q8-22 25-32l25 5 13 14-12 5-9-10-7 17Z" fill="#ee2e31" stroke="#071e22" stroke-width="1.5"/><path d="m130 4 4 20 10-1 8-14Z" fill="#bc3e32" stroke="none"/><path d="m105 27 51-3 3 9-52 5Z" fill="#fff0da" stroke="#071e22"/><path d="m111 31 13-1m7 0 14-1" fill="none" stroke="#cbb999" stroke-width=".8"/><circle cx="171" cy="19" r="6" fill="#f4dfbf" stroke="#071e22"/></g>
         </g></g>
         <g class="dog-pee"><path d="M61 120q-23 4-34 27" fill="none" stroke="#f4c095" stroke-width="1.8" stroke-dasharray="2 6" class="dog-motion dog-stream"/><path d="m21 150 13 1m-9 3 5 0" stroke="#f4c095" stroke-width="1"/></g>
       </g></g>
@@ -41,6 +41,59 @@ function makeBookPerformer(who) {
       <g class="dog-howl-rings" fill="none" stroke="#f4c095"><path class="dog-motion" d="M143 19q9-9 20 0"/><path class="dog-motion" d="M138 11q15-13 31 0"/></g>
     </svg><span class="book-reaction" aria-hidden="true"></span>
   </button>`;
+}
+
+// Event-driven gaze: at most one frame for both dogs, with no idle animation loop.
+function initDogGaze(stage, motion) {
+  const faces = [...stage.querySelectorAll('.book-figure')].map(button => ({button, face: button.querySelector('.dog-head-life')}));
+  let frame = 0, point;
+  const canTrack = () => !motion.matches && !document.hidden && stage.dataset.inView !== 'false' && !document.documentElement.classList.contains('scene-paused');
+  function draw() {
+    frame = 0;
+    if (!point || !canTrack()) return;
+    // Read both head transforms before changing either dog's eye styles.
+    for (const target of faces) {
+      const matrix = target.face.getScreenCTM();
+      target.local = matrix ? new DOMPoint(point.x, point.y).matrixTransform(matrix.inverse()) : null;
+    }
+    for (const {button, local} of faces) {
+      if (!local) continue;
+      const x = local.x - 139, y = local.y - 55;
+      button.style.setProperty('--gaze-x', `${(Math.tanh(x / 75) * 2.2).toFixed(2)}px`);
+      button.style.setProperty('--gaze-y', `${(Math.tanh(y / 75) * 1.8).toFixed(2)}px`);
+      button.style.setProperty('--eye-response', (.98 + .16 * Math.max(0, 1 - Math.hypot(x, y) / 260)).toFixed(3));
+    }
+  }
+  function queue(event) {
+    if (!canTrack()) return;
+    point = {x: event.clientX, y: event.clientY};
+    if (!frame) frame = requestAnimationFrame(draw);
+  }
+  function reset() {
+    cancelAnimationFrame(frame); frame = 0; point = undefined;
+    for (const {button} of faces) {
+      button.style.setProperty('--gaze-x', '0px');
+      button.style.setProperty('--gaze-y', '0px');
+      button.style.setProperty('--eye-response', '1');
+    }
+  }
+  window.addEventListener('pointermove', event => { if (event.pointerType !== 'touch') queue(event); }, {passive: true});
+  stage.addEventListener('pointerdown', queue, {passive: true});
+  window.addEventListener('blur', reset);
+  document.addEventListener('visibilitychange', reset);
+  motion.addEventListener('change', reset);
+}
+
+function createDogHatGesture(now = () => performance.now()) {
+  let taps = 0, first = 0;
+  return () => {
+    const time = now();
+    if (!taps || time - first > 1600) { taps = 0; first = time; }
+    taps++;
+    if (taps < 3) return false;
+    taps = 0;
+    return true;
+  };
 }
 
 const dogActivityControllers = new WeakMap();
@@ -218,6 +271,7 @@ function initBookPerformers(stage, motion) {
     let glint = 0;
     let show = 0;
     let activityStep = 0;
+    const hatGesture = createDogHatGesture();
     const activities = who === 'jussi' ? ['sit', 'lie', 'sleep', 'run', 'pee', 'howl', 'happy'] : ['lie', 'sleep', 'stretch', 'howl', 'run', 'pee', 'sit', 'happy'];
     let cleanup;
     function react(mode, full) {
@@ -265,7 +319,8 @@ function initBookPerformers(stage, motion) {
         : { idle: 'katselee ympärilleen', sniff: 'nuuskii', sit: 'istuu', lie: 'makaa', sleep: 'nukkuu', stretch: 'venyttelee', run: 'juoksee', pee: 'pissaa', howl: 'ulvoo', happy: 'heiluttaa häntäänsä' };
       const activity = descriptions[button.dataset.activity] || descriptions.idle;
       const action = swedish ? 'Tryck för en ny rörelse och en överraskning' : 'Paina: uusi liike ja yllätys';
-      button.setAttribute('aria-label', `${name} ${activity}. ${action}.`);
+      const hat = button.dataset.hat === 'on' ? (swedish ? ' Tomteluva på huvudet.' : ' Tonttulakki päässä.') : '';
+      button.setAttribute('aria-label', `${name} ${activity}.${hat} ${action}.`);
     }
     button.addEventListener('pointerenter', event => {
       if (event.pointerType !== 'touch') peek();
@@ -274,14 +329,21 @@ function initBookPerformers(stage, motion) {
       if (button.matches(':focus-visible')) peek();
     });
     button.addEventListener('click', () => {
-      performDogActivity(button, activities[activityStep++ % activities.length]);
-      react(shows[show++ % shows.length], true);
+      const revealHat = hatGesture() && button.dataset.hat !== 'on';
+      if (revealHat) button.dataset.hat = 'on';
+      performDogActivity(button, revealHat ? 'happy' : activities[activityStep++ % activities.length]);
+      react(revealHat ? 'stars' : shows[show++ % shows.length], true);
       activateDuet(button);
+      if (revealHat) {
+        status.textContent = document.documentElement.lang === 'sv' ? 'Tre tryck: bokhunden fick en tomteluva!' : 'Kolme napautusta: kirjakoira sai tonttulakin!';
+        localize();
+      }
     });
     document.addEventListener('calendar-language', localize);
     button.addEventListener('dog-activity', localize);
     localize();
   }
+  initDogGaze(stage, motion);
 }
 
 function makeBauhausTree(seed,x,width,bottom,depth){

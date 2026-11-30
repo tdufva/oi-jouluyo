@@ -193,6 +193,7 @@
 /* Two different Klee-like dogs. Pose changes reuse the same small SVG rig. */
 .book-figure {
   --dog-leg-shadow: #9c6b52;
+  --gaze-x: 0px; --gaze-y: 0px; --eye-size: 1; --eye-response: 1;
   --torso-x: 0px; --torso-y: 0px; --torso-angle: 0deg; --torso-width: 1; --torso-height: 1;
   --head-x: 0px; --head-y: 0px; --head-angle: 0deg;
   --front-x: 0px; --front-y: 0px; --front-angle: 0deg;
@@ -203,7 +204,8 @@
 .book-figure-mariah { --dog-leg-shadow: #b2c3ac; --dog-side: -1; --wag-speed: 3.1s; --stride: .46s; }
 .dog-part { transform-box: view-box; transition: transform .85s cubic-bezier(.4,0,.2,1), opacity .5s; }
 .book-figure .dog-motion { transform-box: view-box; }
-.dog-fur { fill: none; stroke-width: 1.3; opacity: .8; }
+.dog-fur { fill: none; stroke-width: 1.05; opacity: .7; }
+.book-figure[data-coat="black"] .dog-fur { opacity: .48; }
 .dog-torso { transform-origin: 88px 109px; transform: translate(var(--torso-x),var(--torso-y)) rotate(var(--torso-angle)) scale(var(--torso-width),var(--torso-height)); }
 .dog-breath { transform-origin: 88px 117px; }
 .dog-head { transform-origin: 119px 81px; transform: translate(var(--head-x),var(--head-y)) rotate(var(--head-angle)); }
@@ -211,22 +213,30 @@
 .dog-hind { transform-origin: 56px 112px; transform: translate(var(--hind-x),var(--hind-y)) rotate(var(--hind-angle)); }
 .dog-front-far,.dog-hind-far { opacity: .76; }
 .dog-ear { transform-origin: 112px 43px; transform: rotate(var(--ear-angle,0deg)); }
+.dog-ear-far { transform-box: view-box; transform-origin: 167px 43px; transform: rotate(calc(var(--ear-angle,0deg) * -.55)); transition: transform .85s cubic-bezier(.4,0,.2,1); }
 .dog-tail-anchor { transform: translate(var(--tail-x),var(--tail-y)); }
 .book-figure .dog-tail { transform-origin: 44px 97px; animation: dog-tail-wag var(--wag-speed) ease-in-out infinite; }
 .dog-eyes-open { transform-origin: 139px 55px; animation: dog-blink 9.7s linear infinite; }
 .book-figure-mariah .dog-eyes-open { animation-duration: 12.3s; animation-delay: -4s; }
 .dog-brow { transform-origin: 137px 47px; transform: rotate(-9deg); }
+.dog-gaze { transform: translate(var(--gaze-x), var(--gaze-y)); transition: transform .2s ease-out; }
+.dog-iris { transform-box: view-box; transform-origin: var(--eye-cx) var(--eye-cy); transform: scale(calc(var(--eye-size) * var(--eye-response))); transition: transform .4s ease-out; }
+.dog-hat { transform-box: view-box; transform-origin: 135px 29px; opacity: 0; transform: translateY(-6px) rotate(-8deg) scale(.65); transition: opacity .5s, transform .7s cubic-bezier(.16,1,.3,1); pointer-events: none; }
+.book-figure[data-hat="on"] .dog-hat { opacity: 1; transform: none; }
 .dog-eyes-closed,.dog-mouth-howl,.dog-tongue { opacity: 0; transition: opacity .35s; }
 .dog-mouth-smile,.dog-eyes-open { transition: opacity .35s; }
 .dog-dream,.dog-howl-rings,.dog-pee { opacity: 0; pointer-events: none; transition: opacity .6s; }
 .dog-dream text { font: 700 18px var(--font-ui,monospace); fill: #f4c095; stroke: none; }
 .book-figure-mariah .dog-dream { transform: translateX(-90px); }
 .book-figure-mariah .dog-howl-rings { transform: translateX(-120px); }
-.book-figure[data-emotion="happy"],.book-figure[data-emotion="excited"] { --wag-angle: 28deg; --wag-speed: .47s; --ear-angle: -8deg; }
+.book-figure[data-emotion="happy"],.book-figure[data-emotion="excited"] { --wag-angle: 28deg; --wag-speed: .47s; --ear-angle: -8deg; --eye-size: 1.14; }
 .book-figure[data-emotion="happy"] .dog-brow { transform: translateY(-2px) rotate(-16deg); }
 .book-figure[data-emotion="happy"] .dog-tongue,.book-figure[data-emotion="excited"] .dog-tongue { opacity: 1; }
+.book-figure[data-emotion="drowsy"] { --eye-size: .76; }
 .book-figure[data-emotion="drowsy"] .dog-brow { transform: translateY(3px) rotate(7deg); }
-.book-figure[data-emotion="curious"] .dog-pupil { transform: translate(1px,-.5px); }
+.book-figure[data-emotion="curious"] { --eye-size: 1.04; }
+.book-figure[data-emotion="proud"] { --eye-size: 1.1; }
+.book-figure[data-emotion="concentrating"] { --eye-size: .86; }
 .book-figure[data-activity="happy"] { --head-y: -3px; --head-angle: -7deg; }
 .book-figure[data-activity="sit"] { --torso-x: -8px; --torso-y: 9px; --torso-angle: -18deg; --torso-width: .83; --hind-x: -5px; --hind-y: 17px; --hind-angle: -67deg; --tail-x: -11px; --tail-y: 15px; --head-x: -9px; --head-angle: -7deg; --wag-speed: 2.9s; }
 .book-figure[data-activity="lie"],.book-figure[data-activity="sleep"] { --torso-y: 35px; --torso-height: .7; --head-x: -2px; --head-y: 52px; --head-angle: 7deg; --front-x: 8px; --front-y: 31px; --front-angle: -65deg; --hind-x: 2px; --hind-y: 35px; --hind-angle: 79deg; --tail-y: 34px; --tail-rest: -18deg; --wag-angle: 5deg; --wag-speed: 4s; --ear-angle: 9deg; }
@@ -279,7 +289,8 @@
 }
 @media (prefers-reduced-motion:reduce) {
   #stage-performers .dog-motion,#stage-performers .dog-front,#stage-performers .dog-hind { animation: none !important; }
-  #stage-performers .dog-part { transition: none; }
+  #stage-performers .dog-part, #stage-performers .dog-gaze, #stage-performers .dog-iris,
+  #stage-performers .dog-ear-far, #stage-performers .dog-hat { transition: none; }
 }
 
 /* Keep the scene controls in the artwork and the effects out of the hit targets. */
