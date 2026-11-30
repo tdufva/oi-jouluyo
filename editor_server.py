@@ -99,6 +99,10 @@ def valid_entry(entry):
             raise EditorError('Kirjan tai kappaleen tiedot ovat virheelliset.')
         clean[key] = value.strip()
     image = clean['kuva']
+    if 'kuvaLevea' in entry:
+        if not isinstance(entry['kuvaLevea'], bool):
+            raise EditorError('Kuvan asettelun pitää olla tosi tai epätosi.')
+        clean['kuvaLevea'] = entry['kuvaLevea']
     url = urlsplit(image)
     if image and not (url.scheme == 'https' and url.netloc and not url.username and not url.password):
         path = Path(unquote(image))

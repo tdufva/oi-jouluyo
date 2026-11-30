@@ -50,7 +50,7 @@ Avaa [kalenteri](http://localhost:4173/) tai [muokkauslomake](http://localhost:4
 
 Julkisessa kalenterissa esikatselukytkin ja `esikatselu=1` eivät ohita aikarajoja. Luukut avautuvat 1.–24.12.2026 keskiyöllä Suomen aikaa. Aiemmat luukut jäävät auki; vuoden jälkeen kalenteria voi lukea arkistona. Luukusta palataan kalenteriin sulkemispainikkeella, eikä luukkujen välillä ole edellinen/seuraava-navigointia. GitHub Pages on staattinen sivusto: tämä rajaa kalenterin käyttöliittymää, eikä salaa julkisen repositorion tai palvelimen sisältötiedostoja.
 
-Päivämäärälukitus käyttää kävijän selaimen paikallista aikaa. Vuoden 2026 jälkeen luukut jäävät auki. GitHub Pages on staattinen ja luukkutiedostot ovat julkisia. Tavallinen kalenterinäkymä näyttää luukut päivämäärän mukaan.
+Päivän vaihtuminen ajastetaan seuraavan Suomen keskiyön ensimmäiseen millisekuntiin. Auki oleva sivu päivittyy ilman 30 sekunnin tarkistusväliä; päivän vaihtuminen ei käynnistä jo luettavan luukun musiikkia uudelleen. Selaimen lepotila voi pysäyttää ajastimet, joten sivu tarkistaa päivän myös heti näkyviin palattaessa, ikkunan aktivoituessa ja selainhistoriasta palattaessa. Aikaraja tarkistetaan lisäksi jokaisella avausyrityksellä. Ajan lähde on kävijän laitteen kello, jonka päivämäärä tulkitaan aina Europe/Helsinki-aikavyöhykkeellä.
 
 ## Julkaisu ja kuvitus
 

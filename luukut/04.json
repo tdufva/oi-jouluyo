@@ -1,18 +1,21 @@
 {
   "fi": {
-    "otsikko": "Les Misérables — Kurjat",
-    "teema": "Armo",
-    "teksti": "Jean Valjeanin tarina kutsuu ajattelemaan armoa ja ihmisarvoa. Miltä maailma näyttäisi, jos toisen tulevaisuus olisi tärkeämpi kuin hänen menneisyytensä?",
-    "kuvateksti": ""
+    "otsikko": "Vuoden puhutuin antiikin Kreikkaan sijoittuva elokuva",
+    "teema": "Seikkailu, alfa-uros, antiikin Kreikka, elokuva",
+    "teksti": "4. joulukuuta matka jouluun tuntuu tässä vaiheessa Odysseuksen pitkältä matkalta Välimerellä. Matkalla kohti viisaita tietäjiä ja joulupukkia meitä vaanivat Lucia-neidot, nuuskivat ja kaiken näkevät tontut, vielä kolme adventtia ja vuoden pimein päivä.\n\nYksi vuoden puhutuimmista Kreikan antiikkiin liittyvistä elokuvista lienee tänä vuonna ollut *Odysseus*. Kesällä mietimme, että ennen kuin voimme katsoa Nolanin elokuvan, meidän pitää olla sen verran sivistyneitä, että olemme lukeneet tuon kirjan, ja tuo sivistyksellinen aukko oli toki jo muutenkin korjattava.\n\nAloitimme paikkauksen kuuntelemalla ensin Bildningspoddenin [Sommar med Odysséen -podcast-sarjan](https://soundcloud.com/user-676130804/01-sommar-med-odyss-en). Sen jälkeen kuuntelimme *Odysseuksen*, englanninkielisenä Ian Johnstonin käännöksenä. Ja, no, siihen se jäikin. Nolanin *Odysseus* on edelleen katsomatta. Osin koska IMAX-teattereita ei löydy läheltä, ja mitenkä muuten filmin voi edes katsoa? Osin siksi, että IMAX-teatteria ei löydy kotisohvalta.\n\n*Odysseuksessa* huomioni herätti se, miten vähän ja miten paljon tarinoiden kerronta on muuttunut. Erityisesti alussa *Odysseus* tuntuu melko nykyaikaiselta proosalta. Ja tarinan edetessä se tuntuu todella vanhalta. Fyysinen kokemukseni oli, että 80 prosenttia kirjasta oli ikuista matkaa johonkin ja alfa-urosten älyttömyyttä. Loppuosa oli ajatuksia herättävää ja elähdyttävää.\n\nNolanin *Odysseuksen* kanssa voisi hyvin sopia jokin Bing Crosby -henkinen Hollywood-versio, mutta Homeroksen kirja vaatii seurakseen muinaiskreikaksi käännetyn version, joka, kuinka muutenkaan, löytyy internetin kätköistä ja YouTubesta. Jos Odysseuksella olisi ollut sopiva striimauspalvelu mukanaan, kenties hänkin olisi laulua kuunnellut? Kuinkahan Odysseukselta olisi onnistunut ”tonen”?",
+    "kuvateksti": "Homeroksen Odyssey-kirjan kansi, jossa Odysseus purjehtii seireenien ohi."
   },
   "sv": {
-    "otsikko": "Les Misérables — Samhällets olycksbarn",
-    "teema": "Nåd",
-    "teksti": "Jean Valjeans berättelse bjuder in till tankar om nåd och människovärde. Hur skulle världen se ut om en människas framtid vägde tyngre än hennes förflutna?",
-    "kuvateksti": ""
+    "otsikko": "Årets mest omtalade film som utspelar sig i antikens Grekland",
+    "teema": "Äventyr, alfahanne, antikens Grekland, film",
+    "teksti": "Den 4 december känns vägen till jul vid det här laget som Odysseus långa resa över Medelhavet. På väg mot de vise männen och jultomten lurar lucior, snokande och allseende tomtar, ännu tre adventssöndagar och årets mörkaste dag.\n\nEn av årets mest omtalade filmer med koppling till antikens Grekland torde i år ha varit *Odysséen*. I somras tänkte vi att innan vi kan se Nolans film måste vi vara så pass bildade att vi har läst boken. Den där bildningsluckan behövde förstås fyllas i vilket fall som helst.\n\nVi började fylla luckan genom att först lyssna på Bildningspoddens podcastserie [Sommar med Odysséen](https://soundcloud.com/user-676130804/01-sommar-med-odyss-en). Därefter lyssnade vi på *Odysséen* på engelska, i Ian Johnstons översättning. Och, tja, där tog det slut. Nolans *Odysséen* är fortfarande osedd. Dels för att det inte finns någon IMAX-biograf i närheten – och hur skulle man annars ens kunna se filmen? Dels för att det inte finns någon IMAX-biograf i soffan hemma.\n\nDet som slog mig med *Odysséen* var hur lite och hur mycket berättandet har förändrats. Särskilt i början känns *Odysséen* som rätt modern prosa. Och ju längre berättelsen fortskrider, desto uråldrigare känns den. Min kroppsliga upplevelse var att 80 procent av boken bestod av eviga resor någonstans och alfahannigt trams. Resten var tankeväckande och livgivande.\n\nTill Nolans *Odysséen* skulle någon Hollywood-version i Bing Crosbys anda kunna passa bra, men Homeros bok kräver en version på antik grekiska. Och var skulle den annars finnas om inte i internets gömmor och på YouTube? Om Odysseus hade haft en lämplig streamingtjänst med sig kanske också han hade lyssnat på sången? Hur skulle Odysseus ha klarat ”tonen”?",
+    "kuvateksti": "Omslaget till Homeros Odyssey, med Odysseus som seglar förbi sirenerna."
   },
-  "tekija": "Victor Hugo",
-  "kuva": "",
-  "youtube": "",
+  "tekija": "Homer",
+  "kirjanNimi": "Odyssey",
+  "kuva": "assets/luukut/04-homer-odyssey.jpg",
+  "esittaja": "Found in Antiquity: Ancient Greek",
+  "kappaleenNimi": "ῶ νῦξ ἱερά | O Holy Night in Ancient Greek",
+  "youtube": "https://www.youtube.com/watch?v=4syIDWpIyGc",
   "appleMusic": ""
 }

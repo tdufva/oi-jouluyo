@@ -40,6 +40,12 @@
 }
 
 .door-body { max-width: 68ch; margin: 1.5rem auto; font-size: 1rem; line-height: 1.8; overflow-wrap: anywhere; }
+.modal-grid.modal-grid-wide { grid-template-columns: minmax(0, 1fr); }
+.modal-grid-wide .modal-art { width: 100%; }
+.modal-grid-wide .modal-illustration { max-height: none; height: auto; }
+.door-image-hint { display: block; font-size: .875rem; margin: .6rem 0 1rem; text-decoration: underline; text-underline-offset: .2em; }
+.door-image-zoom { display: block; color: inherit; cursor: zoom-in; text-decoration: none; }
+.door-image-zoom:focus-visible { outline: 3px solid #071e22; outline-offset: 4px; }
 .door-body .door-paragraph { margin: 0 0 1.2em; }
 #book-modal .door-body a {
   color: #134a46; text-decoration: underline; text-decoration-thickness: .09em;

@@ -14,5 +14,18 @@ const calendarAccess = (() => {
   function available(day, now = new Date()) {
     return Number.isInteger(day) && day >= 1 && day <= 24 && dateKey(now) >= year * 10000 + 1200 + day;
   }
-  return {dateKey, localHost, available};
+  function untilMidnight(now = new Date()) {
+    const start = now.getTime();
+    if (!Number.isFinite(start)) return 60000;
+    const today = dateKey(now);
+    // Find the first millisecond of the next Helsinki day, including 23/25-hour DST days.
+    let low = start, high = start + 26 * 60 * 60 * 1000;
+    while (high - low > 1) {
+      const middle = Math.floor((low + high) / 2);
+      if (dateKey(new Date(middle)) === today) low = middle;
+      else high = middle;
+    }
+    return high - start;
+  }
+  return {dateKey, localHost, available, untilMidnight};
 })();

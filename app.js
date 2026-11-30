@@ -13,6 +13,7 @@ const copy = {
     link: 'Etsi teos Finnasta ↗',
     listen: 'Etsi laulu Finnasta ↗',
     illustration: 'Luukun kuvitus',
+    openImage: 'Katso kuva suurempana',
     loading: 'Avataan luukkua…',
     loadError: 'Luukun sisältöä ei saatu ladattua.',
     retry: 'Yritä uudelleen',
@@ -54,6 +55,7 @@ const copy = {
     link: 'Sök boken i Finna ↗',
     listen: 'Sök sången i Finna ↗',
     illustration: 'Luckans illustration',
+    openImage: 'Visa bilden större',
     loading: 'Öppnar luckan…',
     loadError: 'Luckans innehåll kunde inte laddas.',
     retry: 'Försök igen',
@@ -408,6 +410,7 @@ function renderDoorEntry(day, entry) {
   const themes = calendarDesign.split(field('teema'));
   const canonicalThemes = calendarDesign.split(entry.fi?.teema || field('teema'));
   const image = doorContent.imageUrl(entry.kuva);
+  const wideImage = entry.kuvaLevea === true;
   const video = doorContent.youtubeId(entry.youtube);
   const music = doorContent.appleMusic(entry.appleMusic, lang);
   const musicEmbed = doorContent.appleMusicEmbed(entry.appleMusic, lang);
@@ -415,11 +418,11 @@ function renderDoorEntry(day, entry) {
     .map(text => `<p class="door-paragraph">${doorContent.formatInline(text)}</p>`).join('');
   const finnaQuery = encodeURIComponent([bookTitle || title, author].filter(Boolean).join(' '));
   const art = image
-    ? `<img class="modal-illustration" src="${escapeHTML(image)}" alt="${escapeHTML(field('kuvateksti'))}" decoding="async">`
+    ? `${wideImage ? `<a class="door-image-zoom" href="${escapeHTML(image)}" target="_blank" rel="noopener noreferrer" aria-label="${t.openImage}">` : ''}<img class="modal-illustration" src="${escapeHTML(image)}" alt="${escapeHTML(field('kuvateksti'))}" decoding="async">${wideImage ? `<span class="door-image-hint">${t.openImage}</span></a>` : ''}`
     : `<div class="modal-cover">${coverArt(day - 1, false)}<span class="door-number" aria-hidden="true">${doorContent.number(day)}</span></div>`;
 
   $('modal-content').innerHTML = `
-    <div class="modal-grid">
+    <div class="modal-grid${wideImage ? ' modal-grid-wide' : ''}">
       <figure class="modal-art">${art}</figure>
       <div class="modal-text">
         <div class="modal-date">${day}${lang === 'sv' ? '' : '.'} ${t.day}</div>
@@ -544,13 +547,28 @@ render();
 const linkedDay = Number(query.get('luukku'));
 if (Number.isInteger(linkedDay) && linkedDay >= 1 && linkedDay <= doorContent.total) show(linkedDay);
 let calendarDate = calendarAccess.dateKey();
+let midnightTimer;
 function refreshCalendarDate() {
   const nextDate = calendarAccess.dateKey();
   if (nextDate !== calendarDate) {
     calendarDate = nextDate;
     render();
-    if ($('book-modal').open) show(current);
+    const modal = $('book-modal');
+    if (modal.open && (!available(current) || !modal.querySelector('.door-body'))) show(current);
   }
 }
-setInterval(refreshCalendarDate, 30000);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshCalendarDate(); });
+function scheduleCalendarMidnight() {
+  clearTimeout(midnightTimer);
+  midnightTimer = setTimeout(() => {
+    refreshCalendarDate();
+    scheduleCalendarMidnight();
+  }, calendarAccess.untilMidnight());
+}
+function resumeCalendarDate() {
+  refreshCalendarDate();
+  scheduleCalendarMidnight();
+}
+scheduleCalendarMidnight();
+document.addEventListener('visibilitychange', () => { if (!document.hidden) resumeCalendarDate(); });
+window.addEventListener('focus', resumeCalendarDate);
+window.addEventListener('pageshow', resumeCalendarDate);

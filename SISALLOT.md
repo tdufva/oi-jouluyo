@@ -38,4 +38,6 @@ Luukkujen pysyvä järjestys ja teemojen värit ovat `calendar-design.js`-tiedos
 
 Nykyiset teemavärit ovat talon punaisen, persikan, vihreän ja petroolin sävyjä: esimerkiksi rohkeus on punainen, rauha salvianvihreä ja toivo persikkainen. Uusi teema saa automaattisesti pysyvän värin, kunnes sille määritetään oma sävy. Saman teeman suomalainen ja ruotsalainen nimi yhdistetään samaan väriin; uusien teemojen käännökset pidetään samassa järjestyksessä.
 
-Tarkistukset: `node scripts/check-calendar.mjs` ja `python3 scripts/check-editor.py`.
+Laajalle kollaasille voi asettaa `kuvaLevea: true`, jolloin kuva täyttää luukun leveyden ja sen voi avata suurempana. Luukun 3 kansikollaasi sisältää 17 alkuperäistä ruotsinkielistä kantta lukujärjestyksessä; lähdetiedot ovat `assets/luukut/03-gamache-cover-sources.json`-tiedostossa.
+
+Tarkistukset: `node scripts/check-calendar.mjs`, `node scripts/check-calendar-access.mjs` ja `python3 scripts/check-editor.py`.

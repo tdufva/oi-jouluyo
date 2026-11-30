@@ -15,9 +15,16 @@ assert.equal(access.dateKey(first), 20261201);
 assert.equal(access.available(1, before), false);
 assert.equal(access.available(1, first), true);
 assert.equal(access.available(2, first), false);
+assert.equal(access.untilMidnight(before), 1);
+assert.equal(access.untilMidnight(first), 24 * 60 * 60 * 1000);
+assert.equal(access.untilMidnight(new Date('2026-03-29T00:00:00+02:00')), 23 * 60 * 60 * 1000);
+assert.equal(access.untilMidnight(new Date('2026-10-25T00:00:00+03:00')), 25 * 60 * 60 * 1000);
 for (let today = 1; today <= 24; today++) {
   const date = new Date(`2026-12-${String(today).padStart(2, '0')}T00:00:00+02:00`);
   for (let day = 1; day <= 24; day++) assert.equal(access.available(day, date), day <= today, `${today} December, door ${day}`);
+  const beforeOpening = new Date(date.getTime() - 1);
+  assert.equal(access.available(today, beforeOpening), false);
+  assert.equal(access.untilMidnight(beforeOpening), 1, `Exact midnight for door ${today}`);
 }
 for (const day of [0, 25, -1, 1.5, NaN, '1', null]) assert.equal(access.available(day, first), false);
 assert.equal(access.available(1, new Date('invalid')), false);
@@ -97,3 +104,36 @@ for (const reduced of [false, true]) {
   if (reduced) assert.equal(timers.length, 0);
 }
 console.log('All 24 Helsinki opening dates, public preview rejection, locked fetches and animated/reduced-motion return verified.');
+
+// The real app schedules one midnight callback and refreshes a sleeping tab on return.
+let clockNow = new Date('2026-12-02T23:59:59.999+02:00');
+let clockId = 0, renders = 0, hasStory = false;
+const clockTimers = new Map(), docEvents = new Map(), windowEvents = new Map(), shown = [];
+const clockModal = {open: true, querySelector: () => hasStory ? {} : null};
+const clock = vm.createContext({
+  calendarAccess: {dateKey: () => access.dateKey(clockNow), untilMidnight: () => access.untilMidnight(clockNow)},
+  current: 3, available: day => access.available(day, clockNow), $: () => clockModal,
+  render: () => renders++, show: day => shown.push(day),
+  setTimeout: (fn, delay) => {clockTimers.set(++clockId, {fn, delay}); return clockId;},
+  clearTimeout: id => clockTimers.delete(id),
+  document: {hidden: false, addEventListener: (name, fn) => docEvents.set(name, fn)},
+  window: {addEventListener: (name, fn) => windowEvents.set(name, fn)},
+});
+vm.runInContext(app.slice(app.indexOf('let calendarDate =')), clock);
+assert.equal(clockTimers.size, 1);
+assert.equal([...clockTimers.values()][0].delay, 1);
+const midnight = [...clockTimers.values()][0]; clockTimers.clear();
+clockNow = new Date(clockNow.getTime() + 1); midnight.fn();
+assert.equal(renders, 1);
+assert.deepEqual(shown, [3]);
+assert.equal(access.available(4, clockNow), false);
+assert.equal(clockTimers.size, 1);
+assert.equal([...clockTimers.values()][0].delay, 86400000);
+hasStory = true;
+clockNow = new Date('2026-12-04T01:00:00+02:00');
+docEvents.get('visibilitychange')();
+assert.equal(renders, 2);
+assert.deepEqual(shown, [3], 'Keep the previous story and media intact when a new day arrives');
+windowEvents.get('focus')(); windowEvents.get('pageshow')();
+assert.equal(clockTimers.size, 1, 'Resuming must replace the timer instead of duplicating it');
+console.log('Exact midnight scheduling, all 24 millisecond boundaries, DST and tab-resume behavior verified.');

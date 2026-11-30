@@ -43,12 +43,13 @@ class EditorChecks(unittest.TestCase):
             with self.assertRaises(app.EditorError): app.valid_entry(entry)
     def test_chat_metadata_and_apple_iframe_survive_publication_validation(self):
         entry = copy.deepcopy(ENTRY)
-        entry.update(kirjanNimi='Kirjan nimi', esittaja='Laulaja', kappaleenNimi='O helga natt',
+        entry.update(kirjanNimi='Kirjan nimi', esittaja='Laulaja', kappaleenNimi='O helga natt', kuvaLevea=True,
                      appleMusic='<iframe src="https://embed.music.apple.com/fi/album/o-helga-natt/123?i=456&amp;l=fi" onload="alert(1)"></iframe>')
         clean = app.valid_entry(entry)
         self.assertEqual(clean['kirjanNimi'], 'Kirjan nimi')
         self.assertEqual(clean['esittaja'], 'Laulaja')
         self.assertEqual(clean['kappaleenNimi'], 'O helga natt')
+        self.assertTrue(clean['kuvaLevea'])
         self.assertEqual(clean['appleMusic'], 'https://music.apple.com/fi/album/o-helga-natt/123?i=456&l=fi')
         for url in ['https://evil.test/fi/song/a/1', 'https://music.apple.com:8443/fi/song/a/1']:
             entry['appleMusic'] = '<iframe src="'+url+'"></iframe>'

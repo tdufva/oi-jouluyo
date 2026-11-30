@@ -1,0 +1,109 @@
+{
+  "description": "Alla 17 svenska Gamache-romaner utgivna till 2026-11-30. Ett originalomslag per roman i läsordning; samlingsvolymer och olika format är inte dubbletter.",
+  "publisher": "Modernista",
+  "checked": "2026-11-30",
+  "books": [
+    {
+      "part": 1,
+      "title": "Mörkt motiv",
+      "page": "https://www.modernista.se/bocker/morkt-motiv",
+      "cover": "https://www.modernista.se/sites/default/files/styles/omslag-huvudbild/public/bokomslag/penny_morkt_motiv_omslag_poc_0.jpg"
+    },
+    {
+      "part": 2,
+      "title": "Nådastöt",
+      "page": "https://www.modernista.se/bocker/nadastot",
+      "cover": "https://www.modernista.se/sites/default/files/styles/omslag-huvudbild/public/bokomslag/penny_nadastot_omslag_poc_0.jpg"
+    },
+    {
+      "part": 3,
+      "title": "Den grymmaste månaden",
+      "page": "https://www.modernista.se/bocker/den-grymmaste-manaden",
+      "cover": "https://www.modernista.se/sites/default/files/styles/omslag-huvudbild/public/bokomslag/penny_den_grymmaste_manaden_omslag_poc_0.jpg"
+    },
+    {
+      "part": 4,
+      "title": "Ett förbud mot mord",
+      "page": "https://www.modernista.se/bocker/ett-forbud-mot-mord-0",
+      "cover": "https://www.modernista.se/sites/default/files/styles/omslag-huvudbild/public/bokomslag/penny_ett_forbud_mot_mord_omslag_poc.jpg"
+    },
+    {
+      "part": 5,
+      "title": "Ett ohyggligt avslöjande",
+      "page": "https://www.modernista.se/bocker/ett-ohyggligt-avslojande-0",
+      "cover": "https://www.modernista.se/sites/default/files/styles/omslag-huvudbild/public/bokomslag/penny_ett_ohyggligt_avslojande_omslag_poc.jpg"
+    },
+    {
+      "part": 6,
+      "title": "Begrav dina döda",
+      "page": "https://www.modernista.se/bocker/begrav-dina-doda-0",
+      "cover": "https://www.modernista.se/sites/default/files/styles/omslag-huvudbild/public/bokomslag/penny_begrav_dina_doda_omslag_poc_0.jpg"
+    },
+    {
+      "part": 7,
+      "title": "En ljusets lek",
+      "page": "https://www.modernista.se/bocker/en-ljusets-lek",
+      "cover": "https://www.modernista.se/sites/default/files/styles/omslag-huvudbild/public/bokomslag/penny_en_ljusets_lek_omslag_inb_0.jpg"
+    },
+    {
+      "part": 8,
+      "title": "Det vackra mysteriet",
+      "page": "https://www.modernista.se/bocker/det-vackra-mysteriet-0",
+      "cover": "https://www.modernista.se/sites/default/files/styles/omslag-huvudbild/public/bokomslag/penny_det_vackra_mysteriet_omslag_poc.jpg"
+    },
+    {
+      "part": 9,
+      "title": "Hur ljuset tar sig in",
+      "page": "https://www.modernista.se/bocker/hur-ljuset-tar-sig",
+      "cover": "https://www.modernista.se/sites/default/files/styles/omslag-huvudbild/public/bokomslag/penny_hur_ljuset_tar_sig_in_omslag_skiss.jpg"
+    },
+    {
+      "part": 10,
+      "title": "Den långa vägen hem",
+      "page": "https://www.modernista.se/bocker/den-langa-vagen-hem",
+      "cover": "https://www.modernista.se/sites/default/files/styles/omslag-huvudbild/public/bokomslag/penny_den_langa_vagen_hem_omslag_inb_0.jpg"
+    },
+    {
+      "part": 11,
+      "title": "Det ondas väsen",
+      "page": "https://www.modernista.se/bocker/det-ondas-vasen-0",
+      "cover": "https://www.modernista.se/sites/default/files/styles/omslag-huvudbild/public/bokomslag/penny_det_ondas_vasen_omslag_poc_0.jpg"
+    },
+    {
+      "part": 12,
+      "title": "Summan av alla synder",
+      "page": "https://www.modernista.se/bocker/summan-av-alla-synder-0",
+      "cover": "https://www.modernista.se/sites/default/files/styles/omslag-huvudbild/public/bokomslag/penny_summan_av_alla_synder_omslag_poc_0.jpg"
+    },
+    {
+      "part": 13,
+      "title": "Hus av glas",
+      "page": "https://www.modernista.se/bocker/hus-av-glas-0",
+      "cover": "https://www.modernista.se/sites/default/files/styles/omslag-huvudbild/public/bokomslag/penny_hus_av_glas_omslag_poc_0.jpg"
+    },
+    {
+      "part": 14,
+      "title": "De blindas rike",
+      "page": "https://www.modernista.se/bocker/de-blindas-rike",
+      "cover": "https://www.modernista.se/sites/default/files/styles/omslag-huvudbild/public/bokomslag/penny_de_blindas_rike_omslag_inb_1.jpg"
+    },
+    {
+      "part": 15,
+      "title": "En bättre man",
+      "page": "https://www.modernista.se/bocker/en-battre-man-0",
+      "cover": "https://www.modernista.se/sites/default/files/styles/omslag-huvudbild/public/bokomslag/penny_en_battre_man_omslag_poc_0.jpg"
+    },
+    {
+      "part": 16,
+      "title": "Alla djävlar är här",
+      "page": "https://www.modernista.se/bocker/alla-djavlar-ar-har-0",
+      "cover": "https://www.modernista.se/sites/default/files/styles/omslag-huvudbild/public/bokomslag/penny_alla_djavlar_ar_har_omslag_poc_0.jpg"
+    },
+    {
+      "part": 17,
+      "title": "Den galna massan",
+      "page": "https://www.modernista.se/bocker/den-galna-massan",
+      "cover": "https://www.modernista.se/sites/default/files/styles/omslag-huvudbild/public/bokomslag/penny_den_galna_massan_omslag_inb_0.jpg"
+    }
+  ]
+}
