@@ -84,10 +84,14 @@ const copy = {
     storyHelp: 'Lägg till bilden i en Instagram-story och klistra in luckans adress i länkdekalen. Du kan använda evenemangstexten i ett inlägg och lägga till en påminnelse om funktionen finns på ditt konto.',
   },
 };
-let lang='fi', current=1;const $=id=>document.getElementById(id);let opened=[];try{lang=localStorage.getItem('on-lang')==='sv'?'sv':'fi';opened=JSON.parse(localStorage.getItem('on-opened-2026')||'[]');if(!Array.isArray(opened))opened=[];}catch{}
+let lang = siteLanguage.initial(), current = 1;
+const $ = id => document.getElementById(id);
+let opened = [];
+try {
+  opened = JSON.parse(localStorage.getItem('on-opened-2026') || '[]');
+  if (!Array.isArray(opened)) opened = [];
+} catch {}
 const query = new URLSearchParams(location.search);
-const linkedLanguage = query.get('lang');
-if (linkedLanguage === 'fi' || linkedLanguage === 'sv') lang = linkedLanguage;
 const localPreview = calendarAccess.localHost(location.hostname);
 const editorPreview = localPreview && query.get('esikatselu') === '1';
 $('preview-control').hidden = !localPreview;
@@ -183,7 +187,6 @@ function available(day, now = new Date()) {
 function save() {
   try {
     localStorage.setItem('on-opened-2026', JSON.stringify(opened));
-    localStorage.setItem('on-lang', lang);
   } catch {}
 }
 function render() {
@@ -531,7 +534,7 @@ async function show(day, content) {
   });
 }
 document.querySelectorAll('.lang').forEach(button => button.onclick = () => {
-  lang = button.dataset.lang; save(); render();
+  lang = button.dataset.lang; siteLanguage.choose(lang); render();
   if ($('book-modal').open) show(current);
 });
 $('preview').onchange = () => { render(); if ($('book-modal').open) show(current); };

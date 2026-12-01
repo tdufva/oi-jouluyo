@@ -48,6 +48,8 @@ python3 serve.py
 
 Avaa [kalenteri](http://localhost:4173/) tai [muokkauslomake](http://localhost:4173/muokkaa.html). Paikallisella sivulla voit avata kaikki luukut esikatselukytkimellä.
 
+Kalenterin ja podcastarkiston käyttöliittymän kieli valitaan järjestyksessä: osoitteen `lang=fi` tai `lang=sv`, aiempi FI/SV-painikkeella tallennettu valinta ja selaimen kieliluettelon ensimmäinen suomi tai ruotsi (myös esimerkiksi `sv-FI`). Muilla kielillä oletus on suomi. Painike päivittää myös osoitteen, joten valinta säilyy sivua ladattaessa uudelleen. Kielen tunnistus toimii myös ilman selaintallennusta. Tarkistus: `node scripts/check-language.mjs`.
+
 Julkisessa kalenterissa esikatselukytkin ja `esikatselu=1` eivät ohita aikarajoja. Luukut avautuvat 1.–24.12.2026 keskiyöllä Suomen aikaa. Aiemmat luukut jäävät auki; vuoden jälkeen kalenteria voi lukea arkistona. Luukusta palataan kalenteriin sulkemispainikkeella, eikä luukkujen välillä ole edellinen/seuraava-navigointia. GitHub Pages on staattinen sivusto: tämä rajaa kalenterin käyttöliittymää, eikä salaa julkisen repositorion tai palvelimen sisältötiedostoja.
 
 Päivän vaihtuminen ajastetaan seuraavan Suomen keskiyön ensimmäiseen millisekuntiin. Auki oleva sivu päivittyy ilman 30 sekunnin tarkistusväliä; päivän vaihtuminen ei käynnistä jo luettavan luukun musiikkia uudelleen. Selaimen lepotila voi pysäyttää ajastimet, joten sivu tarkistaa päivän myös heti näkyviin palattaessa, ikkunan aktivoituessa ja selainhistoriasta palattaessa. Aikaraja tarkistetaan lisäksi jokaisella avausyrityksellä. Ajan lähde on kävijän laitteen kello, jonka päivämäärä tulkitaan aina Europe/Helsinki-aikavyöhykkeellä.

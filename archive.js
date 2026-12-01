@@ -24,10 +24,8 @@
       loadMedia: 'Ladda spelaren', embedFailed: 'Spelaren kunde inte laddas. Öppna länken till tjänsten.'
     }
   };
-  let lang = 'fi';
+  let lang = siteLanguage.initial();
   const params = new URLSearchParams(location.search);
-  try { lang = localStorage.getItem('on-lang') === 'sv' ? 'sv' : 'fi'; } catch {}
-  if (['fi', 'sv'].includes(params.get('lang'))) lang = params.get('lang');
   function translate() {
     document.documentElement.lang = lang;
     document.querySelectorAll('[data-i18n]').forEach(node => {
@@ -42,13 +40,17 @@
     document.querySelectorAll('.embed-launch').forEach(button => {
       button.setAttribute('aria-label', `${strings[lang].loadMedia}: ${button.dataset.provider}`);
     });
-    try { localStorage.setItem('on-lang', lang); } catch {}
+    document.querySelectorAll('a[href]').forEach(link => {
+      if (link.getAttribute('href').startsWith('#')) return;
+      const target = new URL(link.href);
+      if (target.origin !== location.origin || !target.pathname.endsWith('/')) return;
+      target.searchParams.set('lang', lang);
+      link.href = target.href;
+    });
   }
   document.querySelectorAll('[data-lang]').forEach(button => button.addEventListener('click', () => {
     lang = button.dataset.lang;
-    const next = new URL(location.href);
-    next.searchParams.set('lang', lang);
-    history.replaceState(null, '', next);
+    siteLanguage.choose(lang);
     translate();
   }));
   translate();

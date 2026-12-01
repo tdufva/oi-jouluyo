@@ -22,7 +22,7 @@ class Links(HTMLParser):
         attrs = dict(attrs)
         assert not any(k.startswith('on') for k in attrs), attrs
         if tag == 'script':
-            assert attrs.get('src', '').endswith('archive.js?v=20261124-1'), attrs
+            assert attrs.get('src', '').endswith(('site-language.js?v=20261201-1', 'archive.js?v=20261201-1')), attrs
         if tag in {'img', 'script', 'source', 'iframe'}:
             self.links.append(attrs.get('src', ''))
         if tag in {'a', 'link'}:

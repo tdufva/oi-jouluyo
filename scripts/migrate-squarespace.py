@@ -194,7 +194,7 @@ def shell(title, body, prefix, feed, description=''):
 <link rel="alternate" type="application/rss+xml" title="O, helga blog." href="{esc(feed)}">
 <link rel="stylesheet" href="{prefix}archive.css?v=20261124-1">
 <link rel="preload" href="{prefix}assets/fonts/rye-latin.woff2" as="font" type="font/woff2" crossorigin>
-<script src="{prefix}archive.js?v=20261124-1" defer></script></head><body>
+<script src="{prefix}site-language.js?v=20261201-1" defer></script><script src="{prefix}archive.js?v=20261201-1" defer></script></head><body>
 <a class="skip" href="#archive-main" data-i18n="skip">Siirry sisältöön</a>
 <header class="archive-header"><a class="wordmark" href="{prefix}">O<span aria-hidden="true">✳</span>N</a>
 <nav aria-label="Valikko / Meny"><a href="{prefix}" data-i18n="calendar">Joulukalenteri</a><a href="{prefix}avsnitt/" data-i18n="archive">Podcastarkisto</a><a href="{prefix}om-oss/" data-i18n="about">Meistä</a></nav>
