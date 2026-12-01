@@ -1,16 +1,16 @@
 <!doctype html>
 <html lang="fi">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
-<title>Kommenttien hyväksyntä · Oi jouluyö</title>
+<title>Kommenttien hallinta · Oi jouluyö</title>
 <link rel="stylesheet" href="editor.css?v=20261125-2"><link rel="stylesheet" href="comments-admin.css?v=20261201-2">
-<script src="comments-admin.js?v=20261201-2" defer></script></head>
+<script src="comments-admin.js?v=20261201-3" defer></script></head>
 <body><main>
 <header class="editor-header"><a class="back" href="./">O<span>✳</span>N · Joulukalenteri</a><a href="muokkaa.html">Luukkujen muokkaus</a></header>
 <p class="eyebrow">Oi jouluyö / O helga natt</p><h1>Kommentit</h1>
-<p class="intro">Hyväksy lukijoiden viestit luukkujen yhteiseen keskusteluun.</p>
+<p class="intro">Kommentit julkaistaan automaattisesti. Voit poistaa viestejä näkyvistä tai palauttaa niitä.</p>
 <p class="connection" id="moderation-connection" role="status">Yhdistetään tämän Macin ylläpitoon…</p>
-<div id="moderation-help" hidden><p>Avaa tällä Macilla projektikansiosta <strong>Avaa kommenttien hyväksyntä.command</strong>. Ylläpitoavain pysyy tällä koneella.</p><p><a href="http://localhost:4174/kommentit.html">Avaa paikallinen hyväksyntänäkymä</a></p></div>
+<div id="moderation-help" hidden><p>Avaa tällä Macilla projektikansiosta <strong>Avaa kommenttien hallinta.command</strong>. Ylläpitoavain pysyy tällä koneella.</p><p><a href="http://localhost:4174/kommentit.html">Avaa paikallinen hallintanäkymä</a></p></div>
 <section id="moderation" hidden>
-<div class="moderation-toolbar"><label>Näytä <select id="moderation-filter"><option value="pending">Hyväksyntää odottavat</option><option value="approved">Julkaistut</option><option value="rejected">Hylätyt</option></select></label><button type="button" id="moderation-refresh">Päivitä</button></div>
+<div class="moderation-toolbar"><label>Näytä <select id="moderation-filter"><option value="approved">Julkaistut</option><option value="rejected">Poistetut</option><option value="pending">Aiemmin odottamaan jääneet</option></select></label><button type="button" id="moderation-refresh">Päivitä</button></div>
 <p id="moderation-status" role="status" aria-live="polite"></p><div id="moderation-list"></div>
 </section></main></body></html>

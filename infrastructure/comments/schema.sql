@@ -5,15 +5,17 @@ grant usage on schema private to service_role;
 create table private.ohelga_comments (
   id uuid primary key default gen_random_uuid(),
   request_id uuid not null unique,
+  captcha_hash text check (char_length(captcha_hash) = 64),
   year smallint not null default 2026 check (year = 2026),
   day smallint not null check (day between 1 and 24),
   nickname text not null check (char_length(btrim(nickname)) between 2 and 40),
   body text not null check (char_length(btrim(body)) between 3 and 3000),
   language text not null check (language in ('fi', 'sv')),
-  status text not null default 'pending' check (status in ('pending', 'approved', 'rejected')),
+  status text not null default 'approved' check (status in ('pending', 'approved', 'rejected')),
   created_at timestamptz not null default now(),
   moderated_at timestamptz
 );
+create unique index ohelga_comments_captcha_once on private.ohelga_comments(captcha_hash) where captcha_hash is not null;
 create index ohelga_comments_thread on private.ohelga_comments (day, created_at, id) where status = 'approved';
 create index ohelga_comments_queue on private.ohelga_comments (status, created_at desc);
 
@@ -58,7 +60,7 @@ begin
       if coalesce(p_payload->>'status', 'pending') not in ('pending', 'approved', 'rejected') then
         raise exception 'invalid' using errcode = 'P0001';
       end if;
-      select coalesce(jsonb_agg(to_jsonb(c) - 'request_id' order by c.created_at desc), '[]'::jsonb) into v_rows
+      select coalesce(jsonb_agg(to_jsonb(c) - 'request_id' - 'captcha_hash' order by c.created_at desc), '[]'::jsonb) into v_rows
       from (select * from private.ohelga_comments
             where status = coalesce(p_payload->>'status', 'pending') order by created_at desc limit 100) c;
       return jsonb_build_object('comments', v_rows);
@@ -78,21 +80,26 @@ begin
 
   if p_action = 'list' then
     v_after := nullif(p_payload->>'after', '')::uuid;
-    select coalesce(jsonb_agg(to_jsonb(c) order by c.created_at, c.id), '[]'::jsonb) into v_rows
+    select coalesce(jsonb_agg(to_jsonb(c) order by c.created_at desc, c.id desc), '[]'::jsonb) into v_rows
     from (select id, nickname, body, created_at from private.ohelga_comments
           where day = v_day and status = 'approved'
-          and (v_after is null or (created_at, id) > (
+          and (v_after is null or (created_at, id) < (
             select created_at, id from private.ohelga_comments where id = v_after and day = v_day and status = 'approved'
           ))
-          order by created_at, id limit v_limit + 1) c;
+          order by created_at desc, id desc limit v_limit + 1) c;
     return jsonb_build_object('comments', v_rows - v_limit, 'more', jsonb_array_length(v_rows) > v_limit,
       'cursor', case when jsonb_array_length(v_rows) > v_limit then v_rows->(v_limit - 1)->>'id' else null end);
   end if;
 
   if p_action <> 'submit' then raise exception 'invalid' using errcode = 'P0001'; end if;
-  if length(p_payload->>'fingerprint') <> 64 then raise exception 'invalid' using errcode = 'P0001'; end if;
-  if exists (select 1 from private.ohelga_comments where request_id = (p_payload->>'request_id')::uuid) then
-    return jsonb_build_object('queued', true);
+  if coalesce(length(p_payload->>'fingerprint'), 0) <> 64 or coalesce(length(p_payload->>'captcha_hash'), 0) <> 64 then
+    raise exception 'invalid' using errcode = 'P0001';
+  end if;
+  select jsonb_build_object('published', status = 'approved') into v_result
+  from private.ohelga_comments where request_id = (p_payload->>'request_id')::uuid;
+  if v_result is not null then return v_result; end if;
+  if exists (select 1 from private.ohelga_comments where captcha_hash = p_payload->>'captcha_hash') then
+    raise exception 'captcha_reused' using errcode = 'P0001';
   end if;
 
   -- Atomic counters and the insert share a transaction; failed attempts do not consume other quotas.
@@ -108,10 +115,16 @@ begin
     returning hits into v_hits;
     if v_hits is null then raise exception 'rate_limited' using errcode = 'P0001'; end if;
   end loop;
-  insert into private.ohelga_comments(request_id, day, nickname, body, language)
-  values ((p_payload->>'request_id')::uuid, v_day, btrim(p_payload->>'nickname'), btrim(p_payload->>'body'), p_payload->>'language')
-  on conflict (request_id) do nothing;
-  return jsonb_build_object('queued', true);
+  begin
+    insert into private.ohelga_comments(request_id, day, nickname, body, language, captcha_hash, status)
+    values ((p_payload->>'request_id')::uuid, v_day, btrim(p_payload->>'nickname'), btrim(p_payload->>'body'), p_payload->>'language', p_payload->>'captcha_hash', 'approved')
+    on conflict (request_id) do nothing;
+  exception when unique_violation then
+    raise exception 'captcha_reused' using errcode = 'P0001';
+  end;
+  select jsonb_build_object('published', status = 'approved') into v_result
+  from private.ohelga_comments where request_id = (p_payload->>'request_id')::uuid;
+  return v_result;
 end;
 $$;
 revoke all on function public.ohelga_comments(text, jsonb) from public, anon, authenticated;

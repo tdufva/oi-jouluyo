@@ -36,3 +36,20 @@
 .comment-byline strong { overflow-wrap: anywhere; }
 .comment-byline time { font-size: .875rem; }
 .reader-comment p { white-space: pre-wrap; overflow-wrap: anywhere; margin: .6rem 0 0; line-height: 1.8; }
+.comment-captcha { position: relative; min-width: 0; padding: 1rem .8rem .8rem; border: 1px solid #071e22; border-left: 5px solid #ee2e31; background: #fff0da; box-shadow: 3px 3px 0 #071e2230; }
+.comment-captcha-title { display: block; font-size: .875rem; font-weight: 700; margin-bottom: .6rem; }
+.comment-captcha-status { font-size: .875rem; line-height: 1.6; margin: .5rem 0 0; }
+.comment-captcha-status:empty { display: none; }
+.comment-captcha altcha-widget {
+  display: block; min-width: 0; font: inherit;
+  --altcha-color-base: #fff0da; --altcha-color-base-content: #071e22;
+  --altcha-color-primary: #1d7874; --altcha-color-primary-content: #fff0da;
+  --altcha-color-neutral: #679289; --altcha-color-neutral-content: #071e22;
+  --altcha-color-success: #1d7874; --altcha-color-success-content: #fff0da;
+  --altcha-color-error: #ac1c26; --altcha-border-radius: 0; --altcha-border-width: 0;
+  --altcha-checkbox-border-radius: 0; --altcha-checkbox-border-color: #071e22;
+  --altcha-checkbox-border-width: 2px; --altcha-checkbox-size: 44px;
+  --altcha-max-width: 100%; --altcha-padding: 0; --altcha-checkbox-outline-color: #071e22;
+  --altcha-transition-duration: .25s;
+}
+@media(prefers-reduced-motion: reduce) { .comment-captcha altcha-widget { --altcha-transition-duration: 0s; } }

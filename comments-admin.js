@@ -22,15 +22,15 @@
         info.textContent = new Intl.DateTimeFormat('fi-FI', {dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Helsinki'}).format(new Date(comment.created_at));
         const text = document.createElement('p'); text.className = 'moderation-body'; text.textContent = comment.body;
         const actions = document.createElement('div'); actions.className = 'moderation-actions';
-        for (const [action, label] of [['approve', 'Hyväksy ja julkaise'], ['reject', comment.status === 'approved' ? 'Piilota' : 'Hylkää'], ['hold', 'Palauta odottamaan']]) {
-          if ((action === 'approve' && comment.status === 'approved') || (action === 'reject' && comment.status === 'rejected') || (action === 'hold' && comment.status === 'pending')) continue;
+        for (const [action, label] of [['approve', comment.status === 'rejected' ? 'Palauta näkyviin' : 'Julkaise'], ['reject', 'Poista kommentti']]) {
+          if ((action === 'approve' && comment.status === 'approved') || (action === 'reject' && comment.status === 'rejected')) continue;
           const button = document.createElement('button'); button.type = 'button'; button.textContent = label;
           button.onclick = async () => {
             actions.querySelectorAll('button').forEach(item => {item.disabled = true;});
             try {
               await api({action, id: comment.id});
               await refresh();
-              $('moderation-status').textContent = action === 'approve' ? 'Kommentti julkaistiin.' : action === 'reject' ? 'Kommentti piilotettiin. Voit palauttaa sen Hylätyt-näkymästä.' : 'Kommentti palautettiin odottamaan.';
+              $('moderation-status').textContent = action === 'approve' ? 'Kommentti julkaistiin.' : 'Kommentti poistettiin näkyvistä. Voit palauttaa sen Poistetut-näkymästä.';
             } catch (error) {
               $('moderation-status').textContent = error.message;
               actions.querySelectorAll('button').forEach(item => {item.disabled = false;});
@@ -57,7 +57,7 @@
       $('moderation-connection').dataset.connected = 'true';
       await refresh();
     } catch {
-      $('moderation-connection').textContent = 'Avaa kommenttien hyväksyntä tämän Macin paikallisesta näkymästä.';
+      $('moderation-connection').textContent = 'Avaa kommenttien hallinta tämän Macin paikallisesta näkymästä.';
       $('moderation-help').hidden = false;
     }
   })();

@@ -16,8 +16,8 @@ begin
   assert not has_table_privilege('anon', 'private.ohelga_comments', 'insert');
   assert (select relrowsecurity from pg_class where oid = 'private.ohelga_comments'::regclass);
 
-  insert into private.ohelga_comments(id, request_id, day, nickname, body, language)
-  values (v_id, v_request, 1, 'QA-transaction', '<script>must stay plain text</script>', 'sv');
+  insert into private.ohelga_comments(id, request_id, day, nickname, body, language, status)
+  values (v_id, v_request, 1, 'QA-transaction', '<script>must stay plain text</script>', 'sv', 'pending');
   v_result := public.ohelga_comments('list', '{"day":1}');
   assert not (v_result->'comments') @> jsonb_build_array(jsonb_build_object('id', v_id));
   begin
@@ -38,10 +38,17 @@ begin
   perform public.ohelga_comments('hold', jsonb_build_object('id', v_id, 'token', v_token));
   assert (select status from private.ohelga_comments where id = v_id) = 'pending';
 
-  v_result := public.ohelga_comments('submit', jsonb_build_object('day', 1, 'nickname', 'Testi', 'body', 'Transaction only', 'language', 'fi', 'request_id', gen_random_uuid(), 'fingerprint', v_fingerprint));
-  assert v_result->>'queued' = 'true';
+  v_result := public.ohelga_comments('submit', jsonb_build_object('day', 1, 'nickname', 'Testi', 'body', 'Transaction only', 'language', 'fi', 'request_id', gen_random_uuid(), 'fingerprint', v_fingerprint, 'captcha_hash', repeat('b',64)));
+  assert v_result->>'published' = 'true';
+  assert exists (select 1 from private.ohelga_comments where body = 'Transaction only' and status = 'approved');
   begin
-    perform public.ohelga_comments('submit', jsonb_build_object('day', 1, 'nickname', 'Testi', 'body', 'Transaction only', 'language', 'fi', 'request_id', gen_random_uuid(), 'fingerprint', v_fingerprint));
+    perform public.ohelga_comments('submit', jsonb_build_object('day', 1, 'nickname', 'Testi', 'body', 'Replay test', 'language', 'fi', 'request_id', gen_random_uuid(), 'fingerprint', repeat('c',64), 'captcha_hash', repeat('b',64)));
+    raise exception 'test_expected_rejection';
+  exception when raise_exception then
+    if sqlerrm <> 'captcha_reused' then raise; end if;
+  end;
+  begin
+    perform public.ohelga_comments('submit', jsonb_build_object('day', 1, 'nickname', 'Testi', 'body', 'Transaction only', 'language', 'fi', 'request_id', gen_random_uuid(), 'fingerprint', v_fingerprint, 'captcha_hash', repeat('c',64)));
     raise exception 'test_expected_rejection';
   exception when raise_exception then
     if sqlerrm <> 'rate_limited' then raise; end if;

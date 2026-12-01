@@ -56,9 +56,9 @@ Päivän vaihtuminen ajastetaan seuraavan Suomen keskiyön ensimmäiseen millise
 
 ## Luukkujen kommentit
 
-Avatun luukun lopussa voi kommentoida nimimerkillä ilman tiliä tai sähköpostiosoitetta. Suomi ja ruotsi käyttävät samaa keskustelua. Kommentti tulee julkiseksi vasta hyväksynnän jälkeen.
+Avatun luukun lopussa voi kommentoida nimimerkillä ilman tiliä tai sähköpostiosoitetta. Suomi ja ruotsi käyttävät samaa keskustelua. Kommentti julkaistaan heti ALTCHA-bottitarkistuksen jälkeen. Tarkistus tehdään omassa palvelussa ja sen todistus kelpaa vain kerran.
 
-Kaksoisnapsauta tällä Macilla `Avaa kommenttien hyväksyntä.command`. Paikallinen näkymä on `http://localhost:4174/kommentit.html`. Voit hyväksyä viestejä, piilottaa julkaistuja viestejä ja palauttaa hylättyjä odottamaan. Ylläpitoavain on vain Macin `.editor-data/comments-admin.json`-tiedostossa, eikä sitä lähetetä selaimeen tai julkaista GitHubiin. Säilytä siitä yksityinen varmuuskopio.
+Kaksoisnapsauta tällä Macilla `Avaa kommenttien hallinta.command`. Paikallinen näkymä on `http://localhost:4174/kommentit.html`. Voit poistaa julkaistuja viestejä näkyvistä ja palauttaa niitä Poistetut-näkymästä. Ylläpitoavain on vain Macin `.editor-data/comments-admin.json`-tiedostossa, eikä sitä lähetetä selaimeen tai julkaista GitHubiin. Säilytä siitä yksityinen varmuuskopio.
 
 Tallennus on erillisessä TSD:n Ohelga comments -projektissa Supabasen Free-tasolla Tukholmassa. Käyttöönoton lähdekoodi ja tarkistukset ovat `infrastructure/comments`-kansiossa. Selain lataa viestejä vasta keskustelun tullessa lähelle näkymää.
 

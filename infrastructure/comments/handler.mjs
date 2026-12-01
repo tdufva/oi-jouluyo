@@ -1,7 +1,10 @@
+import {createChallenge, verifySolution} from './vendor/altcha-lib/pow.js';
+import {deriveKey} from './vendor/altcha-lib/algorithms/web/pbkdf2.js';
+
 const encoder = new TextEncoder();
 const uuid = value => typeof value === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);
 const dayValid = day => Number.isInteger(day) && day >= 1 && day <= 24;
-const errors = {invalid: 400, locked: 403, rate_limited: 429, unauthorized: 401, not_found: 404};
+const errors = {invalid: 400, locked: 403, rate_limited: 429, unauthorized: 401, not_found: 404, captcha_reused: 400};
 const origins = new Set(['https://ohelga.blog', 'https://www.ohelga.blog', 'http://localhost:4173', 'http://127.0.0.1:4173', 'http://localhost:4174', 'http://127.0.0.1:4174']);
 
 export function createHandler({env, fetch: remoteFetch = fetch, now = Date.now}) {
@@ -39,9 +42,14 @@ export function createHandler({env, fetch: remoteFetch = fetch, now = Date.now})
         const day = Number(url.searchParams.get('day'));
         const after = url.searchParams.get('after');
         if (!dayValid(day) || (after && !uuid(after))) return reply({error: 'invalid'}, 400);
+        if (url.pathname.endsWith('/captcha')) {
+          const random = crypto.getRandomValues(new Uint32Array(1))[0];
+          const challenge = await createChallenge({algorithm: 'PBKDF2/SHA-256', cost: 1000, counter: 500 + random % 1001,
+            deriveKey, expiresAt: new Date(now() + 5 * 60 * 1000), data: {day}, hmacSignatureSecret: await sign('ohelga-captcha-v1')});
+          return reply(challenge);
+        }
         const result = await rpc('list', {day, after});
-        const ticket = `${now()}.${day}.${crypto.randomUUID()}`;
-        return reply({...result, ticket: `${ticket}.${await sign(ticket)}`});
+        return reply(result);
       }
       if (request.method !== 'POST') return reply({error: 'method'}, 405);
       if (!request.headers.get('Content-Type')?.startsWith('application/json')) return reply({error: 'invalid'}, 415);
@@ -67,19 +75,27 @@ export function createHandler({env, fetch: remoteFetch = fetch, now = Date.now})
       }
       if (!dayValid(body.day) || !uuid(body.request_id) || !['fi', 'sv'].includes(body.language)
           || typeof body.nickname !== 'string' || body.nickname.trim().length < 2 || body.nickname.length > 40
-          || typeof body.body !== 'string' || body.body.trim().length < 3 || body.body.length > 3000
-          || typeof body.ticket !== 'string') return reply({error: 'invalid'}, 400);
-      if (body.website) return reply({queued: true});
-      const parts = body.ticket.split('.');
-      const payload = parts.slice(0, 3).join('.');
-      if (parts.length !== 4 || Number(parts[1]) !== body.day || !uuid(parts[2]) || parts[3] !== await sign(payload)) return reply({error: 'invalid'}, 400);
-      const elapsed = now() - Number(parts[0]);
-      if (!Number.isFinite(elapsed) || elapsed > 7200000 || elapsed < 0) return reply({error: 'ticket_expired'}, 400);
-      if (elapsed < 1500) return reply({error: 'too_fast'}, 400);
+          || typeof body.body !== 'string' || body.body.trim().length < 3 || body.body.length > 3000) return reply({error: 'invalid'}, 400);
+      if (body.website) return reply({published: true});
+      if (typeof body.captcha !== 'string' || body.captcha.length > 12000) return reply({error: 'captcha_required'}, 400);
+      let solved;
+      try { solved = JSON.parse(atob(body.captcha)); } catch { return reply({error: 'captcha_invalid'}, 400); }
+      const parameters = solved?.challenge?.parameters;
+      if (!parameters || parameters.data?.day !== body.day || parameters.algorithm !== 'PBKDF2/SHA-256'
+          || parameters.cost !== 1000 || parameters.keyLength !== 32 || !Number.isFinite(parameters.expiresAt)
+          || parameters.expiresAt * 1000 <= now() || parameters.expiresAt * 1000 > now() + 5 * 60 * 1000
+          || typeof solved.challenge.signature !== 'string' || !/^[a-f0-9]{64}$/.test(solved.challenge.signature)
+          || !solved.solution || typeof parameters.nonce !== 'string' || parameters.nonce.length !== 32) return reply({error: 'captcha_invalid'}, 400);
+      let verification;
+      try {
+        verification = await verifySolution({challenge: solved.challenge, solution: solved.solution, deriveKey,
+          hmacSignatureSecret: await sign('ohelga-captcha-v1')});
+      } catch { return reply({error: 'captcha_invalid'}, 400); }
+      if (!verification.verified) return reply({error: 'captcha_invalid'}, 400);
       const address = request.headers.get('x-forwarded-for')?.split(',')[0].trim() || 'unknown';
       const fingerprint = await sign(`rate:${rateDay.format(new Date(now()))}:${address}`);
       return reply(await rpc('submit', {day: body.day, nickname: body.nickname, body: body.body,
-        language: body.language, request_id: body.request_id, fingerprint}), 202);
+        language: body.language, request_id: body.request_id, fingerprint, captcha_hash: solved.challenge.signature}), 201);
     } catch (error) {
       const code = error instanceof SyntaxError ? 'invalid' : error.safe || 'unavailable';
       return reply({error: code}, errors[code] || 503);
