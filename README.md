@@ -54,6 +54,14 @@ Julkisessa kalenterissa esikatselukytkin ja `esikatselu=1` eivät ohita aikarajo
 
 Päivän vaihtuminen ajastetaan seuraavan Suomen keskiyön ensimmäiseen millisekuntiin. Auki oleva sivu päivittyy ilman 30 sekunnin tarkistusväliä; päivän vaihtuminen ei käynnistä jo luettavan luukun musiikkia uudelleen. Selaimen lepotila voi pysäyttää ajastimet, joten sivu tarkistaa päivän myös heti näkyviin palattaessa, ikkunan aktivoituessa ja selainhistoriasta palattaessa. Aikaraja tarkistetaan lisäksi jokaisella avausyrityksellä. Ajan lähde on kävijän laitteen kello, jonka päivämäärä tulkitaan aina Europe/Helsinki-aikavyöhykkeellä.
 
+## Luukkujen kommentit
+
+Avatun luukun lopussa voi kommentoida nimimerkillä ilman tiliä tai sähköpostiosoitetta. Suomi ja ruotsi käyttävät samaa keskustelua. Kommentti tulee julkiseksi vasta hyväksynnän jälkeen.
+
+Kaksoisnapsauta tällä Macilla `Avaa kommenttien hyväksyntä.command`. Paikallinen näkymä on `http://localhost:4174/kommentit.html`. Voit hyväksyä viestejä, piilottaa julkaistuja viestejä ja palauttaa hylättyjä odottamaan. Ylläpitoavain on vain Macin `.editor-data/comments-admin.json`-tiedostossa, eikä sitä lähetetä selaimeen tai julkaista GitHubiin. Säilytä siitä yksityinen varmuuskopio.
+
+Tallennus on erillisessä TSD:n Ohelga comments -projektissa Supabasen Free-tasolla Tukholmassa. Käyttöönoton lähdekoodi ja tarkistukset ovat `infrastructure/comments`-kansiossa. Selain lataa viestejä vasta keskustelun tullessa lähelle näkymää.
+
 ## Julkaisu ja kuvitus
 
 GitHub Pages julkaisee `main`-haaran juuresta. `.nojekyll` ottaa staattiset tiedostot käyttöön sellaisinaan.

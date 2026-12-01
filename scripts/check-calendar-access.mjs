@@ -54,7 +54,7 @@ const locked = vm.createContext({
   closing: false, current: 1, contentRevision: 0, lang: 'fi', doorContent: {total: 24, number: day => String(day).padStart(2, '0')},
   $: id => nodes.get(id), copy: {fi: {day: 'joulukuuta', locked: 'Tämä luukku avautuu', lockedText: 'Tarina odottaa.'}},
   available: day => access.available(day, first), effectFor: () => 'halo', effectStyle: () => '',
-  closeDoorButton: () => '<button id="close-door">Sulje luukku</button>', closeDoor() {},
+  closeDoorButton: () => '<button id="close-door">Sulje luukku</button>', closeDoor() {}, doorComments: {unmount() {}},
   loadDoor: () => { fetched++; return Promise.resolve({fi: {}, sv: {}}); }, renderDoorEntry: () => rendered++,
 });
 const showStart = app.indexOf('async function show(');
@@ -84,7 +84,7 @@ for (const reduced of [false, true]) {
     reducedMotion: {matches: reduced}, location: {href: 'https://ohelga.blog/?esikatselu=1&luukku=1&lang=sv'}, URL,
     history: {replaceState(a, b, url) { homeUrl = url; }}, document: {querySelector: () => door},
     $: id => id === 'book-modal' ? closingModal : {replaceChildren() { cleaned = true; }},
-    setTimeout: (fn, delay) => { timers.push({fn, delay}); return timers.length; }, clearTimeout() {},
+    setTimeout: (fn, delay) => { timers.push({fn, delay}); return timers.length; }, clearTimeout() {}, doorComments: {unmount() {}},
   });
   vm.runInContext(app.slice(app.indexOf('function closeDoor()'), app.indexOf('\nfunction renderDoorEntry(')), exit);
   exit.closeDoor();

@@ -260,6 +260,38 @@ def remote_entry(day, ref='main'):
     return {'entry': json.loads(base64.b64decode(value['content'])), 'sha': value['sha']}
 
 
+def moderate_comments(data):
+    import re
+    from urllib.error import HTTPError
+    from urllib.request import Request, urlopen
+    action = data.get('action')
+    if action not in ('queue', 'approve', 'reject', 'hold'):
+        raise EditorError('Tuntematon kommenttitoiminto.')
+    if action == 'queue' and data.get('status', 'pending') not in ('pending', 'approved', 'rejected'):
+        raise EditorError('Valitse kommenttien tila.')
+    if action != 'queue' and not re.fullmatch(r'[0-9a-fA-F-]{36}', str(data.get('id', ''))):
+        raise EditorError('Kommentin tunniste puuttuu.')
+    path = DATA / 'comments-admin.json'
+    if not path.is_file():
+        raise EditorError('Kommenttien tallennuspaikkaa ei ole vielä yhdistetty.', 503)
+    settings = json.loads(path.read_text())
+    endpoint = settings.get('endpoint', '')
+    if not re.fullmatch(r'https://[a-z0-9]+\.supabase\.co/functions/v1/ohelga-comments', endpoint):
+        raise EditorError('Kommenttipalvelun osoite on virheellinen.', 503)
+    payload = {key: data[key] for key in ('action', 'id', 'status') if key in data}
+    payload['token'] = settings['token']
+    request = Request(endpoint + '/moderate', data=json.dumps(payload).encode(), headers={
+        'Content-Type': 'application/json', 'apikey': settings['publishableKey'],
+    })
+    try:
+        with urlopen(request, timeout=25) as response:
+            return json.load(response)
+    except HTTPError as error:
+        raise EditorError('Kommenttipalvelu ei hyväksynyt pyyntöä. Tarkista tämän Macin ylläpitoyhteys.', 502) from error
+    except (OSError, ValueError):
+        raise EditorError('Kommenttipalveluun ei saatu yhteyttä. Kokeile uudelleen.', 503)
+
+
 def publish(day, entry, base_sha):
     day = valid_day(day)
     entry = valid_entry(entry)
@@ -380,6 +412,8 @@ class EditorHandler(PreviewHandler):
                 return self.json_response(store_image(data))
             if path == '/editor-api/publish':
                 return self.json_response(publish(data.get('day'), data.get('entry'), data.get('sha')))
+            if path == '/editor-api/comments':
+                return self.json_response(moderate_comments(data))
             raise EditorError('Tuntematon toiminto.', 404)
         except EditorError as error:
             return self.json_response({'error': str(error)}, error.status)
@@ -391,8 +425,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--port', type=int, default=4174)
     parser.add_argument('--open', action='store_true')
+    parser.add_argument('--page', choices=('muokkaa.html', 'kommentit.html'), default='muokkaa.html')
     args = parser.parse_args()
-    url = f'http://localhost:{args.port}/muokkaa.html'
+    url = f'http://localhost:{args.port}/{args.page}'
     try:
         server = ThreadingHTTPServer(('127.0.0.1', args.port), EditorHandler)
     except OSError:

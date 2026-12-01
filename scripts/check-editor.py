@@ -3,6 +3,7 @@ import base64
 import copy
 from http.server import ThreadingHTTPServer
 import json
+import io
 from pathlib import Path
 import sys
 import tempfile
@@ -96,6 +97,26 @@ class EditorChecks(unittest.TestCase):
         with patch.object(app, 'github', github), self.assertRaises(app.EditorError) as error:
             app.publish(1, ENTRY, 'a'*40)
         self.assertEqual(error.exception.status, 409)
+    def test_comment_moderation_keeps_credentials_on_the_mac(self):
+        settings = {'endpoint':'https://example.supabase.co/functions/v1/ohelga-comments',
+                    'publishableKey':'sb_publishable_test', 'token':'private-test-moderation-token'}
+        (app.DATA / 'comments-admin.json').write_text(json.dumps(settings))
+        def remote(request, timeout):
+            self.assertEqual(request.full_url, settings['endpoint'] + '/moderate')
+            payload = json.loads(request.data)
+            self.assertEqual(payload, {'action':'queue', 'status':'pending', 'token':settings['token']})
+            self.assertEqual(request.get_header('Apikey'), settings['publishableKey'])
+            return io.BytesIO(b'{"comments": []}')
+        with patch('urllib.request.urlopen', remote):
+            result = app.moderate_comments({'action':'queue','status':'pending','ignored':'never forward this'})
+        self.assertEqual(result, {'comments':[]})
+        with self.assertRaises(app.EditorError):
+            app.moderate_comments({'action':'delete','id':'anything'})
+        settings['endpoint'] = 'https://evil.example/functions/v1/ohelga-comments'
+        (app.DATA / 'comments-admin.json').write_text(json.dumps(settings))
+        with patch('urllib.request.urlopen') as remote, self.assertRaises(app.EditorError):
+            app.moderate_comments({'action':'queue'})
+        remote.assert_not_called()
     def test_host_origin_token_and_private_file_protection(self):
         server = ThreadingHTTPServer(('127.0.0.1', 0), app.EditorHandler)
         port = server.server_address[1]

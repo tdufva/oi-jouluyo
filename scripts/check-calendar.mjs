@@ -3,8 +3,8 @@ import {readFile} from 'node:fs/promises';
 import vm from 'node:vm';
 import {parseSubmission} from './parse-door.mjs';
 const root = new URL('../', import.meta.url);
-const context = vm.createContext({URL, document:{baseURI:'https://ohelga.blog/'}});
-for (const file of ['calendar-design.js','door-content.js']) vm.runInContext(await readFile(new URL(file, root), 'utf8'), context);
+const context = vm.createContext({URL, document:{baseURI:'https://ohelga.blog/', getElementById:()=>null}});
+for (const file of ['calendar-design.js','door-content.js','door-comments.js']) vm.runInContext(await readFile(new URL(file, root), 'utf8'), context);
 const design = vm.runInContext('calendarDesign', context);
 const content = vm.runInContext('doorContent', context);
 assert.equal(design.order.length,24);
@@ -114,6 +114,8 @@ assert.ok(swedish.includes('https://www.aftonbladet.se/kultur/bokrecensioner/a/z
 assert.ok(swedish.includes('som ens påminner om jul bortputsat'));
 assert.ok(swedish.includes('class="door-body"'));
 assert.ok(swedish.includes('<span>Stäng luckan</span>'));
+assert.ok(swedish.includes('Vi pratar om luckan'));
+assert.ok(swedish.includes('Du behöver inget konto'));
 assert.ok(!swedish.includes('modal-nav'));
 assert.ok(!swedish.includes('id="prev"') && !swedish.includes('id="next"'));
 assert.match(swedish,/<a [^>]+>Aftonbladet<\/a> i maj 2018/);
@@ -127,6 +129,8 @@ const finnish=nodes.get('modal-content').innerHTML;
 assert.match(finnish,/<a [^>]+>Aftonbladetissa<\/a> toukokuussa 2018/);
 assert.ok(!finnish.includes('(linkki:'));
 assert.equal((finnish.match(/class="door-quote"/g)||[]).length,2);
+assert.ok(finnish.includes('Keskustellaan luukusta'));
+assert.ok(finnish.includes('Et tarvitse tiliä'));
 console.log('Door 1 bilingual content, Swedish metadata/player locale and safe links/emphasis verified.');
 
 const pastedMedia=parseSubmission('Luukku: 1\nOtsikko: X\nKuvan linkki: [https://example.com/cover.jpg](https://example.com/cover.jpg)\nApple music linkki: <iframe src="[https://embed.music.apple.com/fi/album/a/123?i=456](https://embed.music.apple.com/fi/album/a/123?i=456)"></iframe>\nLuukun teksti: Y');

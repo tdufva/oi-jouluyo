@@ -367,6 +367,7 @@ function closeDoor() {
   const modal = $('book-modal');
   if (!modal.open || closing) return;
   closing = true;
+  doorComments.unmount();
   contentRevision++;
   modal.classList.remove('revealing');
   modal.classList.add('closing');
@@ -478,9 +479,11 @@ function renderDoorEntry(day, entry) {
       </div>
       <p id="door-share-status" role="status"></p>
     </section>
+    ${doorComments.section(lang)}
     ${closeDoorButton()}`;
   $('close-door').onclick = closeDoor;
   bindDoorSharing(day, title);
+  doorComments.mount(day, lang);
   const play = $('play-video');
   if (play) play.onclick = () => {
     const frame = document.createElement('iframe');
@@ -496,6 +499,7 @@ function renderDoorEntry(day, entry) {
 
 async function show(day, content) {
   if (closing || !Number.isInteger(day) || day < 1 || day > doorContent.total) return;
+  doorComments.unmount();
   current = day;
   const revision = ++contentRevision;
   const t = copy[lang];

@@ -1,0 +1,8 @@
+.moderation-toolbar { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem; margin-top: 1.5rem; }
+.moderation-toolbar label { margin: 0; min-width: 16rem; }
+.moderation-card { border: 1px solid #67928966; border-left: 5px solid #1d7874; margin: 1.5rem 0; padding: 1.25rem; }
+.moderation-card h2 { font-size: 1.2rem; margin: 0; overflow-wrap: anywhere; }
+.moderation-body { white-space: pre-wrap; overflow-wrap: anywhere; max-width: 100%; }
+.moderation-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+#moderation-status { min-height: 1.6em; }
+[hidden] { display: none !important; }

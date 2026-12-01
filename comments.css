@@ -1,0 +1,38 @@
+.door-comments {
+  position: relative; margin: 2rem 0; padding: 1.4rem clamp(.8rem, 3vw, 1.6rem);
+  border: 1px solid #071e22; border-top: 6px solid #1d7874;
+  background: #f4c095; color: #071e22; box-shadow: 5px 5px 0 #071e2240;
+}
+.door-comments[hidden], .door-comments [hidden] { display: none; }
+.door-comments h3 { margin: 0; font: inherit; font-size: 1.2rem; font-weight: 700; }
+.door-comments > p { line-height: 1.7; margin: .7rem 0 1.2rem; }
+.comment-emblem { display: flex; gap: 5px; margin: 0 0 .8rem; height: 18px; }
+.comment-emblem i { width: 18px; background: #ee2e31; }
+.comment-emblem i:nth-child(2) { border-radius: 50%; background: #1d7874; }
+.comment-emblem i:nth-child(3) { clip-path: polygon(0 100%, 100% 0, 100% 100%); background: #071e22; }
+.comment-form { display: grid; gap: .9rem; margin-top: 1.5rem; padding-top: 1.4rem; border-top: 1px solid #071e2240; }
+.comment-form label { display: grid; gap: .4rem; font-size: 1rem; }
+.comment-form input, .comment-form textarea {
+  width: 100%; min-width: 0; padding: .7em; color: #071e22; background: #fff0da;
+  border: 1px solid #071e22; border-radius: 0; font: inherit; font-size: 1rem; line-height: 1.6;
+}
+.comment-form textarea { resize: vertical; min-height: 7rem; }
+.comment-form label:first-child { max-width: 25rem; }
+.door-comments button {
+  min-height: 44px; padding: .7em 1em; border: 1px solid #071e22; border-radius: 0;
+  color: #fff0da; background: #1d7874; font: inherit; font-weight: 600; cursor: pointer;
+  justify-self: start; box-shadow: 3px 3px 0 #071e22;
+}
+.door-comments button:hover { background: #071e22; }
+.door-comments button:disabled { opacity: .6; cursor: wait; }
+.door-comments :focus-visible { outline: 3px solid #071e22; outline-offset: 3px; }
+.comment-note, .comment-send-status, .comments-load-status { font-size: .875rem; line-height: 1.7; margin: 0; }
+.comment-send-status:empty, .comments-load-status:empty { display: none; }
+.comment-send-status { font-weight: 600; }
+.comment-form .comment-trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.comment-list { padding: 0; margin: 1rem 0; list-style: none; }
+.reader-comment { padding: 1rem 0; border-top: 1px solid #071e2240; }
+.comment-byline { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1rem; }
+.comment-byline strong { overflow-wrap: anywhere; }
+.comment-byline time { font-size: .875rem; }
+.reader-comment p { white-space: pre-wrap; overflow-wrap: anywhere; margin: .6rem 0 0; line-height: 1.8; }
