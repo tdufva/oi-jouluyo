@@ -25,7 +25,13 @@ const calendarDesign = (() => {
     ['Aika', 'Tid', '#678f88'], ['Ikääntyminen', 'Åldrande', '#9296a0'],
     ['Hyväksi havaitun kaavan tuoma turva', 'Tryggheten i ett beprövat koncept', '#88a394'],
     ['Seikkailu', 'Äventyr', '#c79362'], ['Alfa-uros', 'Alfahanne', '#c85644'],
-    ['Antiikin Kreikka', 'Antikens Grekland', '#c6bca1'], ['Elokuva', 'Film', '#537c78']
+    ['Antiikin Kreikka', 'Antikens Grekland', '#c6bca1'], ['Elokuva', 'Film', '#537c78'],
+    ['Romaani', 'Roman', '#bd9678'], ['Ranska', 'Frankrike', '#537c78'],
+    ['Hedonismi', 'Hedonism', '#edb07e'], ['Romantiikka', 'Romantik', '#d88179'],
+    ['Mustasukkaisuus', 'Svartsjuka', '#477e73'],
+    ['Villapaita', 'Ylletröja', '#c6bca1'], ['Dekkari', 'Deckare', '#537c78'],
+    ['Suomi', 'Finland', '#97b2ac'], ['Islanti', 'Island', '#628786'],
+    ['Murha', 'Mord', '#c65548']
   ];
   const key = value => String(value).normalize('NFC').trim().toLocaleLowerCase('fi');
   const lookup = new Map(themes.flatMap(([fi, sv, color]) => [[key(fi), color], [key(sv), color]]));

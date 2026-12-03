@@ -1,0 +1,46 @@
+{
+  "series": "Hildur",
+  "author": "Satu Rämö",
+  "language": "fi",
+  "publisher": "WSOY",
+  "source": "https://kirja.fi/collections/hildur-kirjat",
+  "checked": "2026-12-03",
+  "covers": [
+    {
+      "title": "Hildur",
+      "isbn": "9789510479209",
+      "page": "https://kirja.fi/products/hildur-9789510479209",
+      "image": "https://cdn.shopify.com/s/files/1/0605/5621/4531/files/9789510479209_frontcover_final_f44be76b-4dd4-4acc-878d-cd725621af82.jpg?v=1796295503"
+    },
+    {
+      "title": "Rósa & Björk",
+      "isbn": "9789510481271",
+      "page": "https://kirja.fi/products/rosa-and-bjork-9789510481271",
+      "image": "https://cdn.shopify.com/s/files/1/0605/5621/4531/files/9789510481271_frontcover_final_63decbf5-a1ab-44b7-b084-f8eeb9e503fc.jpg?v=1796305074"
+    },
+    {
+      "title": "Jakob",
+      "isbn": "9789510481240",
+      "page": "https://kirja.fi/products/jakob-9789510481240",
+      "image": "https://cdn.shopify.com/s/files/1/0605/5621/4531/files/9789510481240_frontcover_final.jpg?v=1796305053"
+    },
+    {
+      "title": "Rakel",
+      "isbn": "9789510507339",
+      "page": "https://kirja.fi/products/rakel-9789510507339",
+      "image": "https://cdn.shopify.com/s/files/1/0605/5621/4531/files/9789510507339_frontcover_final.jpg?v=1796294565"
+    },
+    {
+      "title": "Tinna",
+      "isbn": "9789510508527",
+      "page": "https://kirja.fi/products/tinna-9789510508527",
+      "image": "https://cdn.shopify.com/s/files/1/0605/5621/4531/files/9789510508527-frontcover-draft-tinna-kovakantinen_c4bb196c-e5cf-4dc6-9e94-3cd7ea0f8fa9.jpg?v=1796295629"
+    },
+    {
+      "title": "Dísa",
+      "isbn": "9789510508565",
+      "page": "https://kirja.fi/products/disa-9789510508565",
+      "image": "https://cdn.shopify.com/s/files/1/0605/5621/4531/files/9789510508565-frontcover-draft-disa-kovakantinen.jpg?v=1796305661"
+    }
+  ]
+}

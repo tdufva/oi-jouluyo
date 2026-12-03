@@ -1,18 +1,22 @@
 {
   "fi": {
-    "otsikko": "Seitsemän veljestä",
-    "teema": "Yhteys",
-    "teksti": "Veljesten tie kulkee riidoista kohti yhteistä elämää. Joulun rauha voi olla myös taitoa palata saman pöydän ääreen.",
-    "kuvateksti": ""
+    "otsikko": "Villapaitakirous, tai ”Ei pie antoo mittään villasta ennen vihkimistä”",
+    "teema": "Villapaita, dekkari, Suomi, Islanti, murha",
+    "teksti": "Mikä olisikaan suomalaisempaa kuin villapaita ja murha Islannissa? Satu Rämön suuren suosion saaneen kirjasarjan viimeisintä osaa en ole vielä lukenut, mutta kesän helteellä ne ovat mukava viilennys. Uusin saanee siis omalla kohdallani odotella lämmön saapumista tänne pohjoiseen.\n\nIslannin karu maasto ja rymäkkä tuuli tarvitsevat kyytipojaksi jotakin tuimaa. Samalla Hildur-kirjojen kuvaamat vaitioloon verhoutuneet ihmispolot tarvitsevat lohtuunsa jotakin perinteistä ja turvallista. Tämän vuoksi olen valinnut Jyrki Niskasen version Oi jouluyöstä. Se on perinteinen, ei liian klassinen, jylhä, jykevä versio, joka saa mielen palaamaan maaseudun joulukirkkoon tai Islannin jäätiköiden reunustamaan pikkukylään, jossa murhaaja on juuri saapunut yksin kököttävän talon pihalle, ulko-oven eteen ja on valmis kiskomaan oven auki…\n\n— ja toivottamaan hyvää itsenäisyyspäivää, onko linnanjuhlien kättely jo alkanut?",
+    "kuvateksti": "Satu Rämön Hildur-sarjan kuusi suomenkielistä kantta lukujärjestyksessä: Hildur, Rósa & Björk, Jakob, Rakel, Tinna ja Dísa."
   },
   "sv": {
-    "otsikko": "Sju bröder",
-    "teema": "Gemenskap",
-    "teksti": "Brödernas väg går från gräl mot ett gemensamt liv. Julfrid kan också vara förmågan att återvända till samma bord.",
-    "kuvateksti": ""
+    "otsikko": "Tröjförbannelsen, eller ”Ge int nåt av ull före vigseln”",
+    "teema": "Ylletröja, deckare, Finland, Island, mord",
+    "teksti": "Vad kunde väl vara mer finskt än en ylletröja och ett mord på Island? Den senaste delen i Satu Rämös enormt populära bokserie har jag ännu inte läst, men i sommarhettan är böckerna en skön svalka. För min del får den nyaste alltså nog vänta tills värmen når oss här i norr.\n\nIslands karga landskap och hårda vindar behöver något kraftfullt som följeslagare. Samtidigt behöver de stackars människor som Hildur-böckerna skildrar, insvepta i tystnad, något traditionellt och tryggt till tröst. Därför har jag valt Jyrki Niskanens version av Oi jouluyö. Den är traditionell, inte alltför klassisk, storslagen och stadig, en version som får tankarna att återvända till julkyrkan på landet eller till en liten isländsk by omgiven av glaciärer, där mördaren just har kommit fram till det ensliga husets gård, ställt sig framför ytterdörren och är redo att rycka upp den…\n\n— och önska glad självständighetsdag. Har handskakningarna på slottsbalen redan börjat?",
+    "kuvateksti": "De sex finska omslagen i Satu Rämös Hildur-serie i läsordning: Hildur, Rósa & Björk, Jakob, Rakel, Tinna och Dísa."
   },
-  "tekija": "Aleksis Kivi",
-  "kuva": "",
-  "youtube": "",
-  "appleMusic": ""
+  "tekija": "Satu Rämö",
+  "kirjanNimi": "Hildur-sarja",
+  "kuva": "assets/luukut/06-hildur-finnish-covers.svg",
+  "kuvaLevea": true,
+  "esittaja": "Jyrki Niskanen",
+  "kappaleenNimi": "Oi Jouluyö",
+  "youtube": "https://www.youtube.com/watch?v=3hbsaEvHyB0",
+  "appleMusic": "https://music.apple.com/fi/album/oi-jouluy%C3%B6-o-helga-natt-o-holy-night/203886574?i=203887450"
 }

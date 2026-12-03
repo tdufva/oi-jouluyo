@@ -1,18 +1,21 @@
 {
   "fi": {
-    "otsikko": "Salainen puutarha",
-    "teema": "Uusi alku",
-    "teksti": "Suljettu puutarha alkaa elää hoivan myötä. Myös toivo tarvitsee tekoja: aikaa, huomiota ja uskoa siihen, että jotakin voi vielä kasvaa.",
-    "kuvateksti": ""
+    "otsikko": "Riviera ja salaiset juonet",
+    "teema": "romaani, Ranska, hedonismi, romantiikka, mustasukkaisuus",
+    "teksti": "*Bonjour Tristesse* (ruotsiksi *Ett moln på min himmel*) ilmestyi vuonna 1954, kun kirjailija Françoise Sagan oli vasta 18-vuotias. Tapahtumat sijoittuvat Ranskan Rivieralle, jossa seitsemäntoistavuotias nautiskelija Céline viettää laiskoja kesäpäiviä varakkaan isänsä Raymondin kanssa. Isä on parantumaton romantikko ja huithapeli. Lomalla on mukana myös isän rakastajatar Elsa, joka tulee hyvin toimeen Célinen kanssa. Elsan asema joutuu kuitenkin koetukselle, kun lomanviettäjiin liittyy Anna, Célinen edesmenneen äidin ystävä. Saadakseen isänsä vastaheränneen romanttisen kiinnostuksen suuntautumaan jälleen Elsaan Céline punoo suunnitelmia, joilla on kauaskantoiset, kohtalokkaat seuraukset.\n\nOlipa tämä hieno lukukokemus! En lakkaa ihailemasta kaikkia näitä nuoria nerokkaita naisia (ajatellaanpa vaikka Kate Bushia, joka oli samanikäinen kirjoittaessaan Wuthering Heights -laulun). Kirjailija ja psykologi Jenny Jägerfeld on Saganin teoksesta samoilla linjoilla ja kutsuu kirjaa ”timantiksi” *DN:ssä*. Kirjabloggaajista paras, ”Enligt O”, puolestaan lukee sitä nuortenromaanina ja lisää sen lukiolaisille sopivien klassikoiden listalle.\n\nMikä voisi olla ranskalaisempaa kuin dekadentit kesäpäivät Rivieralla, virtaavat drinkit, helminauhat ja intohimoiset rakkaussuhteet? Vastaus on tietenkin Oi jouluyö eli alkukieliseltä nimeltään Cantique de Noël. Kävimme tämän läpi joulukalenterin ensimmäisellä kaudella, mutta tarjoan muistin virkistykseksi hyvin lyhyen kertauksen: laulun on säveltänyt Adolphe Adam ja sanoittanut Placide Cappeau. Adamin kerrotaan kirjoittaneen laulun matkustaessaan hevoskärryillä, ja joissakin versioissa olen yhä kuulevinani ranskalaisten kavioiden kopseen. On siis itsestään selvää, että päivän version on oltava ranskankielinen. Joan Baezin tulkinta Oi jouluyöstä kuuluu edelleen suosikkeihini, aivan kuten *Bonjour Tristesse*. Korkean sävelen hän selvittää loistavasti, kuin päätähuimaavan hypyn suoraan alas Välimeren kristallinkirkkaisiin aaltoihin (vaikka sävel tietysti nousee ylöspäin).",
+    "kuvateksti": "Françoise Saganin Bonjour Tristesse -kirjan kansi: sinisellä pohjalla punainen nimi ja mustavalkoinen naisen kuva."
   },
   "sv": {
-    "otsikko": "Den hemliga trädgården",
-    "teema": "En ny början",
-    "teksti": "En stängd trädgård får liv genom omsorg. Också hopp behöver handling: tid, uppmärksamhet och tillit till att något ännu kan växa.",
-    "kuvateksti": ""
+    "otsikko": "Rivieran och hemliga ränker",
+    "teema": "roman, Frankrike, hedonism, romantik, svartsjuka",
+    "teksti": "*Bonjour Tristesse* (på svenska översatt till *Ett moln på min himmel*) kom ut 1954, då författarinnan Françoise Sagan bara var 18 år gammal. Handlingen är förlagd till franska rivieran, där sjuttonåriga bonvivanten Céline tillbringar lata sommardagar med sin välbärgade pappa Raymond, som är en obotlig romantiker och slarver. På semestern deltar också pappans älskarinna Elsa, som kommer bra överens med Céline. Elsas position utmanas när Anna, väninna till Célines avlidna mor, ansluter sig till semesterfirarna. För att få faderns nyväckta romantiska intresse att åter riktas mot Elsa smider Céline planer som får långtgående, ödesdigra konsekvenser.\n\nVilken fin läsupplevelse det här var! Jag kan inte sluta imponeras av alla dessa unga geniala kvinnor (tänk till exempel på Kate Bush, som var i samma ålder när hon skrev sången Wuthering Heights). Jenny Jägerfeld, författare och psykolog, är inne på samma linje angående Sagans verk och kallar boken för ”en diamant” i *DN*. Bästa bokbloggaren ”Enligt O” läser den i sin tur som en ungdomsroman och lägger in den på listan över klassiker som passar för gymnasieelever.\n\nVad kan väl vara mera franskt än dekadenta sommardagar på rivieran, drinkar som flödar, pärlhalsband och passionerade kärleksrelationer? Svaret på detta är naturligtvis O helga natt, eller Cantique de Noël, som den heter på originalspråket. Vi gick igenom detta i säsong ett av julkalendern, men jag bjussar på en väldigt kort resumé för att fräscha upp minnet: Sången är komponerad av Adolphe Adam och texten skriven av Placide Cappeau. Adam lär ha skrivit sången när han reste med häst och vagn, och i en del versioner tycker jag mig fortfarande höra klappret av de franska hovarna. Det är alltså självklart att dagens version ska vara fransk. Joan Baez tolkning av O helga natt är alltjämt en av mina favoriter, på samma sätt som *Bonjour Tristesse*. Tonen klarar hon galant, som ett halsbrytande hopp rakt ner (men tonen går förstås upp) i Medelhavets kristallklara vågor.",
+    "kuvateksti": "Omslaget till Françoise Sagans Bonjour Tristesse: röd titel och ett svartvitt kvinnoporträtt mot blå bakgrund."
   },
-  "tekija": "Frances Hodgson Burnett",
-  "kuva": "",
-  "youtube": "",
-  "appleMusic": ""
+  "tekija": "Françoise Sagan",
+  "kirjanNimi": "Bonjour tristesse",
+  "kuva": "assets/luukut/05-sagan-bonjour-tristesse.jpg",
+  "esittaja": "Joan Baez",
+  "kappaleenNimi": "Cantique de Noël",
+  "youtube": "https://www.youtube.com/watch?v=BI0vO_7NzfE",
+  "appleMusic": "https://music.apple.com/fi/album/cantique-de-no%C3%ABl-oh-holy-night-sung-in-german/712149800?i=712150269"
 }
