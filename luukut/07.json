@@ -1,18 +1,21 @@
 {
   "fi": {
-    "otsikko": "Pikku naisia",
-    "teema": "Jakaminen",
-    "teksti": "Marchin sisarusten arjessa lämpö syntyy toisista välittämisestä. Mitä meillä on annettavana, vaikka emme omistaisi paljon?",
-    "kuvateksti": ""
+    "otsikko": "Kaikuja Hollywoodista",
+    "teema": "Saksa, toinen maailmansota, natsit, Hollywood, elokuva, taide",
+    "teksti": "Georg Wilhelm Pabst oli itävaltalainen elokuvaohjaaja, joka onnistui ennen natsivainoja pakenemaan Yhdysvaltoihin, mutta syystä tai toisesta palasi vanhalle mantereelle kuvaamaan elokuvaa ajatellen, että hän purkittaa filmin nopeasti ja palaa takaisin Yhdysvaltoihin. Rajat suljettiin ja valittavaksi jäi työleiri tai siirtyminen elokuvaohjaajaksi natsi-Saksalle.\n\nDaniel Kehlmannin *Ohjaaja* kertoo ajasta, jossa on epämukavan paljon viitteitä meidän aikaamme. Siitä, mitä tapahtuu, kun hyväksymme sorron ja kovenevan politiikan niitä kohtaan, jotka eivät sijoitu tarpeeksi keskelle normaaliuden kehää. Se kertoo ajasta, jossa rakennamme kuvaa itsestämme ja kulttuuristamme valheellisten käsitysten varaan nostalgisoidusta menneisyydestä, jota ei koskaan ole ollutkaan. Kai se samalla kertoo myös taiteesta jotakin.\n\n1930-luvun laajenevassa Saksassa ranskalaisten joululaulujen esittäminen ei ollut kovinkaan hyväksyttyä. Siksi Pabst tuskin kuuli Saksassa ollessaan ”O heilige Nacht” -laulua, tai varsinkaan alkuperäiskielellä ranskaksi ”Minuit, chrétiens”. Hollywoodiin ”O Holy Night” kyllä päätyi, ja kuuluisimpana esittäjänä oli luultavasti Bing Crosby, joka toisen maailmansodan aikaan kiersikin Iso-Britanniaa, Belgiaa ja Ranskaa laulamassa sotilaille.",
+    "kuvateksti": "Daniel Kehlmannin Ohjaaja-kirjan punainen kansi, jossa on pelkistetyt kasvot ja mustat pyöreät silmälasit."
   },
   "sv": {
-    "otsikko": "Unga kvinnor",
-    "teema": "Att dela",
-    "teksti": "I systrarna Marchs vardag växer värmen ur omtanke. Vad har vi att ge även när vi inte äger mycket?",
-    "kuvateksti": ""
+    "otsikko": "Ekon från Hollywood",
+    "teema": "Tyskland, andra världskriget, nazister, Hollywood, film, konst",
+    "teksti": "Georg Wilhelm Pabst var en österrikisk filmregissör som lyckades fly till USA före nazisternas förföljelser, men av en eller annan anledning återvände till den gamla kontinenten för att spela in en film. Han tänkte att han snabbt skulle få filmen i burk och sedan återvända till USA. Gränserna stängdes, och valet stod mellan arbetsläger och att bli filmregissör åt Nazityskland.\n\nDaniel Kehlmanns *Ohjaaja* berättar om en tid med obehagligt många paralleller till vår egen. Om vad som händer när vi accepterar förtryck och en allt hårdare politik mot dem som inte befinner sig tillräckligt nära normalitetens mittpunkt. Den berättar om en tid då vi bygger bilden av oss själva och vår kultur på falska föreställningar om ett nostalgiserat förflutet som aldrig ens har funnits. Den säger väl samtidigt också något om konsten.\n\nI det expanderande Tyskland på 1930-talet var det inte särskilt accepterat att framföra franska julsånger. Därför hörde Pabst knappast ”O heilige Nacht” under sin tid i Tyskland, och än mindre ”Minuit, chrétiens” på originalspråket franska. Till Hollywood kom ”O Holy Night” däremot, och den mest kända uttolkaren var förmodligen Bing Crosby, som under andra världskriget turnerade i Storbritannien, Belgien och Frankrike och sjöng för soldaterna.",
+    "kuvateksti": "Det röda omslaget till Daniel Kehlmanns Ohjaaja, med ett stiliserat ansikte och svarta runda glasögon."
   },
-  "tekija": "Louisa May Alcott",
-  "kuva": "",
-  "youtube": "",
-  "appleMusic": ""
+  "tekija": "Daniel Kehlmann",
+  "kirjanNimi": "Ohjaaja",
+  "kuva": "assets/luukut/07-kehlmann-ohjaaja.jpg",
+  "esittaja": "Bing Crosby",
+  "kappaleenNimi": "O Holy Night",
+  "youtube": "https://www.youtube.com/watch?v=k_LqjLzQWkc",
+  "appleMusic": "https://music.apple.com/fi/album/o-holy-night/1830017354?i=1830017745"
 }
