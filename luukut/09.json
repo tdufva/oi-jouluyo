@@ -1,18 +1,21 @@
 {
   "fi": {
-    "otsikko": "Onnellinen prinssi",
-    "teema": "Myötätunto",
-    "teksti": "Prinssin ja pääskysen tarina kysyy, mitä kauneus merkitsee ilman myötätuntoa. Valo löytyy siitä, miten kohtelemme apua tarvitsevaa.",
-    "kuvateksti": ""
+    "otsikko": "Merilehmä, mon amour",
+    "teema": "Ekologia, merilehmät, tiede, ihmisyys",
+    "teksti": "Kirja saa alkunsa luonnontutkija Georg W. Stellerin ja merilehmän kohtaamisesta: siitä, kuinka kapteeni Beringin alus, jolla Steller matkusti, haaksirikkoutui vuonna 1741 Alaskaan suuntautuneella tutkimusmatkalla. Miehistö joutuu kestämään lähes vuoden piinaa ennen kuin pelastus häämöttää. Sillä välin he löytävät merilehmän, tämän ihmeellisen eläinlajin.\n\nPia Ingström kuvailee *Hufvudstadsbladetissa* (22.10.2023) *Elolliset*-romaania ”älyllisesti innostavaksi samalla kun se herättää myötätuntoa, kauhua ja ihmetystä – eläinten kohtaloa ja ihmisen toimintaa maailmassa kohtaan, hänen ahnetta ei-inhimillisen luonnon hyväksikäyttöään kohtaan, lajien kuolemaa ja sukupuuttoa kohtaan”. Ja kyllä, sellainen se on. Tarina vie mukanaan, tuskastuttaa ja saa kärsimään merilehmäparkojen rinnalla.\n\nRomaanissa myös ihminen eläimenä piirtyy esiin terävin ääriviivoin: uteliaana ja jatkuvasti etsimässä uusia valloitettavia alueita – olivatpa valloitukset sitten maantieteellisiä tai tieteellisiä. Kuinka polttavan ajankohtaista se onkaan näinä päivinä, kun ilmastouhka on todellisempi kuin koskaan, tekoäly näykkii kintereitämme ja Nobel-palkinnot jaetaan pian. Eteenpäin, eteenpäin, aina vain eteenpäin!\n\nTurpeisen *Elolliset* muistuttaa meitä siitä, että luurangon tärkein osa on kuitenkin moraalinen selkäranka. Että uteliaisuudesta ja valloittamisen vietistä huolimatta meidän ei pitäisi riistää. Tästä pääsenkin päivän Oi jouluyö -tulkintaan:\n\nHaluan parittaa Turpeisen teoksen Kajsa Balton hienon O bassi idjan kanssa.",
+    "kuvateksti": "Iida Turpeisen Elolliset-kirjan tumma kansi, jossa on keltaisia luurangon osia ja valkoinen nimi."
   },
   "sv": {
-    "otsikko": "Den lycklige prinsen",
-    "teema": "Medkänsla",
-    "teksti": "Berättelsen om prinsen och svalan frågar vad skönhet betyder utan medkänsla. Ljuset finns i hur vi möter den som behöver hjälp.",
-    "kuvateksti": ""
+    "otsikko": "Sjökon, mon amour",
+    "teema": "Ekologi, sjökor, vetenskap, mänsklighet",
+    "teksti": "Det är i naturvetaren Georg W. Stellers möte med djurarten sjöko som boken tar sin början: i hur kapten Berings fartyg med Steller ombord år 1741 led skeppsbrott under en expedition till Alaska. Där får besättningen genomlida nästan ett år av pina innan räddningen hägrar. Under tiden upptäcker de sjökon, denna förunderliga djurart.\n\nPia Ingström beskriver i *Hufvudstadsbladet* (22.10.2023) *Elolliset* som ”intellektuellt stimulerande samtidigt som den väcker medlidande, fasa och förundran - inför djurens öde och inför människans framfart i världen, hennes rovgiriga exploatering av den icke-mänskliga naturen, inför artdöd och utrotning”. Och jo, sådan är den. Man sveps med, man våndas och man lider med de stackars sjökorna.\n\nGenom romanen framträder också människan som djur med skarpa konturer: nyfiket och ständigt på jakt efter nya områden att erövra - må erövringarna sedan vara geografiska eller vetenskapliga. Hur brännande aktuellt är inte det i dessa dagar, då klimathotet är påtagligt som aldrig förr, AI nafsar oss i bakhasorna och Nobelpriset snart står i tur att delas ut. Framåt, framåt, ständigt framåt!\n\nTurpeinens *Elolliset* påminner oss om att det viktigaste i ett skelett ändå är den moraliska ryggraden. Att vi, trots nyfikenheten och driften att belägra, inte bör exploatera. Det för mig över till dagens version av O helga natt:\n\nJag vill para ihop Turpeinens verk med Kajsa Baltos fina O bassi idja.",
+    "kuvateksti": "Det mörka omslaget till Iida Turpeinens Elolliset, med gula skelettdelar och vit titel."
   },
-  "tekija": "Oscar Wilde",
-  "kuva": "",
-  "youtube": "",
-  "appleMusic": ""
+  "tekija": "Iida Turpeinen",
+  "kirjanNimi": "Elolliset",
+  "kuva": "assets/luukut/09-turpeinen-elolliset.jpg",
+  "esittaja": "Kajsa Balto",
+  "kappaleenNimi": "O bassi idja",
+  "youtube": "https://www.nrk.no/video/musikk/kajsa-balto-og-kork--o-bassi-idja---o-helga-natt_bd540a6e-4f23-4d75-bab2-865d7e986fa0",
+  "appleMusic": "https://music.apple.com/fi/album/o-bassi-idja-o-holy-night/1592694628?i=1592694906"
 }

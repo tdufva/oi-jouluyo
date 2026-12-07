@@ -136,3 +136,22 @@ console.log('Door 1 bilingual content, Swedish metadata/player locale and safe l
 const pastedMedia=parseSubmission('Luukku: 1\nOtsikko: X\nKuvan linkki: [https://example.com/cover.jpg](https://example.com/cover.jpg)\nApple music linkki: <iframe src="[https://embed.music.apple.com/fi/album/a/123?i=456](https://embed.music.apple.com/fi/album/a/123?i=456)"></iframe>\nLuukun teksti: Y');
 assert.equal(pastedMedia.kuva,'https://example.com/cover.jpg');
 assert.equal(content.appleMusicEmbed(pastedMedia.appleMusic),'https://embed.music.apple.com/fi/album/a/123?i=456');
+
+const ninth=JSON.parse(await readFile(new URL('luukut/09.json',root),'utf8'));
+const nrk=content.video(ninth.youtube,'sv');
+assert.equal(nrk.provider,'NRK');
+assert.equal(nrk.embed,'https://www.nrk.no/video/embed/bd540a6e-4f23-4d75-bab2-865d7e986fa0');
+assert.equal(content.video(nrk.embed).embed,nrk.embed);
+assert.equal(content.video(ninth.youtube+'?autoplay=1#test').url,ninth.youtube);
+for (const value of ['javascript:alert(1)',ninth.youtube.replace('https:','http:'),ninth.youtube.replace('www.nrk.no','www.nrk.no.evil.test'),ninth.youtube.replace('www.nrk.no','user:pass@www.nrk.no'),ninth.youtube.replace('www.nrk.no','www.nrk.no:8443'),'https://www.nrk.no/video/embed/not-a-uuid','https://www.nrk.no/news']) assert.equal(content.video(value),null,value);
+const yt=content.video(first.youtube,'sv');
+assert.equal(yt.provider,'YouTube');
+assert.equal(yt.embed,'https://www.youtube-nocookie.com/embed/tq8SfJBFTGI?autoplay=1&hl=sv');
+context.lang='sv'; context.renderDoorEntry(9,ninth);
+const nrkModal=nodes.get('modal-content').innerHTML;
+assert.ok(nrkModal.includes('Spela NRK-videon') && nrkModal.includes('Öppna på NRK'));
+assert.ok(nrkModal.includes(ninth.youtube));
+assert.ok(!nrkModal.includes('youtube.com/watch'));
+assert.ok(nrkModal.includes('1592694906'));
+assert.equal((nrkModal.match(/class="door-paragraph"/g)||[]).length,5);
+console.log('YouTube compatibility, NRK allowlist, canonical embeds, localized controls and door 9 media verified.');

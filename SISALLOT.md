@@ -22,7 +22,7 @@ Luukun teksti:
 - Erota teemat pilkulla. Ensimmäinen on pääteema ja määrää luukun värin. Muut teemat näkyvät väriraitana ja avatussa luukussa nimettyinä merkkeinä.
 - Kirjoita varsinainen teksti viimeiseksi. Tyhjät rivit erottavat kappaleet. Otsikko, kirjan nimi ja kappaleen nimi ovat eri tietoja.
 - Apple Music -kenttään käy Applen iframe-koodi tai tavallinen kappaleen, albumin tai soittolistan linkki. Toteutus poimii vain Applen soittimen osoitteen; muita HTML-attribuutteja tai koodia ei suoriteta.
-- Kuva, YouTube ja Apple Music ovat valinnaisia. Liitetty kirjankansi tallennetaan `assets/luukut/`-kansioon. Suoraa HTTPS-kuvaosoitetta voi myös käyttää.
+- Kuva, video ja Apple Music ovat valinnaisia. YouTube-linkki-kenttään käy myös NRK:n videolinkki. Soitin latautuu vasta toistopainikkeesta, ja videon voi avata myös suoraan palvelun omalla sivulla. Liitetty kirjankansi tallennetaan `assets/luukut/`-kansioon. Suoraa HTTPS-kuvaosoitetta voi myös käyttää.
 - Avustaja tunnistaa kirjoituskielen, tekee toisen kieliversion ja säilyttää kirjailijan, kirjan ja esityksen tiedot alkuperäisinä, ellei muuta pyydetä. Kuvat saavat kuvauksen molemmilla kielillä.
 - Jos teksti on vasta luonnos, kerro se viestissä. Muuten valmis sisältö viedään valitsemaasi luukkuun ja julkaistaan GitHub Pagesiin.
 

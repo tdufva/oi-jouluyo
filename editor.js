@@ -122,7 +122,7 @@ function validationErrors() {
   const entry = record.state.entry;
   const errors = [];
   if (entry.kuva && !doorContent.imageUrl(entry.kuva)) errors.push('Tarkista kuvan osoite.');
-  if (entry.youtube && !doorContent.youtubeId(entry.youtube)) errors.push('Tarkista YouTube-linkki.');
+  if (entry.youtube && !doorContent.video(entry.youtube)) errors.push('Tarkista videolinkki (YouTube tai NRK).');
   if (entry.appleMusic && !doorContent.appleMusic(entry.appleMusic)) errors.push('Tarkista Apple Music -linkki.');
   if (!entry.fi?.otsikko || !entry.sv?.otsikko || !entry.fi?.teksti || !entry.sv?.teksti) errors.push('Julkaisuun tarvitaan otsikko ja teksti molemmilla kielillä.');
   return errors;
@@ -169,14 +169,14 @@ function renderPreview() {
     const link = appendText(parent, 'a', 'Apple Music');
     link.href = doorContent.appleMusic(entry.appleMusic); link.target = '_blank'; link.rel = 'noopener noreferrer';
   }
-  const id = doorContent.youtubeId(entry.youtube);
-  if (id) {
+  const source = doorContent.video(entry.youtube, previewLanguage);
+  if (source) {
     const video = document.createElement('div'); video.className = 'preview-video';
-    const button = appendText(video, 'button', 'Toista YouTube-video'); button.type = 'button';
+    const button = appendText(video, 'button', 'Toista ' + source.provider + '-video'); button.type = 'button';
     button.onclick = () => {
       const frame = document.createElement('iframe');
-      frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1';
-      frame.title = 'YouTube · ' + localized.otsikko;
+      frame.src = source.embed;
+      frame.title = source.provider + ' · ' + localized.otsikko;
       frame.allow = 'autoplay; encrypted-media; picture-in-picture'; frame.allowFullscreen = true;
       frame.referrerPolicy = 'strict-origin-when-cross-origin'; video.replaceChildren(frame);
     };

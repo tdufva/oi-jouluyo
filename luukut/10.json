@@ -1,18 +1,21 @@
 {
   "fi": {
-    "otsikko": "Anna ystävämme",
-    "teema": "Koti",
-    "teksti": "Annan tarinassa koti on paikka, jossa saa tulla nähdyksi. Joulun odotuksessa voimme pohtia, kenelle avaamme oman ovemme.",
-    "kuvateksti": ""
+    "otsikko": "Kyynel kyynel",
+    "teema": "Elämäkerta, kuolema, puoliso, kirjailijat, kirjailijapariskunta",
+    "teksti": "*Ghost Stories* on kirja, jonka joka sivulla on kyyneleitä. Niitä tippuu lukiessani, ja kuvittelen, että niitä tippui kirjoitettaessa. Hustvedtin kummitustarina on kirja, joka kertoo puolison kuolemasta – ja siitä, miten toisen elämä jatkuu.\n\nMinuun kirja iski syvälle, tarjoten myös ajatuksia ja oivalluksia. Kenties kirja on sentimentaalinen ja kullattu, mutta sen suon tälle kirjalle.\n\nSuo sinäkin!\n\nHustvedtin juuret ovat Norjassa, ja mikäs olisikaan parempi tähän tunteelliseen kirjaan kuin tunteellinen Sissel Kyrkjebøn O helga natt.",
+    "kuvateksti": "Siri Hustvedtin Ghost Stories -muistelmateoksen tummansininen kansi, jossa on kuva hymyilevästä pariskunnasta."
   },
   "sv": {
-    "otsikko": "Anne på Grönkulla",
-    "teema": "Hem",
-    "teksti": "I Annes berättelse är ett hem en plats där man får bli sedd. I väntan på julen kan vi fundera över vem vi öppnar vår dörr för.",
-    "kuvateksti": ""
+    "otsikko": "Tår efter tår",
+    "teema": "Biografi, död, livspartner, författare, författarpar",
+    "teksti": "*Ghost Stories* är en bok med tårar på varje sida. De faller när jag läser, och jag föreställer mig att de föll också när boken skrevs. Hustvedts spökhistoria är en bok om en livspartners död – och om hur den andras liv fortsätter.\n\nBoken träffade mig djupt och gav mig också tankar och insikter. Kanske är den sentimental och förgylld, men det unnar jag den här boken.\n\nUnna den det du också!\n\nHustvedt har sina rötter i Norge, och vad skulle väl passa bättre till denna känslosamma bok än Sissel Kyrkjebøs känslosamma O helga natt?",
+    "kuvateksti": "Det mörkblå omslaget till Siri Hustvedts memoarbok Ghost Stories, med ett foto av ett leende par."
   },
-  "tekija": "L. M. Montgomery",
-  "kuva": "",
-  "youtube": "",
-  "appleMusic": ""
+  "tekija": "Siri Hustvedt",
+  "kirjanNimi": "Ghost Stories",
+  "kuva": "assets/luukut/10-hustvedt-ghost-stories.jpg",
+  "esittaja": "Sissel Kyrkjebø",
+  "kappaleenNimi": "O helga natt",
+  "youtube": "https://www.youtube.com/watch?v=PK-NZc4O6mA",
+  "appleMusic": "https://music.apple.com/fi/album/ohelga-natt/1443294819?i=1443295008"
 }

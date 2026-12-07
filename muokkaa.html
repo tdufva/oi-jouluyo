@@ -6,8 +6,8 @@
   <meta name="robots" content="noindex">
   <title>Luukun työpöytä · Oi jouluyö</title>
   <link rel="stylesheet" href="editor.css?v=20261125-2">
-  <script src="door-content.js?v=20261129-3" defer></script>
-  <script src="editor.js?v=20261125-2" defer></script>
+  <script src="door-content.js?v=20261207-2" defer></script>
+  <script src="editor.js?v=20261207-2" defer></script>
 </head>
 <body>
 <main>
@@ -35,7 +35,7 @@
           <label>Kirjan tekijä <input name="tekija" autocomplete="off"></label>
           <label>Lisää kuva <input type="file" id="image-file" accept="image/jpeg,image/png,image/webp,image/gif"></label>
           <p class="hint" id="image-help">JPG, PNG, WebP tai GIF, enintään 8 Mt. Kuva tallentuu luonnokseen ja julkaistaan samalla painikkeella tekstin kanssa.</p>
-          <label>YouTube-linkki <input name="youtube" placeholder="https://youtu.be/…" inputmode="url"></label>
+          <label>Videolinkki (YouTube tai NRK) <input name="youtube" placeholder="https://youtu.be/… tai https://www.nrk.no/video/…" inputmode="url"></label>
           <label>Apple Music -linkki <input name="appleMusic" placeholder="https://music.apple.com/…" inputmode="url"></label>
           <details><summary>Kuvan osoite tai tiedostopolku</summary><label>Kuva <input name="kuva" placeholder="assets/luukut/kuva.webp"></label><p class="hint">Voit käyttää myös suoraa HTTPS-kuvaosoitetta. Tyhjä kenttä käyttää luukun omaa kuvitusta.</p></details>
         </fieldset>
@@ -43,7 +43,7 @@
       <aside class="preview-column">
         <div class="preview-top"><span>Esikatselu</span><div class="preview-languages" aria-label="Esikatselun kieli"><button type="button" data-preview="fi" aria-pressed="true">FI</button><button type="button" data-preview="sv" aria-pressed="false">SV</button></div></div>
         <article id="live-preview" class="live-preview"></article>
-        <p class="hint">YouTube käynnistyy toistopainikkeesta. Apple Music avautuu linkistä.</p>
+        <p class="hint">YouTube- ja NRK-soittimet avautuvat toistopainikkeesta. Apple Music avautuu linkistä.</p>
       </aside>
     </div>
     <section class="publish-panel" aria-label="Julkaiseminen">

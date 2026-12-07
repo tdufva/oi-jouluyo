@@ -134,8 +134,11 @@ def valid_entry(entry):
         import re
         video = clean['youtube']
         url = urlsplit(video)
-        if not re.fullmatch(r'[\w-]{11}', video) and not (url.scheme == 'https' and url.hostname in ('youtu.be', 'www.youtube.com', 'youtube.com', 'm.youtube.com', 'www.youtube-nocookie.com', 'youtube-nocookie.com') and not url.username and not url.password):
-            raise EditorError('Tarkista YouTube-linkki.')
+        nrk = (url.scheme == 'https' and url.hostname in ('nrk.no', 'www.nrk.no')
+               and url.port in (None, 443) and not url.username and not url.password
+               and re.fullmatch(r'/video/(?:embed/|(?:[a-zA-Z0-9-]+/)+[a-zA-Z0-9-]+_)([a-fA-F0-9]{8}(?:-[a-fA-F0-9]{4}){3}-[a-fA-F0-9]{12})/?', url.path))
+        if not nrk and not re.fullmatch(r'[\w-]{11}', video) and not (url.scheme == 'https' and url.hostname in ('youtu.be', 'www.youtube.com', 'youtube.com', 'm.youtube.com', 'www.youtube-nocookie.com', 'youtube-nocookie.com') and not url.username and not url.password):
+            raise EditorError('Tarkista videolinkki (YouTube tai NRK).')
     return clean
 
 

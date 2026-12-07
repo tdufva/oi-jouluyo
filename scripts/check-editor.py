@@ -55,6 +55,16 @@ class EditorChecks(unittest.TestCase):
         for url in ['https://evil.test/fi/song/a/1', 'https://music.apple.com:8443/fi/song/a/1']:
             entry['appleMusic'] = '<iframe src="'+url+'"></iframe>'
             with self.assertRaises(app.EditorError): app.valid_entry(entry)
+    def test_nrk_video_survives_validation_without_allowing_other_hosts(self):
+        entry = copy.deepcopy(ENTRY)
+        url = 'https://www.nrk.no/video/musikk/kajsa-balto-og-kork--o-bassi-idja---o-helga-natt_bd540a6e-4f23-4d75-bab2-865d7e986fa0'
+        entry['youtube'] = url
+        self.assertEqual(app.valid_entry(entry)['youtube'], url)
+        for value in [url.replace('https:', 'http:'), url.replace('www.nrk.no', 'www.nrk.no.evil.test'),
+                      url.replace('www.nrk.no', 'user:pass@www.nrk.no'), url.replace('www.nrk.no', 'www.nrk.no:8443'),
+                      'https://www.nrk.no/video/embed/not-a-uuid', 'https://www.nrk.no/news']:
+            entry['youtube'] = value
+            with self.assertRaises(app.EditorError): app.valid_entry(entry)
     def test_restore_keeps_a_recoverable_backup(self):
         first = app.save_draft(1, {'entry': ENTRY, 'language': 'sv'}, None)
         with patch.object(app, 'remote_entry', return_value={'entry':ENTRY,'sha':'a'*40}):

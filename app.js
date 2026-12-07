@@ -415,7 +415,9 @@ function renderDoorEntry(day, entry) {
   const canonicalThemes = calendarDesign.split(entry.fi?.teema || field('teema'));
   const image = doorContent.imageUrl(entry.kuva);
   const wideImage = entry.kuvaLevea === true;
-  const video = doorContent.youtubeId(entry.youtube);
+  const video = doorContent.video(entry.youtube, lang);
+  const videoPlay = video?.provider === 'NRK' ? (lang === 'sv' ? 'Spela NRK-videon' : 'Toista NRK-video') : t.play;
+  const videoWatch = video?.provider === 'NRK' ? (lang === 'sv' ? 'Öppna på NRK' : 'Avaa NRK:ssa') : t.watch;
   const music = doorContent.appleMusic(entry.appleMusic, lang);
   const musicEmbed = doorContent.appleMusicEmbed(entry.appleMusic, lang);
   const paragraphs = field('teksti').split(/\n\s*\n/).filter(Boolean)
@@ -446,8 +448,8 @@ function renderDoorEntry(day, entry) {
       ${musicEmbed ? `<iframe class="apple-music-player" src="${escapeHTML(musicEmbed)}" title="${escapeHTML([t.applePlayer, performer, trackTitle].filter(Boolean).join(' · '))}" height="${new URL(musicEmbed).searchParams.has('i') || new URL(musicEmbed).pathname.includes('/song/') ? 175 : 450}" loading="lazy" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" referrerpolicy="strict-origin-when-cross-origin"></iframe>` : ''}
     </section>` : ''}
     ${video ? `<section class="door-video">
-      <div id="video-player" class="video-player"><button id="play-video" type="button">${t.play}</button></div>
-      <a href="https://www.youtube.com/watch?v=${video}&amp;hl=${lang}" target="_blank" rel="noopener noreferrer">${t.watch}</a>
+      <div id="video-player" class="video-player"><button id="play-video" type="button">${videoPlay}</button></div>
+      <a href="${escapeHTML(video.url)}" target="_blank" rel="noopener noreferrer">${videoWatch}</a>
     </section>` : ''}
     <section class="door-share" aria-labelledby="door-share-title">
       <h3 id="door-share-title">${t.share}</h3>
@@ -487,8 +489,8 @@ function renderDoorEntry(day, entry) {
   const play = $('play-video');
   if (play) play.onclick = () => {
     const frame = document.createElement('iframe');
-    frame.title = `YouTube · ${title}`;
-    frame.src = `https://www.youtube-nocookie.com/embed/${video}?autoplay=1&hl=${lang}`;
+    frame.title = `${video.provider} · ${title}`;
+    frame.src = video.embed;
     frame.allow = 'autoplay; encrypted-media; picture-in-picture';
     frame.allowFullscreen = true;
     frame.referrerPolicy = 'strict-origin-when-cross-origin';

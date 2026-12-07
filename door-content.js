@@ -28,6 +28,23 @@ const doorContent = (() => {
     return id && /^[\w-]{11}$/.test(id) ? id : '';
   }
 
+  function video(value, locale) {
+    const id = youtubeId(value);
+    const language = locale === 'sv' ? 'sv' : 'fi';
+    if (id) return {
+      provider: 'YouTube',
+      url: `https://www.youtube.com/watch?v=${id}&hl=${language}`,
+      embed: `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&hl=${language}`,
+    };
+    const url = httpsUrl(text(value));
+    if (!url || url.port || !['nrk.no', 'www.nrk.no'].includes(url.hostname)) return null;
+    const match = url.pathname.match(/^\/video\/(?:embed\/|(?:[a-z0-9-]+\/)+[a-z0-9-]+_)([a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12})\/?$/i);
+    if (!match) return null;
+    url.hostname = 'www.nrk.no';
+    url.search = ''; url.hash = '';
+    return {provider: 'NRK', url: url.href, embed: `https://www.nrk.no/video/embed/${match[1].toLowerCase()}`};
+  }
+
   function appleMusicUrl(value) {
     value = text(value);
     if (value.startsWith('<')) {
@@ -88,5 +105,5 @@ const doorContent = (() => {
     return url.origin === assets.origin && url.pathname.startsWith(assets.pathname) ? url.href : '';
   }
 
-  return { total, repo, number, path, text, youtubeId, appleMusic, appleMusicEmbed, formatInline, imageUrl };
+  return { total, repo, number, path, text, youtubeId, video, appleMusic, appleMusicEmbed, formatInline, imageUrl };
 })();
