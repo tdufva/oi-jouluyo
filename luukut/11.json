@@ -1,18 +1,21 @@
 {
   "fi": {
-    "otsikko": "Veljeni Leijonamieli",
-    "teema": "Rohkeus",
-    "teksti": "Rohkeus ei vaadi pelottomuutta. Veljesten matkassa rakkaus auttaa ottamaan askeleen myös silloin, kun pimeä tuntuu suurelta.",
-    "kuvateksti": ""
+    "otsikko": "Maailmani rajat",
+    "teema": "metafysiikka, maailma, kupla, teknologia, mysteeri, elämä",
+    "teksti": "”Kieleni rajat ovat maailmani rajat” – pisti Ludwig Wittgenstein menemään *Tractatuksessaan*. Kieli määrittää maailmaa, sen ulkopuolella on jotakin, mystistä jopa, mutta tästä ei voida puhua, koska se on kielen koskemattomissa. Maailman rajallisuutta pohtii *Ognosia*-esseen kautta myös Nobel-palkittu Olga Tokarczuk. Rajoja määrittävät teknologian aikakaudella järjestelmät, joita olemme rakentaneet, ja ehkä ennen kaikkea me itse.\n\n”Me sulkeudumme itseemme ja asetumme mukavasti omaan kokemuskuplaamme, joka estää pääsyn toisten kokemusten ja ajatusten äärelle. Kaiken kukkuraksi olemme täysin tyytyväisiä tähän asiaintilaan. Tuskin nimeksi jaksamme osoittaa kiinnostusta toisia kohtaan – siis aidosti toisenlaisia ihmisiä kohtaan, sellaisia, joiden ymmärtäminen ja jopa havaitseminen vaatisi meiltä kuplamme ulkopuolelle kurottautumista”, kirjoittaa Tokarczuk.\n\n*Ognosia* miettii nykyajan reittejä takaisin mysteeriin. Tähän pohtivaan matkaan sopii matkakaveriksi legendaarisen ranskalaisen tenorin Georges Thillin versio Cantique de Noëlista.",
+    "kuvateksti": "Olga Tokarczukin Ognosia-kirjan keltainen kansi, jossa on violetti kuva tähtitaivaan taakse kurkistavasta hahmosta."
   },
   "sv": {
-    "otsikko": "Bröderna Lejonhjärta",
-    "teema": "Mod",
-    "teksti": "Mod kräver inte att man är orädd. På brödernas färd hjälper kärleken dem att ta ett steg även när mörkret känns stort.",
-    "kuvateksti": ""
+    "otsikko": "Gränserna för min värld",
+    "teema": "metafysik, världen, bubbla, teknologi, mysterium, livet",
+    "teksti": "”Mitt språks gränser är min världs gränser” – så slog Ludwig Wittgenstein fast i sin *Tractatus*. Språket definierar världen. Utanför det finns någonting, kanske rentav något mystiskt, men detta kan vi inte tala om eftersom det ligger utom språkets räckhåll. Också Nobelpristagaren Olga Tokarczuk funderar över världens begränsningar i essän *Ognosia*. I teknologins tidsålder dras gränserna av de system vi har byggt och kanske framför allt av oss själva.\n\n”Vi sluter oss inom oss själva och slår oss bekvämt till ro i vår egen erfarenhetsbubbla, som hindrar oss från att ta del av andras erfarenheter och tankar. Till råga på allt är vi fullständigt nöjda med detta sakernas tillstånd. Vi orkar knappt visa intresse för andra – alltså för människor som verkligen är annorlunda, sådana som vi skulle behöva sträcka oss utanför vår bubbla för att förstå och ens få syn på”, skriver Tokarczuk.\n\n*Ognosia* utforskar vår tids vägar tillbaka till mysteriet. På denna eftertänksamma resa passar den legendariske franske tenoren Georges Thills version av Cantique de Noël som reskamrat.",
+    "kuvateksti": "Det gula omslaget till Olga Tokarczuks Ognosia, med en lila bild av en gestalt som kikar bakom stjärnhimlen."
   },
-  "tekija": "Astrid Lindgren",
-  "kuva": "",
-  "youtube": "",
-  "appleMusic": ""
+  "tekija": "Olga Tokarczuk",
+  "kirjanNimi": "Ognosia",
+  "kuva": "assets/luukut/11-tokarczuk-ognosia.jpg",
+  "esittaja": "Georges Thill",
+  "kappaleenNimi": "Cantique de Noël",
+  "youtube": "https://www.youtube.com/watch?v=CS8G_LyYlso",
+  "appleMusic": "https://music.apple.com/fi/album/cantique-de-noel-remastered/736824373?i=736824443"
 }
