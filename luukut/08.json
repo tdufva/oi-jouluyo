@@ -1,18 +1,21 @@
 {
   "fi": {
-    "otsikko": "Tähtisilmä",
-    "teema": "Lapsen katse",
-    "teksti": "Topeliuksen satu kutsuu katsomaan maailmaa lapsen rinnalta. Jouluyön äärellä pienuus voi olla arvokkainta, mitä kohtaamme.",
-    "kuvateksti": ""
+    "otsikko": "Kontrolli ja teknologia maanalaisessa dystopiassa",
+    "teema": "Dystopia, totuusseerumi, ajatusrikos",
+    "teksti": "Jatkamme teemalla ”pelottavan ajankohtaisia kirjoja”: Karin Boyen *Kallocainilla* on jo yli 80 vuotta ikää. Uskomatonta!\n\nTämä pelottava romaani kuvaa täydelliseksi hiottua valvontayhteiskuntaa. Maan nimi on Världsstaten, ja yksilöä valvotaan siellä jatkuvasti jokaiseen kotiin asennetulla sähköisellä ”poliisisilmällä”. Lapset siirtyvät seitsemänvuotiaina valtion omaisuudeksi. Koska Universalstaten uhkaa Världsstatenia, väestö on joutunut elämään maan alla, missä se tekee työtä yhteiskunnan säilymiseksi.\n\nKemisti ja päähenkilö Leo Kall keksii Kallocain-totuuslääkkeen ja antaa siten valvontayhteiskunnalle viimeisen välineen täydelliseen kontrolliin: kun ihmiseen ruiskutetaan totuusseerumia, hän paljastaa sisimpänsäkin. Samalla säädetään myös laki ajatusten rikollisuudesta: jo Världsstatenin järjestystä uhmaavien ajatusten ajatteleminen on rikos.\n\nBoyen teos sai heti ilmestyessään kiitosta, ja nykyään se on käännetty yli 25 kielelle. Yhdessä Orwellin *1984*:n ja Huxleyn *Uljaan uuden maailman* kanssa Boyen romaani antaa pahaenteisen aavistuksen siitä, että maailma, jossa nykyään elämme algoritmeineen ja jatkuvine valvontoineen, on ehkä vasta alkua.\n\nRakastin Boyen kirjaa, klassikko kun on. Siitä huolimatta paritan sen Holy Drop Co:n O Holy Night -tulkinnan kanssa, joka on yhtä aikaa futuristinen ja retro. Jos haluatte tietää, mitä muuta siitä ajattelen, teidän on ensin ruiskutettava minuun Kallocainia.",
+    "kuvateksti": "Karin Boyen Kallocain-kirjan vaalea ruotsinkielinen kansi, jossa on sininen nimi ja Bonniers-kustantamon tunnus."
   },
   "sv": {
-    "otsikko": "Stjärnöga",
-    "teema": "Barnets blick",
-    "teksti": "Topelius saga bjuder oss att se världen vid barnets sida. Inför julnatten kan det lilla vara det mest värdefulla vi möter.",
-    "kuvateksti": ""
+    "otsikko": "Kontroll och teknologi i underjordisk dystopi",
+    "teema": "Dystopi, sanningsserum, sinnelagets brottslighet",
+    "teksti": "Vi fortsätter på temat ”skrämmande aktuella böcker”: Karin Boyes *Kallocain*, som har över 80 år på nacken. Otroligt!\n\nDenna skrämmande roman beskriver ett fulländat kontrollsamhälle. Landet heter Världsstaten, där individen ständigt övervakas genom det elektriska ”polisöga” som finns installerat i varje hem. Barn övergår i sjuårsåldern i statens ägo. Eftersom Världsstaten hotas av Universalstaten har befolkningen tvingats leva under jord, där de arbetar för samhällets fortlevnad.\n\nLeo Kall, kemist och protagonist, uppfinner sanningsdrogen Kallocain och ger därmed kontrollsamhället det sista verktyget för full kontroll: när en person injiceras med sanningsserumet blottar hon också sitt innersta. I och med det instiftas också lagen om sinnelagets brottslighet, det är brottsligt att ens tänka tankar som utmanar ordningen i Världsstaten.\n\nBoyes verk mottogs vid utgivningen av omedelbart beröm och har idag översatts till över 25 språk. Tillsammans med Orwells *1984* och Huxleys *Du sköna nya värld* ger Boyes roman en illavarslande föraning om att den värld vi lever i i dag, med algoritmer och ständig övervakning, kanske bara är början.\n\nÄlskade Boyes bok, klassiker som den är. Trots detta parar jag ihop den med Holy Drop Co:s version av O Holy Night, som är både futuristisk och retro samtidigt. Om ni vill veta vad annat jag tycker om den, får ni injicera mig med Kallocain först.",
+    "kuvateksti": "Det ljusa svenska omslaget till Karin Boyes Kallocain, med blå titel och Bonniers förlagsnamn."
   },
-  "tekija": "Zacharias Topelius",
-  "kuva": "",
-  "youtube": "",
+  "tekija": "Karin Boye",
+  "kirjanNimi": "Kallocain",
+  "kuva": "assets/luukut/08-boye-kallocain.jpg",
+  "esittaja": "Holy Drop Co",
+  "kappaleenNimi": "O Holy Night",
+  "youtube": "https://www.youtube.com/watch?v=v-it6Sdcelc",
   "appleMusic": ""
 }

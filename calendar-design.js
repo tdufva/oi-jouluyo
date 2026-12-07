@@ -34,7 +34,9 @@ const calendarDesign = (() => {
     ['Murha', 'Mord', '#c65548'],
     ['Saksa', 'Tyskland', '#9296a0'], ['Toinen maailmansota', 'Andra världskriget', '#668489'],
     ['Natsit', 'Nazister', '#c65548'], ['Hollywood', 'Hollywood', '#edb07e'],
-    ['Taide', 'Konst', '#d99b70']
+    ['Taide', 'Konst', '#d99b70'],
+    ['Dystopia', 'Dystopi', '#537c78'], ['Totuusseerumi', 'Sanningsserum', '#97b2ac'],
+    ['Ajatusrikos', 'Sinnelagets brottslighet', '#c65548']
   ];
   const key = value => String(value).normalize('NFC').trim().toLocaleLowerCase('fi');
   const lookup = new Map(themes.flatMap(([fi, sv, color]) => [[key(fi), color], [key(sv), color]]));
