@@ -44,7 +44,9 @@ const calendarDesign = (() => {
     ['Kirjailijapariskunta', 'Författarpar', '#dca97e'],
     ['Metafysiikka', 'Metafysik', '#9296a0'], ['Maailma', 'Världen', '#679289'],
     ['Kupla', 'Bubbla', '#dca97e'], ['Teknologia', 'Teknologi', '#537c78'],
-    ['Mysteeri', 'Mysterium', '#789b94'], ['Elämä', 'Livet', '#85a780']
+    ['Mysteeri', 'Mysterium', '#789b94'], ['Elämä', 'Livet', '#85a780'],
+    ['Irlanti', 'Irland', '#78986b'], ['Joulu', 'Jul', '#c65548'],
+    ['Novelli', 'Novell', '#bd9678']
   ];
   const key = value => String(value).normalize('NFC').trim().toLocaleLowerCase('fi');
   const lookup = new Map(themes.flatMap(([fi, sv, color]) => [[key(fi), color], [key(sv), color]]));

@@ -1,18 +1,21 @@
 {
   "fi": {
-    "otsikko": "The Gift of the Magi",
-    "teema": "Lahja",
-    "teksti": "Kaksi lahjaa kertoo halusta ilahduttaa rakasta ihmistä. Kertomus kutsuu pohtimaan, piileekö lahjan arvo esineessä vai sen takana olevassa rakkaudessa.",
-    "kuvateksti": ""
+    "otsikko": "Irlantilaista noiria",
+    "teema": "Irlanti, joulu, novelli",
+    "teksti": "Irlantilaisen Claire Keeganin kirja vie lukijan karulle saarelle, jossa aika on pysähtynyt. Ainoastaan jotkin merkit, kuten aamiaismurot tai televisio, ajoittavat tarinoita jonkinlaiseen aikakauteen. Kahdesta novellista koostuvan kirjan toinen kertomus sijoittuu joulunaikaan ja on tunnelmaltaan kuin karumpi versio *Saiturin joulusta*. Köyhyys, nälkä, kylmä, kirkko, kivihiili, hallitseva kirkko, kylmä ja pelottava kirkko luovat asetelman, joka on yhtaikaa sydämellinen ja karmiva. Jos Nordic noir on psykopaattisia yksinäisiä murhaajia lumimyrskyssä ja matalaksi jääneitä hautoja routivassa maassa, niin Irlannin oma noir on jännitykseltään ja hiljaiselta ahdistukseltaan aivan omaa luokkaansa.\n\nVaikka itse luimmekin tämän kirjan ruotsiksi, pitää sen kanssa kuunnella irlanninkielistä versiota Oi jouluyöstä. Sharon Lyonsin versio on kirkas ja kirjaa vasten aseteltuna riipaiseva.",
+    "kuvateksti": "Claire Keeganin Det tredje ljuset / Små ting som dessa -kirjan kansi, jossa on lapsen valokuva ja persikkainen tekstikenttä."
   },
   "sv": {
-    "otsikko": "The Gift of the Magi",
-    "teema": "Gåvan",
-    "teksti": "Två gåvor berättar om viljan att glädja den man älskar. Berättelsen frågar om gåvans värde finns i föremålet eller i kärleken bakom det.",
-    "kuvateksti": ""
+    "otsikko": "Irländsk noir",
+    "teema": "Irland, jul, novell",
+    "teksti": "Den irländska författaren Claire Keegans bok tar läsaren till en karg ö där tiden har stannat. Bara enstaka tecken, som frukostflingor eller en tv, placerar berättelserna i någon sorts tidsperiod. Den andra berättelsen i boken, som består av två noveller, utspelar sig vid jul och har en stämning som en kargare version av *En julsaga*. Fattigdom, hunger, kyla, kyrkan, stenkol, den härskande kyrkan, den kalla och skrämmande kyrkan skapar en inramning som är både hjärtlig och kuslig. Om Nordic noir handlar om psykopatiska ensamma mördare i snöstormar och alltför grunda gravar i tjälfrusen mark, så är Irlands egen noir i en klass för sig när det gäller spänning och tyst ångest.\n\nÄven om vi själva läste boken på svenska måste den få sällskap av en version av O helga natt på iriska. Sharon Lyons version är klar och, ställd mot boken, hjärtskärande.",
+    "kuvateksti": "Omslaget till Claire Keegans Det tredje ljuset / Små ting som dessa, med ett foto av ett barn och ett persikofärgat textfält."
   },
-  "tekija": "O. Henry",
-  "kuva": "",
-  "youtube": "",
-  "appleMusic": ""
+  "tekija": "Claire Keegan",
+  "kirjanNimi": "Det tredje ljuset / Små ting som dessa",
+  "kuva": "assets/luukut/12-keegan-det-tredje-ljuset.jpg",
+  "esittaja": "Sharon Lyons",
+  "kappaleenNimi": "Don Oiche Naofa Ud",
+  "youtube": "https://www.youtube.com/watch?v=NZmtkTTdQPI",
+  "appleMusic": "https://music.apple.com/fi/album/don-o%C3%ADche-%C3%BAd-i-mbeithil/1066177083?i=1066177361"
 }
