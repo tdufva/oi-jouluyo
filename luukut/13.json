@@ -1,18 +1,21 @@
 {
   "fi": {
-    "otsikko": "Peukaloisen retket",
-    "teema": "Ihmettely",
-    "teksti": "Matka muuttaa katseen mittakaavaa. Kun tuttu maisema nähdään uudelleen, myös sen pienet asukkaat alkavat merkitä enemmän.",
-    "kuvateksti": ""
+    "otsikko": "The Derangement",
+    "teema": "Ilmastonmuutos, tietämisen rajat, akatemia",
+    "teksti": "“I prefer teaching the post-2015 period, when social media were beginning to be drawn into the currency of private lives, when waves of fantastical or malevolent or silly rumours began to shape the nature not only of politics but of human understanding. Fascinating! It was as if credulous medieval masses had burst through into modernity, rushing into the wrong theatre and onto the wrong stage set. In the stampede, grisly government secrets were spilled, childhoods despoiled, honourable reputations trampled down and loud-mouthed fools elevated.”\n\nkirjoittaa Ian McEwan kirjassaan *What We Can Know*. Kirja sijoittuu noin sadan vuoden päähän ja kertoo kirjallisuudentutkijasta ajassa, jossa Iso-Britanniasta on ilmastonmuutoksen vuoksi tullut todellinen saarivaltio merenpinnan noustessa. Kirjan aikalaiset kutsuvat aikaamme nimellä ”the Derangement”.\n\n*What We Can Know* koittaa työntää pintaan uusia tapoja ymmärtää aikaamme ja päätöksiemme seurauksia samaan aikaan kun se on kertomus rakkaudesta ja tietämisemme rajoista.\n\nVaikka en olekaan Oi jouluyön kuoroversioiden ystävä, on tässä kirjassa niin brittiläis-akateeminen sointi, että se tarvitsee rinnalleen Choir of King's Collegen version O Holy Nightista.",
+    "kuvateksti": "Ian McEwanin What We Can Know -kirjan kansi, jossa on keltaiset kirjaimet ja värikäs merimaisema, josta kohoaa kirkontorni."
   },
   "sv": {
-    "otsikko": "Nils Holgerssons underbara resa genom Sverige",
-    "teema": "Förundran",
-    "teksti": "En resa förändrar blickens perspektiv. När det välbekanta landskapet ses på nytt får också dess små invånare större betydelse.",
-    "kuvateksti": ""
+    "otsikko": "The Derangement",
+    "teema": "Klimatförändring, vetandets gränser, akademi",
+    "teksti": "“I prefer teaching the post-2015 period, when social media were beginning to be drawn into the currency of private lives, when waves of fantastical or malevolent or silly rumours began to shape the nature not only of politics but of human understanding. Fascinating! It was as if credulous medieval masses had burst through into modernity, rushing into the wrong theatre and onto the wrong stage set. In the stampede, grisly government secrets were spilled, childhoods despoiled, honourable reputations trampled down and loud-mouthed fools elevated.”\n\nskriver Ian McEwan i sin bok *What We Can Know*. Romanen utspelar sig ungefär hundra år framåt i tiden och handlar om en litteraturforskare i en tid då Storbritannien till följd av klimatförändringen har blivit ett verkligt örike när havsnivån stigit. Romanens samtid kallar vår tid för ”the Derangement”.\n\n*What We Can Know* försöker lyfta fram nya sätt att förstå vår tid och följderna av våra beslut, samtidigt som den är en berättelse om kärlek och gränserna för vårt vetande.\n\nÄven om jag inte är någon vän av körversioner av O helga natt har den här boken en så brittisk-akademisk klang att den behöver få sällskap av Choir of King's College och deras version av O Holy Night.",
+    "kuvateksti": "Omslaget till Ian McEwans What We Can Know, med gula bokstäver och ett färgstarkt havslandskap där ett kyrktorn sticker upp."
   },
-  "tekija": "Selma Lagerlöf",
-  "kuva": "",
-  "youtube": "",
-  "appleMusic": ""
+  "tekija": "Ian McEwan",
+  "kirjanNimi": "What We Can Know",
+  "kuva": "assets/luukut/13-mcewan-what-we-can-know.jpg",
+  "esittaja": "Choir of King's College",
+  "kappaleenNimi": "O Holy Night",
+  "youtube": "https://www.youtube.com/watch?v=NKOEGva_w0c",
+  "appleMusic": "https://music.apple.com/fi/album/o-holy-night-arr-sir-john-rutter/1839466291?i=1839466470"
 }
