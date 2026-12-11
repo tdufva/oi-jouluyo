@@ -1,18 +1,21 @@
 {
   "fi": {
-    "otsikko": "Muumitalvi",
-    "teema": "Valo pimeässä",
-    "teksti": "Talveen heräävä Muumipeikko opettelee elämään tuntemattomassa maailmassa. Pimeys voi kantaa myös ystävyyttä ja uusia tapoja nähdä.",
-    "kuvateksti": ""
+    "otsikko": "Vaniljantuoksuinen kylmyys",
+    "teema": "Ilmalaiva, pohjoisnapa, dekkari, ekoturismi, suljettu huone",
+    "teksti": "Suljetun huoneen arvoituksissa lienevät Agatha Christie tai Edgar Allan Poe alan konkareita. Suljettu huone on aikojen saatossa aseteltu niin idän pikajuniin kuin Caprin saarella vierailevaan ruotsalaiseen turistiryhmään. Kuitenkin Hindlen *Death in the Arctic* lienee ensimmäinen kerta, kun suljettu huone onkin luksusluokan ilmalaiva.\n\nKirja on tietyllä tavalla kaavamainen, varsinkin jos on Hindlen kirjoja lukenut aiemmin. Mutta ilmalaiva ja ekoturismi tuovat tarinaan tiettyä kiehtovuutta: luksusilmalaivamatkoja tehdään niin pohjoisnavalle kuin muuallekin, lippujen hinnat lähtevät vaivaisesta 100 000 dollarista ylöspäin. Luksusilmalaivassa kaikki on suunniteltua, tuoksuja ja makuja myöten. Mutta kuka murhataan, miksi ja miten? Siinä lienee se kysymys!\n\nKuuntelukaveriksi sopii jäisen kirkas ja pramea Sanna Nielsenin O helga natt.",
+    "kuvateksti": "Tom Hindlen Death in the Arctic -kirjan sininen kansi, jossa kultainen ilmalaiva lentää revontulten ja jäisen merimaiseman yllä."
   },
   "sv": {
-    "otsikko": "Trollvinter",
-    "teema": "Ljus i mörkret",
-    "teksti": "Mumintrollet vaknar i vintern och lär sig leva i en främmande värld. Mörkret kan också bära vänskap och nya sätt att se.",
-    "kuvateksti": ""
+    "otsikko": "Vaniljdoftande kyla",
+    "teema": "Luftskepp, Nordpolen, deckare, ekoturism, det låsta rummet",
+    "teksti": "Agatha Christie eller Edgar Allan Poe hör väl till veteranerna när det gäller det låsta rummets gåta. Under årens lopp har det låsta rummet placerats såväl ombord på Orientexpressen som bland en svensk turistgrupp på Capri. Hindles *Death in the Arctic* är ändå förmodligen första gången det låsta rummet är ett luftskepp i lyxklass.\n\nBoken är på sätt och vis formelartad, särskilt om man har läst Hindles böcker tidigare. Men luftskeppet och ekoturismen ger berättelsen en viss dragningskraft: lyxresor med luftskepp ordnas både till Nordpolen och på andra håll, och biljettpriserna börjar på blygsamma 100 000 dollar. Ombord på lyxluftskeppet är allt planerat in i minsta doft och smak. Men vem blir mördad, varför och hur? Det är väl frågan!\n\nSom lyssnarsällskap passar Sanna Nielsens isande klara och praktfulla O helga natt.",
+    "kuvateksti": "Det blå omslaget till Tom Hindles Death in the Arctic, där ett gyllene luftskepp flyger över norrsken och ett isigt havslandskap."
   },
-  "tekija": "Tove Jansson",
-  "kuva": "",
-  "youtube": "",
-  "appleMusic": ""
+  "tekija": "Tom Hindle",
+  "kirjanNimi": "Death in the Arctic",
+  "kuva": "assets/luukut/14-hindle-death-in-the-arctic.jpg",
+  "esittaja": "Sanna Nielsen",
+  "kappaleenNimi": "O helga natt",
+  "youtube": "https://www.youtube.com/watch?v=JYNGB8ITfP0",
+  "appleMusic": "https://music.apple.com/fi/album/o-helga-natt/693353419?i=693353424"
 }

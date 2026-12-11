@@ -48,7 +48,9 @@ const calendarDesign = (() => {
     ['Irlanti', 'Irland', '#78986b'], ['Joulu', 'Jul', '#c65548'],
     ['Novelli', 'Novell', '#bd9678'],
     ['Ilmastonmuutos', 'Klimatförändring', '#477e73'],
-    ['Tietämisen rajat', 'Vetandets gränser', '#9296a0'], ['Akatemia', 'Akademi', '#bd9678']
+    ['Tietämisen rajat', 'Vetandets gränser', '#9296a0'], ['Akatemia', 'Akademi', '#bd9678'],
+    ['Ilmalaiva', 'Luftskepp', '#97b2ac'], ['Pohjoisnapa', 'Nordpolen', '#668489'],
+    ['Ekoturismi', 'Ekoturism', '#78986b'], ['Suljettu huone', 'Det låsta rummet', '#b49b87']
   ];
   const key = value => String(value).normalize('NFC').trim().toLocaleLowerCase('fi');
   const lookup = new Map(themes.flatMap(([fi, sv, color]) => [[key(fi), color], [key(sv), color]]));
