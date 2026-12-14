@@ -3,16 +3,16 @@
     "otsikko": "Jouluruusu",
     "teema": "Ihme",
     "teksti": "Lagerlöfin legenda kuljettaa metsään, jossa joulu puhkeaa kukkaan. Mitä tapahtuu, kun annamme ihmettelylle enemmän tilaa kuin epäilylle?",
-    "kuvateksti": ""
+    "kuvateksti": "Legenden om julrosorna -kirjan tummanvihreässä kannessa on siivekäs enkeli ja valkoisia tähtiä."
   },
   "sv": {
     "otsikko": "Legenden om julrosorna",
     "teema": "Under",
     "teksti": "Lagerlöfs legend leder till en skog där julen slår ut i blom. Vad händer när vi ger förundran mer utrymme än misstänksamheten?",
-    "kuvateksti": ""
+    "kuvateksti": "En bevingad ängel och vita stjärnor på det mörkgröna omslaget till Legenden om julrosorna."
   },
   "tekija": "Selma Lagerlöf",
-  "kuva": "",
+  "kuva": "assets/luukut/20-lagerlof-legenden-om-julrosorna.jpg",
   "youtube": "",
   "appleMusic": ""
 }

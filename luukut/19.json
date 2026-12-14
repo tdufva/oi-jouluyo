@@ -1,18 +1,21 @@
 {
   "fi": {
-    "otsikko": "Leijona, noita ja vaatekaappi",
-    "teema": "Talven taittuminen",
-    "teksti": "Pitkän talven keskellä odotetaan muutosta. Narnian tarinassa toivo saapuu maailmaan, joka on jo melkein unohtanut kevään.",
-    "kuvateksti": ""
+    "otsikko": "Kylmää chablis’ta ja lämmintä ystävyyttä",
+    "teema": "Kustannusmaailma, ystävyys, idealismi",
+    "teksti": "Romaani kertoo Sofiesta, nuoresta ja melko epävarmasta naisesta, joka aloittaa harjoittelijana maineikkaassa tukholmalaisessa Rydénsin kustantamossa. Sofie tuntee olevansa eksyksissä niin elämässään kuin työssäänkin, mutta kirjallisuus kiinnostaa häntä valtavasti. Kustantamossa hän tapaa Gunnarin, itseään huomattavasti vanhemman ja kokeneen kustannusjohtajan, joka vastaa arvostetusta Andromeda-kirjasarjasta. Gunnar huomaa Sofien kirjallisen lahjakkuuden ja ottaa hänet siipiensä suojaan. Pian Sofie saa kustantamossa yhä tärkeämpiä tehtäviä ja hänestä tulee Gunnarin läheisin työtoveri.\n\nHeitä yhdistävät syvä rakkaus kirjallisuuteen ja luja usko siihen, ettei kirjallisuuden arvoa voi mitata myyntiluvuilla. Kerran viikossa he käyvät yhdessä lounaalla ja juovat pullon chablis’ta. Heidän välilleen kehkeytyy läheinen ja mutkikas suhde – kiihkeä, luottamuksellinen ja jollain tapaa vaikeasti määriteltävä ystävyys.\n\nKun Gunnar aikanaan joutuu lähtemään kustantamosta, kaikki muuttuu. Sofie menettää mentorinsa ja läheisimmän uskottunsa. Samalla hän menettää itsestään selvän paikkansa kirjallisessa maailmassa, jonka he ovat yhdessä rakentaneet. Myös kustantamon arvot alkavat muuttua. Kirjallinen idealismi saa väistyä, kun kaupalliset edut ja muut uudet tavoitteet nousevat etusijalle.\n\nTämänkin kirjan ahmin hetkessä, muun muassa Vaasasta Uumajaan vievällä lautalla (lukumuistoista puheen ollen). Tämän kirjan ansiosta tuli myös kesällä 2025 hankittua ja juotua pullo jos toinenkin chablis’ta. Hyvää oli! Ja classy. Yhdistän kirjaan jotakin yhtä korkeakulttuurista ja perinteikästä – Birgit Nilssonin version O helga nattista.",
+    "kuvateksti": "Andromedan vaaleassa kannessa on maalaus kirjahyllystä ja punaisista kukista."
   },
   "sv": {
-    "otsikko": "Häxan och lejonet",
-    "teema": "Vintern vänder",
-    "teksti": "Mitt i den långa vintern väntar man på förändring. I Narnia kommer hoppet till en värld som nästan har glömt våren.",
-    "kuvateksti": ""
+    "otsikko": "Kall chablis och varm vänskap",
+    "teema": "Förlagsvärlden, vänskap, idealism",
+    "teksti": "Romanen handlar om Sofie, en ung och ganska osäker kvinna som börjar som praktikant på det anrika Stockholmsförlaget Rydéns. Hon känner sig vilsen både i tillvaron och i sin yrkesroll, men har ett starkt intresse för litteratur. På förlaget möter hon Gunnar, en betydligt äldre och erfaren förlagschef som ansvarar för den prestigefyllda litterära utgivningsserien Andromeda. Han upptäcker Sofies litterära begåvning och tar henne under sina vingar. Snart får hon en allt viktigare roll i förlaget och blir hans närmaste medarbetare.\n\nDe två förenas av en djup kärlek till litteraturen och en gemensam övertygelse om att litteraturens värde inte kan mätas i försäljningssiffror. På veckobasis går de på lunch och dricker en flaska chablis. Mellan dem växer en nära och komplicerad relation fram – en vänskap som är intensiv, förtrolig och på vissa sätt svår att definiera.\n\nNär Gunnar så småningom tvingas lämna förlaget förändras allt. Sofie förlorar inte bara sin mentor och närmaste förtrogna, utan också sin självklara plats i den litterära värld som de tillsammans har byggt upp. Samtidigt börjar förlagets värderingar förändras. Den litterära idealismen får stå tillbaka för kommersiella intressen och nya prioriteringar.\n\nDen här boken slukade jag också på kort tid, bland annat på färjan över till Umeå från Vasa (på tal om läsminnen). Det var också med anledning av denna som ett antal flaskor chablis införskaffades och förtärdes sommaren 2025. Gott var det! Och classy. Jag kombinerar den med något annat högkulturellt och anrikt: Birgit Nilssons version av O helga natt.",
+    "kuvateksti": "På det ljusa omslaget till Andromeda syns en målning med en bokhylla och röda blommor."
   },
-  "tekija": "C. S. Lewis",
-  "kuva": "",
-  "youtube": "",
-  "appleMusic": ""
+  "tekija": "Therese Bohman",
+  "kirjanNimi": "Andromeda",
+  "kuva": "assets/luukut/19-bohman-andromeda.jpg",
+  "esittaja": "Birgit Nilsson",
+  "kappaleenNimi": "O helga natt",
+  "youtube": "https://www.youtube.com/watch?v=YkjlDktt01M",
+  "appleMusic": "https://music.apple.com/fi/album/juls%C3%A5ng-o-helga-natt-o-helga-natt/300436400?i=300436421"
 }
