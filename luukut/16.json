@@ -1,18 +1,21 @@
 {
   "fi": {
-    "otsikko": "Robinson Crusoe",
-    "teema": "Yksinäisyys",
-    "teksti": "Saaren hiljaisuus nostaa esiin ihmisen tarpeen yhteyteen. Joulun alla pieni yhteydenotto voi olla toiselle suuri lahja.",
-    "kuvateksti": ""
+    "otsikko": "Saisinko poistua avioliitostanne?",
+    "teema": "Seksiriippuvuus, uskottomuus, puheenaihe",
+    "teksti": "Miten yhdistää alvariinsa pettävästä miehestä kertova kirja ja Oi jouluyö? Sanopa se! En edes ymmärrä, miksi valitsin tämän joulukalenteriin.\n\nEhkä siksi, että siitä kohistiin silloin, kun se ilmestyi? Ehkä siksi, että Isabella Löwengrip vertasi seksiriippuvuutta sähköallergiaan – vähintäänkin kutkuttava ajatus (monellakin kummallisella tavalla).\n\nEhkä siksi, että se provosoi niin monia, vaikkei minua? Juoni pähkinänkuoressa – he tapaavat, rakastuvat, mies pettää alusta asti, pettäminen paljastuu, mies saa hoitoa seksiriippuvuuteensa, nainen antaa anteeksi, he kirjoittavat kirjan.\n\nKuuntelin tätä koiran kanssa lenkkeillessäni. Siihen se sopi mainiosti. Sen kun painoi taukonappia, kun piti tervehtiä mopsia emäntineen. Eikä sekään niin haitannut, jos ajatukset karkasivat niin kirjasta kuin siitä lyhtypylväästäkin, joka piti tutkia perin pohjin.\n\nTämän pariksi valitsen Backstreet Boysin version O Holy Nightista. Kiitos ja anteeksi!",
+    "kuvateksti": "Välkomna till vårt äktenskap -kirjan kannessa on hääkuva. Tekijöiden nimet ovat keltaisessa ympyrässä."
   },
   "sv": {
-    "otsikko": "Robinson Crusoe",
-    "teema": "Ensamhet",
-    "teksti": "Öns stillhet lyfter fram människans behov av gemenskap. Inför julen kan en liten kontakt vara en stor gåva för någon annan.",
-    "kuvateksti": ""
+    "otsikko": "Kan jag få lämna ert äktenskap?",
+    "teema": "Sexmissbruk, otrohet, snackis",
+    "teksti": "Hur kombinerar man en bok om en notoriskt otrogen karl med O helga natt? Säg det! Jag begriper inte ens varför jag valt att ta med den här i julkalendern.\n\nKanske för att den var en snackis då, när den kom ut? Kanske för att Isabella Löwengrip jämförde sexmissbruk med elallergi – en minst sagt kittlande tanke (på många märkliga sätt).\n\nKanske för att den provocerade så många, dock inte mig? Handlingen i ett nötskal: de träffas, blir kära, han är otrogen från början, otroheten avslöjas, han får behandling för sexmissbruk, hon förlåter, de skriver bok.\n\nLyssnade på den här medan jag promenerade med hunden. Det var den väl lämpad till: bara att pausa när det skulle hälsas på en mops med matte. Inte heller gjorde det så mycket om tankarna började vandra bort från både bok och lyktstolpe som noggrant skulle undersökas.\n\nDen här parar jag ihop med Backstreet Boys version av O Holy Night. Tack och förlåt!",
+    "kuvateksti": "På omslaget till Välkomna till vårt äktenskap syns ett bröllopsfoto. Författarnas namn står i en gul cirkel."
   },
-  "tekija": "Daniel Defoe",
-  "kuva": "",
-  "youtube": "",
-  "appleMusic": ""
+  "tekija": "Christopher Wollter, Julia Dufvenius",
+  "kirjanNimi": "Välkomna till vårt äktenskap",
+  "kuva": "assets/luukut/16-wollter-dufvenius-valkomna-till-vart-aktenskap.jpg",
+  "esittaja": "Backstreet Boys",
+  "kappaleenNimi": "O Holy Night",
+  "youtube": "https://www.youtube.com/watch?v=Lnd8_qzlOHU",
+  "appleMusic": "https://music.apple.com/fi/album/o-holy-night/1639886283?i=1639886292"
 }
