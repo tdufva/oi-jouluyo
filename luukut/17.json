@@ -1,18 +1,21 @@
 {
   "fi": {
-    "otsikko": "Ylpeys ja ennakkoluulo",
-    "teema": "Kohtaaminen",
-    "teksti": "Ensivaikutelma ei kerro kaikkea. Austenin romaani muistuttaa kuuntelemisen taidosta: toisessa ihmisessä on enemmän kuin ensin näemme.",
-    "kuvateksti": ""
+    "otsikko": "Porvari nukkuu huonosti",
+    "teema": "politiikka, vasemmisto, porvari",
+    "teksti": "*Oi poliittista*\n*Palo pahuutta vastaan*\n*villaägare*\n\nPoliittista huumaa on myös suomenkielisessä käännöksessä, jossa on monesta versiosta poistettu poliittinen vapautussanoma *”Orjuus on poissa, veljesvaino päättyi”. Tässä sen esittää hienosti Karita Mattila.*",
+    "kuvateksti": "Kalenteria varten tehty keltainen kansi. Kirjoituskoneella ladotun näköisen nimen alla on musta harjakatto ja punainen aurinko."
   },
   "sv": {
-    "otsikko": "Stolthet och fördom",
-    "teema": "Möten",
-    "teksti": "Det första intrycket berättar inte allt. Austens roman påminner om konsten att lyssna: en annan människa är mer än det vi först ser.",
-    "kuvateksti": ""
+    "otsikko": "Borgaren sover illa",
+    "teema": "politik, vänstern, borgare",
+    "teksti": "*O, politiken*\n*Glöd mot all världens ondska*\n*villaägare*\n\nDet finns ett politiskt rus också i den finska översättningen. I många versioner har man strukit frihetsbudskapet om att slaveriet och brödrafejden är över – *”Orjuus on poissa, veljesvaino päättyi”. Här sjunger Karita Mattila de orden så fint.*",
+    "kuvateksti": "Gult omslag skapat för julkalendern. Under titeln i skrivmaskinsstil syns ett svart sadeltak och en röd sol."
   },
-  "tekija": "Jane Austen",
-  "kuva": "",
-  "youtube": "",
-  "appleMusic": ""
+  "tekija": "Claes Andersson",
+  "kirjanNimi": "Det är inte lätt att vara villaägare i dessa tider",
+  "kuva": "assets/luukut/17-andersson-villaagare.jpg",
+  "esittaja": "Karita Mattila",
+  "kappaleenNimi": "Oi jouluyö",
+  "youtube": "https://www.youtube.com/watch?v=Jmn6y5vmJMY",
+  "appleMusic": "https://music.apple.com/fi/album/oi-jouluyo-o-holy-night-arr-for-soprano-and-orchestra/324980664?i=324981725"
 }

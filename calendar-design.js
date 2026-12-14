@@ -54,7 +54,8 @@ const calendarDesign = (() => {
     ['Mao', 'Mao', '#cd5b4b'], ['Punainen kirja', 'Den lilla röda', '#ee2e31'],
     ['Vasemmisto', 'Vänstern', '#c77e6b'],
     ['Seksiriippuvuus', 'Sexmissbruk', '#c65548'], ['Uskottomuus', 'Otrohet', '#668489'],
-    ['Puheenaihe', 'Snackis', '#e8be86']
+    ['Puheenaihe', 'Snackis', '#e8be86'],
+    ['Politiikka', 'Politik', '#edb647'], ['Porvari', 'Borgare', '#537c78']
   ];
   const key = value => String(value).normalize('NFC').trim().toLocaleLowerCase('fi');
   const lookup = new Map(themes.flatMap(([fi, sv, color]) => [[key(fi), color], [key(sv), color]]));
