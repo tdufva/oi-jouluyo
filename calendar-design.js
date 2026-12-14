@@ -50,7 +50,9 @@ const calendarDesign = (() => {
     ['Ilmastonmuutos', 'Klimatförändring', '#477e73'],
     ['Tietämisen rajat', 'Vetandets gränser', '#9296a0'], ['Akatemia', 'Akademi', '#bd9678'],
     ['Ilmalaiva', 'Luftskepp', '#97b2ac'], ['Pohjoisnapa', 'Nordpolen', '#668489'],
-    ['Ekoturismi', 'Ekoturism', '#78986b'], ['Suljettu huone', 'Det låsta rummet', '#b49b87']
+    ['Ekoturismi', 'Ekoturism', '#78986b'], ['Suljettu huone', 'Det låsta rummet', '#b49b87'],
+    ['Mao', 'Mao', '#cd5b4b'], ['Punainen kirja', 'Den lilla röda', '#ee2e31'],
+    ['Vasemmisto', 'Vänstern', '#c77e6b']
   ];
   const key = value => String(value).normalize('NFC').trim().toLocaleLowerCase('fi');
   const lookup = new Map(themes.flatMap(([fi, sv, color]) => [[key(fi), color], [key(sv), color]]));

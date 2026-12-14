@@ -1,18 +1,21 @@
 {
   "fi": {
-    "otsikko": "Ruma ankanpoikanen",
-    "teema": "Ihmisarvo",
-    "teksti": "Ulkopuolisuuden kokemus haastaa yhteisön katseen. Voimmeko nähdä toisen arvon jo ennen kuin hän muuttuu odotustemme kaltaiseksi?",
-    "kuvateksti": ""
+    "otsikko": "Marssi imperiumin alasajolle",
+    "teema": "Mao, punainen kirja, vasemmisto",
+    "teksti": "*Rebellerna* on vauhdikas, viihdyttävä ja karmiva lukukokemus. Juuri sopiva joulun tyhjenevän konvehtirasian kanssa luettava kirja. Vaikka kirjan radikaalit maolaiset eivät suklaata hyväksykään, kuten eivät jouluakaan. Kapitalismin ja imperialismin houreita kaikki. Vuoteen 1968 sijoittuva ja osin todellisuuteen perustuva kertomus kuvaa yhä radikalisoituvaa maolaisryhmää ja ihmisiä liikkeen pyörteessä. Samalla kertojana on yksi liikkeen pääjäsenistä, joka katuu ja ei kadu – yhtään mitään.\n\nVaikka kehys on aivan eri, niin Mahalia Jacksonin versio O Holy Nightista resonoi hienosti kirjan kanssa. Mahalia Jacksonin työ mustien vapaustaistelussa sekä yhteistyö Martin Luther Kingin kanssa antavat tähän gospelversioon riipaisevaa syvyyttä. Sorron yöstä nouskaamme, tai ”Uti din slav du ser en älskad broder\nOch se, din ovän blir dig kär”",
+    "kuvateksti": "Lukas Moodyssonin Rebellerna-kirjan kansi, jossa lapset ajavat vihreällä traktorilla värikkäiden lippujen alla ja kirjan nimi on kirjoitettu keltaisella."
   },
   "sv": {
-    "otsikko": "Den fula ankungen",
-    "teema": "Människovärde",
-    "teksti": "Erfarenheten av utanförskap utmanar gemenskapens blick. Kan vi se den andras värde redan innan hen motsvarar våra förväntningar?",
-    "kuvateksti": ""
+    "otsikko": "Marsch för imperiets avveckling",
+    "teema": "Mao, den lilla röda, vänstern",
+    "teksti": "*Rebellerna* är en fartfylld, underhållande och skrämmande läsupplevelse. Precis en sådan bok som passar till julens allt tommare chokladask. Trots att bokens radikala maoister inte godkänner choklad, lika lite som julen. Allt är kapitalismens och imperialismens villfarelser. Berättelsen utspelar sig 1968 och bygger delvis på verkliga händelser. Den skildrar en alltmer radikal maoistisk grupp och människorna i rörelsens virvlar. Samtidigt är berättaren en av rörelsens centrala medlemmar, som ångrar sig och inte ångrar sig – inte det minsta.\n\nÄven om sammanhanget är ett helt annat resonerar Mahalia Jacksons version av O Holy Night fint med boken. Mahalia Jacksons arbete i de svartas frihetskamp och hennes samarbete med Martin Luther King ger den här gospelversionen ett gripande djup. Låt oss resa oss ur förtryckets natt, eller ”Uti din slav du ser en älskad broder\nOch se, din ovän blir dig kär”",
+    "kuvateksti": "Omslaget till Lukas Moodyssons Rebellerna, där barn kör en grön traktor under färgglada fanor och bokens titel är skriven i gult."
   },
-  "tekija": "H. C. Andersen",
-  "kuva": "",
-  "youtube": "",
-  "appleMusic": ""
+  "tekija": "Lukas Moodysson",
+  "kirjanNimi": "Rebellerna",
+  "kuva": "assets/luukut/15-moodysson-rebellerna.jpg",
+  "esittaja": "Mahalia Jackson",
+  "kappaleenNimi": "O Holy Night",
+  "youtube": "https://www.youtube.com/watch?v=uKILk4k3xvk",
+  "appleMusic": "https://music.apple.com/fi/album/o-holy-night/168380741?i=168380773"
 }
