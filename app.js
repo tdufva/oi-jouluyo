@@ -528,6 +528,13 @@ async function show(day, content) {
     $('close-door').onclick = closeDoor;
     return;
   }
+  if (!entry.fi.teksti?.trim() && !entry.sv.teksti?.trim()) {
+    // Let a later click pick up the story as soon as it has been published.
+    doorRequests.delete(day);
+    target.innerHTML = `<p class="modal-date">${doorContent.number(day)} / ${doorContent.total}</p><p role="status">${t.lockedText}</p>${closeDoorButton()}`;
+    $('close-door').onclick = closeDoor;
+    return;
+  }
   if (!opened.includes(day)) {
     opened.push(day);
     save();

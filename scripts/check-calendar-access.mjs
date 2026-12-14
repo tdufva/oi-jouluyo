@@ -72,6 +72,15 @@ vm.runInContext(app.slice(loadStart, app.indexOf('\nfunction entranceArt(', load
 assert.equal(await locked.loadDoor(2), null);
 assert.equal(requests.size, 0);
 
+// An empty entry must not show a fallback book, comments or sharing, or stay cached.
+const blank = Promise.resolve({fi: {teksti: ''}, sv: {teksti: ''}});
+requests.set(1, blank);
+await locked.show(1, blank);
+assert.equal(rendered, 0);
+assert.equal(requests.has(1), false);
+assert.ok(nodes.get('modal-content').innerHTML.includes('Tarina odottaa.'));
+assert.equal(typeof nodes.get('close-door').onclick, 'function');
+
 // Exit waits for the animation, cancels pending content, stops media and restores the calendar.
 for (const reduced of [false, true]) {
   const timers = [];

@@ -70,7 +70,7 @@ const calendarDesign = (() => {
     }
     return [...unique.values()];
   }
-  function color(theme) {
+  function color(theme = 'Toivo') {
     if (lookup.has(key(theme))) return lookup.get(key(theme));
     let hash = 0;
     for (const character of key(theme)) hash = (hash * 31 + character.codePointAt(0)) >>> 0;
