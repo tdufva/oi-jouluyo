@@ -62,10 +62,13 @@ const calendarDesign = (() => {
     ['Australia', 'Australien', '#cd7753'], ['Psykologinen romaani', 'Psykologisk roman', '#91a995'],
     ['Goottilainen kirjallisuus', 'Gotisk litteratur', '#537c78'],
     ['Julmys', 'Julmys', '#d65745'], ['Joulukirja', 'Julbok', '#408d83'],
-    ['Paras O helga natt', 'Bästa O helga natt', '#edb647']
+    ['Paras O helga natt', 'Bästa O helga natt', '#edb647'],
+    ['Perhe', 'Familjen', '#dca97e']
   ];
   const key = value => String(value).normalize('NFC').trim().toLocaleLowerCase('fi');
   const lookup = new Map(themes.flatMap(([fi, sv, color]) => [[key(fi), color], [key(sv), color]]));
+  lookup.set('tiden', lookup.get('tid'));
+  lookup.set('döden', lookup.get('död'));
   function split(value) {
     const unique = new Map();
     for (const item of (Array.isArray(value) ? value : String(value || '').split(','))) {
