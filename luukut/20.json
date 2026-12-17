@@ -1,18 +1,21 @@
 {
   "fi": {
-    "otsikko": "",
-    "teema": "",
-    "teksti": "",
-    "kuvateksti": ""
+    "otsikko": "Toisenlainen taikajoulu",
+    "teema": "Australia, psykologinen romaani, goottilainen kirjallisuus",
+    "teksti": "Yksi australialaisen kirjallisuuden tunnetuimmista tarinoista kertoo joukosta sisäoppilaitoksen tyttöjä, jotka lähtevät ystävänpäivänä vuonna 1900 retkelle Hanging Rockille. Retken aikana muutama tytöistä katoaa, ja heidän löytämisekseen käynnistetään laaja pelastusoperaatio.\n\nLindsayn kirjaa verhoaa todellakin taika. Kirjailija kertoi nähneensä ensin koko tarinan unessa ja kirjoittaneensa kirjan sitten parissa kiihkeässä viikossa. Koko kertomusta sävyttääkin unenomainen tunnelma. Luimme kirjan Maria Lundgrenin ruotsintamana. Ruotsinnos sai vuonna 2022 Årets översättning -palkinnon. Tässä joulukalenterissa kirjan seurana on Pentatonixin tulkinta O Holy Nightista, unenomainen sekin.",
+    "kuvateksti": "Utflykt till Hanging Rock -kirjan kannessa kolme vaaleisiin pukeutunutta tyttöä tutkii kirjaa puiden varjossa."
   },
   "sv": {
-    "otsikko": "",
-    "teema": "",
-    "teksti": "",
-    "kuvateksti": ""
+    "otsikko": "En annorlunda magisk jul",
+    "teema": "Australien, psykologisk roman, gotisk litteratur",
+    "teksti": "En av Australiens mest kända litterära berättelser, som handlar om en grupp flickor från en internatskola som åker på utflykt till Hanging Rock på Alla hjärtans dag år 1900. Under utflykten försvinner några av flickorna och en omfattande räddningsoperation organiseras.\n\nLindsays bok är verkligen inlindad i magi: författarinnan hävdade att hon skrev boken under ett par intensiva veckor efter att hon drömt ihop hela berättelsen. En drömlik stämning ramar verkligen in berättelsen. Vi läste boken i svensk översättning av Maria Lundgren, den belönades med utmärkelsen Årets översättning 2022. I den här julkalendern får boken sällskap av Pentatonix version av O holy night, drömmig den också.",
+    "kuvateksti": "Omslaget till Utflykt till Hanging Rock visar tre ljusklädda flickor som tittar i en bok i skuggan av träden."
   },
-  "tekija": "",
-  "kuva": "",
-  "youtube": "",
-  "appleMusic": ""
+  "tekija": "Joan Lindsay",
+  "kirjanNimi": "Utflykt till Hanging Rock (Picnic at Hanging Rock)",
+  "kuva": "assets/luukut/20-lindsay-utflykt-till-hanging-rock.jpg",
+  "esittaja": "Pentatonix",
+  "kappaleenNimi": "O Holy Night",
+  "youtube": "https://www.youtube.com/watch?v=ReJAU2mXm8w",
+  "appleMusic": "https://music.apple.com/fi/album/o-holy-night/877653086?i=877653104"
 }
