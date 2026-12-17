@@ -60,7 +60,9 @@ const calendarDesign = (() => {
     ['Trilleri', 'Thriller', '#c65548'], ['Manipulointi', 'Manipulation', '#668489'],
     ['Kustannusmaailma', 'Förlagsvärlden', '#bd9678'], ['Idealismi', 'Idealism', '#97b2ac'],
     ['Australia', 'Australien', '#cd7753'], ['Psykologinen romaani', 'Psykologisk roman', '#91a995'],
-    ['Goottilainen kirjallisuus', 'Gotisk litteratur', '#537c78']
+    ['Goottilainen kirjallisuus', 'Gotisk litteratur', '#537c78'],
+    ['Julmys', 'Julmys', '#d65745'], ['Joulukirja', 'Julbok', '#408d83'],
+    ['Paras O helga natt', 'Bästa O helga natt', '#edb647']
   ];
   const key = value => String(value).normalize('NFC').trim().toLocaleLowerCase('fi');
   const lookup = new Map(themes.flatMap(([fi, sv, color]) => [[key(fi), color], [key(sv), color]]));

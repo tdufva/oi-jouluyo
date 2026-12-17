@@ -124,6 +124,14 @@ assert.equal((swedish.match(/class="door-quote"/g)||[]).length,2);
 assert.match(swedish,/<section class="door-share" aria-labelledby="door-share-title">/);
 assert.match(swedish,/<section class="door-share-instagram"/);
 assert.ok(!swedish.includes('<details'));
+
+// The Christmas Eve portal links to its featured book just like the other doors.
+const eve=JSON.parse(await readFile(new URL('luukut/24.json',root),'utf8'));
+context.renderDoorEntry(24,eve);
+const eveModal=nodes.get('modal-content').innerHTML;
+assert.ok(eveModal.includes('lookfor='+encodeURIComponent(eve.kirjanNimi+' '+eve.tekija)));
+assert.ok(eveModal.includes('>Sök boken i Finna</a>'));
+
 context.lang='fi'; context.renderDoorEntry(1,first);
 const finnish=nodes.get('modal-content').innerHTML;
 assert.match(finnish,/<a [^>]+>Aftonbladetissa<\/a> toukokuussa 2018/);

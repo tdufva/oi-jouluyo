@@ -11,7 +11,6 @@ const copy = {
     locked: 'Tämä luukku avautuu',
     lockedText: 'Tarina odottaa vielä omaa päiväänsä.',
     link: 'Etsi teos Finnasta ↗',
-    listen: 'Etsi laulu Finnasta ↗',
     illustration: 'Luukun kuvitus',
     openImage: 'Katso kuva suurempana',
     loading: 'Avataan luukkua…',
@@ -53,7 +52,6 @@ const copy = {
     locked: 'Den här luckan öppnas',
     lockedText: 'Berättelsen väntar på sin dag.',
     link: 'Sök boken i Finna ↗',
-    listen: 'Sök sången i Finna ↗',
     illustration: 'Luckans illustration',
     openImage: 'Visa bilden större',
     loading: 'Öppnar luckan…',
@@ -436,7 +434,7 @@ function renderDoorEntry(day, entry) {
         ${themes.length ? `<div class="door-themes">${themes.map((name, index) => `<span class="door-theme" style="--theme-color:${calendarDesign.color(canonicalThemes[index] || name)};--theme-ink:${calendarDesign.foreground(calendarDesign.color(canonicalThemes[index] || name))}">${escapeHTML(name)}</span>`).join('')}</div>` : ''}
         ${bookTitle ? `<div class="door-book"><span>${t.book}</span><strong>${escapeHTML(bookTitle)}</strong>${author ? `<span class="author">${escapeHTML(author)}</span>` : ''}</div>` : author ? `<div class="author">${escapeHTML(author)}</div>` : ''}
         <div class="door-links">
-          <a href="https://www.finna.fi/Search/Results?lookfor=${finnaQuery}&amp;type=AllFields&amp;lng=${lang}" target="_blank" rel="noopener noreferrer">${day === doorContent.total ? t.listen : t.link}</a>
+          <a href="https://www.finna.fi/Search/Results?lookfor=${finnaQuery}&amp;type=AllFields&amp;lng=${lang}" target="_blank" rel="noopener noreferrer">${t.link}</a>
           ${music ? `<a href="${escapeHTML(music)}" target="_blank" rel="noopener noreferrer">${t.music}</a>` : ''}
         </div>
       </div>

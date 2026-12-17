@@ -1,18 +1,21 @@
 {
   "fi": {
-    "otsikko": "",
-    "teema": "",
-    "teksti": "",
-    "kuvateksti": ""
+    "otsikko": "Jouluöistä parhain.",
+    "teema": "julmys, joulukirja, paras O helga natt",
+    "teksti": "Jouluaatto on täällä ja aivan kohta joulurauha. Se tietää myös laskeutumista jonkinlaiseen loppuvuoden välitilaan, jossa parasta ovat mukava sohva tai nojatuoli, hyvät konvehdit, kenties lasi viiniä ja tietenkin mukava kirja. Joulun kirja voi olla millainen vain, mutta mieluusti ei liian synkkä, mieluusti ei liian arkipäivään vievä. Toisaalta ei liian idioottimainenkaan. Sopivan viihdyttävä, sopivan jännittävä, sopivasti ajatuksen rattaita siirtävä. Siihen on omiaan Kaliane Bradleyn esikoisromaani *The Ministry of Time* (suomeksi Tammen julkaisema *Aikaministeriö*).\n\nKirja kertoo rakkaudesta ja yllättäen aikamatkustuksesta sekä niinkin jouluisesta asiasta kuin institutionaalisesta byrokratiasta. Mukana on myös jännittäviä hetkiä ja ilmastokriisiä. Juuri sopivaa jouluun 2026.\n\nJa jouluaatto ei ole mitään, jos ei kuuntele Oi jouluöistä parhainta – Jussi Björlingin laulamaa *O helga nattia*. Se on kenties maailman parhaimman tenorin tulkinta tästä hienosta laulusta.\n\nHyvää joulua! God Jul!",
+    "kuvateksti": "The Ministry of Time -kirjan nimi on ladottu värikkäillä, kolmiulotteisilla kirjaimilla tummansiniselle pohjalle."
   },
   "sv": {
-    "otsikko": "",
-    "teema": "",
-    "teksti": "",
-    "kuvateksti": ""
+    "otsikko": "Den bästa av alla julnätter.",
+    "teema": "julmys, julbok, bästa O helga natt",
+    "teksti": "Julafton är här och snart sänker sig julfriden. Det betyder också att man går in i ett slags mellanläge så här mot slutet av året, då det bästa som finns är en skön soffa eller fåtölj, goda chokladpraliner, kanske ett glas vin och förstås en trevlig bok. En julbok kan vara precis hurdan som helst, men helst inte alltför dyster, helst inte en som får en att tänka alltför mycket på vardagen. Å andra sidan inte alltför idiotisk heller. Lagom underhållande, lagom spännande, en som får tankens kugghjul att snurra så där lagom mycket. Kaliane Bradleys debutroman *The Ministry of Time* (på finska *Aikaministeriö*, utgiven av Tammi) passar alldeles utmärkt för ändamålet.\n\nBoken handlar om kärlek, om tidsresor – hör och häpna – och om något så juligt som institutionell byråkrati. Det bjuds också på spännande stunder och en dos klimatkris. Precis lagom till julen 2026.\n\nOch julafton är ingenting utan den bästa av alla helga nätter – *O helga natt* med Jussi Björling. Det är kanske världens bästa tenor som tolkar den här fina sången.\n\nHyvää joulua! God Jul!",
+    "kuvateksti": "På omslaget till The Ministry of Time står titeln i färgglada, tredimensionella bokstäver mot en mörkblå bakgrund."
   },
-  "tekija": "",
-  "kuva": "",
-  "youtube": "",
-  "appleMusic": ""
+  "tekija": "Kaliane Bradley",
+  "kirjanNimi": "The Ministry of Time",
+  "kuva": "assets/luukut/24-bradley-the-ministry-of-time.jpg",
+  "esittaja": "Jussi Björling",
+  "kappaleenNimi": "O Helga Natt",
+  "youtube": "https://www.youtube.com/watch?v=h4x-Q_Nxmhc",
+  "appleMusic": "https://music.apple.com/fi/album/o-helga-natt-o-holy-night/414438714?i=414438724"
 }
