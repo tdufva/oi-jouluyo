@@ -1,18 +1,21 @@
 {
   "fi": {
-    "otsikko": "",
-    "teema": "",
-    "teksti": "",
-    "kuvateksti": ""
+    "otsikko": "Ihmisiä, joita muistaa ja kaivata",
+    "teema": "Ahvenanmaa, Kökar, Finlandia",
+    "teksti": "Nyt on vuorossa kenties kaikkien aikojen ahvenanmaalaisin luukku! Ulla-Lena Lundbergin mestariteos *Is* saa säestyksekseen kolmen ahvenanmaalaismuusikon tulkinnan *O helga nattista*.\n\nMutta kuuleehan sen, eikö vain? Sen Ahvenanmaan luodoilta ja kareilta huokuvan karun, hiukan vaikeasti lähestyttävän mutta pohjimmiltaan sydämellisen lämmön. Rakkauden. Piiskaavat tuulet. Luonnon vääjäämättömän etenemisen. Surun, kaipauksen ja sen aivan erityisen haikeuden, joka tuntuu juurtuneen syvälle Ahvenanmaan kallioperään.\n\n*Is* oli kerrassaan upea. Harvoin mikään tarina saa minusta näin lujan otteen. Ja juuri siksi se ansaitsee rinnalleen tulkinnan, joka uskaltaa olla yhtä aikaa tunnelmallinen ja kunnioittava. Sellaisen, joka ei kiirehdi vaikeiden asioiden ohi, ei kaihda surua ja ennen kaikkea ymmärtää, että joskus suurin draama tapahtuu hiljaisuudessa.\n\nAhvenanmaa pähkinänkuoressa. Tosin mukana on huomattavasti enemmän merta, tuulta ja eksistentiaalista pimeyttä.",
+    "kuvateksti": "Is-romaanin vaaleassa kannessa on musta nahkalaukku, joka on sidottu kiinni narulla."
   },
   "sv": {
-    "otsikko": "",
-    "teema": "",
-    "teksti": "",
-    "kuvateksti": ""
+    "otsikko": "Människor att minnas och sakna",
+    "teema": "Åland, Kökar, Finlandia",
+    "teksti": "Dags för det kanske mest åländska inslaget genom tiderna! Ulla-Lena Lundbergs mästerverk *Is*, ackompanjerat av tre åländska musikers tolkning av *O helga natt*.\n\nMen visst hör man det? Den där karga, lite svårflirtade men i grunden innerliga värmen från de åländska kobbarna och skären. Kärleken. De piskande vindarna. Naturens obönhörliga framfart. Sorgen, saknaden och det där alldeles särskilda vemodet som tycks sitta djupt förankrat i den åländska berggrunden.\n\n*Is* var helt enkelt fantastisk. Det är sällan en berättelse griper tag i mig med sådan kraft. Och just därför förtjänar den också en tolkning som vågar vara både stämningsfull och respektfull. En som inte skyndar förbi det svåra, inte väjer för det sorgliga och framför allt förstår att det ibland är i tystnaden som det största dramat utspelar sig.\n\nÅland, i ett nötskal. Fast med betydligt mer hav, vind och existentiellt mörker.",
+    "kuvateksti": "På det ljusa omslaget till Is syns en svart läderväska som är ombunden med ett snöre."
   },
-  "tekija": "",
-  "kuva": "",
-  "youtube": "",
-  "appleMusic": ""
+  "tekija": "Ulla-Lena Lundberg",
+  "kirjanNimi": "Is",
+  "kuva": "assets/luukut/22-lundberg-is.jpg",
+  "esittaja": "Therese Karlsson",
+  "kappaleenNimi": "O helga natt",
+  "youtube": "https://www.youtube.com/watch?v=Zd1ZN7n28TI",
+  "appleMusic": "https://music.apple.com/fi/album/o-helga-natt/6837412721?i=6837413013"
 }

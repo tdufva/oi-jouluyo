@@ -1,0 +1,19 @@
+{
+  "checked": "2026-12-21",
+  "covers": [
+    {
+      "file": "22-lundberg-is.jpg",
+      "title": "Is",
+      "isbn": "9789100134259",
+      "page": "https://www.albertbonniersforlag.se/bocker/182070/is/",
+      "image": "https://prodbfgeneral.blob.core.windows.net/asset-storage-public/bokbilder/g/9789100134259.jpg"
+    },
+    {
+      "file": "23-asbacka-orgelbyggaren.jpg",
+      "title": "Orgelbyggaren",
+      "isbn": "9789150109931",
+      "page": "https://www.bokus.com/bok/9789150109931/orgelbyggaren/",
+      "image": "https://image.bokus.com/images/9789150109931_800x_orgelbyggaren"
+    }
+  ]
+}
