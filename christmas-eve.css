@@ -1,0 +1,121 @@
+/* A second, slightly offset dab of ink marks each of the three secrets. */
+.christmas-eve :is(#sky-star, #chimney-egg, #rose-window)::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  width: 12px;
+  height: 17px;
+  right: -2px;
+  top: 0;
+  background: linear-gradient(90deg, #fff0da 55%, #ee2e31 56%);
+  clip-path: polygon(50% 0, 62% 39%, 100% 50%, 62% 61%, 50% 100%, 38% 61%, 0 50%, 38% 39%);
+  animation: eve-glint 6s ease-in-out infinite;
+}
+.christmas-eve #chimney-egg::after { top: -12px; right: 12px; animation-delay: -2s; }
+.christmas-eve #rose-window::after { right: 7%; animation-delay: -4s; }
+@keyframes eve-glint {
+  0%, 32%, 100% { opacity: .35; transform: scale(.65); }
+  15% { opacity: 1; transform: scale(1.2) rotate(25deg); }
+}
+.eve-sparks { animation: eve-sparkle 1.15s ease-in-out infinite alternate; }
+@keyframes eve-sparkle { from { opacity: .12; } to { opacity: 1; } }
+
+/* The boots stay anchored to the lip of the chimney at every breakpoint. */
+.egg-eve-boots {
+  bottom: 100%;
+  margin-bottom: 6px;
+  left: -60%;
+  width: 220%;
+  transform-origin: 50% 100%;
+  animation: eve-stuck var(--eve-duration) ease-in-out both;
+}
+@media (max-width: 700px) { .egg-eve-boots { margin-bottom: 3px; } }
+.eve-kick {
+  transform-box: fill-box;
+  transform-origin: 75% 100%;
+  animation: eve-kick .65s ease-in-out infinite alternate;
+}
+.eve-other-boot { animation-delay: -.65s; }
+@keyframes eve-kick {
+  from { transform: rotate(21deg) scaleY(.77); }
+  to { transform: rotate(-15deg) scaleY(1.15); }
+}
+@keyframes eve-stuck {
+  0%, 100% { transform: scale(.35, 0); opacity: 0; }
+  12%, 82% { transform: scale(.93, 1.1); opacity: 1; }
+  22%, 73% { transform: scale(1, .9); }
+  40% { transform: rotate(-5deg); }
+  60% { transform: rotate(4deg); }
+  94% { transform: scale(.85, .58); opacity: 1; }
+}
+
+/* Move a roof-width track, so the flight scales without viewport calculations. */
+.egg-eve-flight { inset: -42% -2% 0; overflow: hidden; }
+.eve-crossing {
+  position: absolute;
+  top: 32%;
+  width: 100%;
+  transform: translateX(52%);
+  animation: eve-across var(--eve-duration) linear both;
+}
+.eve-crossing svg {
+  width: clamp(112px, 26%, 205px);
+  transform-origin: left center;
+  animation: eve-soar var(--eve-duration) ease-in-out both;
+}
+@keyframes eve-across {
+  0% { transform: translateX(94%); opacity: 0; }
+  8%, 90% { opacity: 1; }
+  100% { transform: translateX(2%); opacity: 0; }
+}
+@keyframes eve-soar {
+  0% { transform: translateY(-22%) scale(.06) rotate(-8deg); }
+  25% { transform: translateY(-7%) scale(.66) rotate(8deg); }
+  48% { transform: translateY(-64%) rotate(14deg); }
+  70% { transform: translateY(-75%) rotate(-5deg); }
+  87% { transform: translateY(6%) scale(.73) rotate(-12deg); }
+  100% { transform: translateY(19%) scale(.06) rotate(18deg); }
+}
+.eve-rider { animation: eve-bounce 1.05s ease-in-out infinite alternate; }
+.eve-pilot { animation-delay: -.68s; }
+@keyframes eve-bounce { to { transform: translateY(-7px) rotate(8deg); } }
+
+.egg-eve-clock {
+  top: 49.23%;
+  left: 38.38%;
+  width: clamp(100px, 23%, 184px);
+  transform: translate(-50%, -50%);
+  animation: eve-dial var(--eve-duration) ease-in-out both;
+}
+.christmas-eve .eve-rewind #rose-window::after,
+.eve-rewind #rose-window > span { visibility: hidden; }
+@keyframes eve-dial {
+  0%, 100% { transform: translate(-50%, -50%) scale(.48); opacity: 0; }
+  12%, 86% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+.eve-minute, .eve-hour {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  animation: eve-backwards 3.8s .28s cubic-bezier(.5,0,.25,1) both;
+}
+.eve-hour { --turn: -360deg; }
+.eve-minute { --turn: -1080deg; }
+@keyframes eve-backwards { to { transform: rotate(var(--turn)); } }
+.eve-tick { animation: eve-tick 1.4s ease-in-out both; }
+@keyframes eve-tick { 0% { opacity: .16; } 40% { opacity: 1; } 100% { opacity: .75; } }
+@media (prefers-reduced-motion: no-preference) {
+  .eve-rewind .door:not(.opening) .door-sparks::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: 14% 14% 2px 2px;
+    border: 2px solid #fff0da;
+    box-shadow: inset 0 0 18px #ffda99, 0 0 12px #f4c095;
+    animation: eve-light 1.25s ease-in-out calc(.35s + (24 - var(--variant)) * .125s) both;
+  }
+}
+@keyframes eve-light { 0%, 100% { opacity: 0; } 40% { opacity: .95; } }
+@media (prefers-reduced-motion: reduce) {
+  .christmas-eve :is(#sky-star, #chimney-egg, #rose-window)::after { animation: none; }
+  .eve-hour { transform: rotate(-60deg); }
+}

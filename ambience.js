@@ -35,7 +35,10 @@
   const stage=element('stage-performers'),grove=document.querySelector('.scene-grove');
   const modal=element('book-modal');
   initBookPerformers(stage,motion);
-  initHouseEggs();
+  let rewind=0, snowTime=0;
+  initHouseEggs(start=>{
+    rewind=start && settings.snow && settings.amount && !motion.matches ? 1 : 0;
+  });
   const backgroundPaused=()=>document.hidden||modal.open;
   const syncChoreography=scheduleBookChoreography(stage,motion,backgroundPaused);
   if('IntersectionObserver' in window){
@@ -51,6 +54,14 @@
 
   const canvas=element('snow-canvas'),ctx=canvas.getContext('2d',{alpha:true,desynchronized:true});
   let width=0,height=0,flakes=[],frame=0,lastTime=0,resizeFrame=0,sprites=[],spriteScale=0;
+  let eveSnow;
+  function syncSprites(){
+    if(!settings.snow||!settings.amount||backgroundPaused())return;
+    if(eveSnow===christmasEve.active && sprites.length)return;
+    eveSnow=christmasEve.active;
+    sprites=eveSnow ? christmasEve.snowSprites(spriteScale) : createKleeSnowSprites(spriteScale);
+  }
+  document.addEventListener('calendar-language',syncSprites);
   let flakeSerial=0;
   const makeFlake=()=>({x:Math.random()*width,y:Math.random()*height,r:5+Math.random()*7,fall:.3+Math.random()*.7,sway:Math.random()*Math.PI*2,sprite:flakeSerial++%80,rotation:Math.random()*Math.PI*2,spin:(Math.random()-.5)*.007});
   function resize(){
@@ -58,7 +69,7 @@
     const oldWidth=width,oldHeight=height;
     width=window.innerWidth;height=window.innerHeight;
     const scale=Math.min(window.devicePixelRatio||1,1.5);
-    if(spriteScale!==scale){sprites=createKleeSnowSprites(scale);spriteScale=scale;}
+    if(spriteScale!==scale){spriteScale=scale;sprites=[];}
     canvas.width=Math.round(width*scale);canvas.height=Math.round(height*scale);
     canvas.style.width=width+'px';canvas.style.height=height+'px';
     ctx.setTransform(scale,0,0,scale,0,0);
@@ -72,13 +83,28 @@
     if(!settings.snow||settings.amount===0||backgroundPaused()){frame=0;lastTime=0;return;}
     const delta=lastTime?Math.min((time-lastTime)/16.67,3):1;lastTime=time;
     ctx.clearRect(0,0,width,height);
+    snowTime+=delta*.01667;
+    // Ease into and out of the backwards clock. Never start a second drawing loop.
+    const lift=rewind ? Math.sin(Math.PI*rewind) : 0;
+    rewind=Math.max(0,rewind-delta*.01667/4.6);
+    const fall=(.45+settings.speed*.5)*delta*(eveSnow ? .86-3.1*lift : 1);
+    const drift=eveSnow ? Math.sin(snowTime*.8)*.22 : 0;
     for(const flake of flakes){
-      flake.y+=flake.fall*(.45+settings.speed*.5)*delta;
-      flake.x+=Math.sin(flake.sway+flake.y*.009)*.3*delta;
-      if(flake.y>height+15){flake.y=-15;flake.x=Math.random()*width;}
-      flake.rotation+=flake.spin*delta;
-      const size=flake.r*3.2;
+      flake.y+=flake.fall*fall;
+      flake.x+=(Math.sin(flake.sway+flake.y*.009)*(.3+lift)+drift)*delta;
+      if(flake.y>height+24){flake.y=-24;flake.x=Math.random()*width;}
+      if(flake.y< -24)flake.y=height+24;
+      if(flake.x>width+24)flake.x=-24;
+      if(flake.x< -24)flake.x=width+24;
+      flake.rotation+=flake.spin*delta*(1-6*lift);
+      let size=flake.r*3.2;
       ctx.save();ctx.translate(flake.x,flake.y);ctx.rotate(flake.rotation);
+      if(eveSnow){
+        const glint=(1+Math.sin(snowTime*(1.15+flake.fall)+flake.sway*3))*.5;
+        const light=flake.sprite%5<2;
+        size=flake.r*(light ? 3.3+glint*1.35 : 4);
+        ctx.globalAlpha=light ? .4+.6*glint : .48+.34*glint;
+      }
       ctx.drawImage(sprites[flake.sprite],-size/2,-size/2,size,size);
       ctx.restore();
     }
@@ -93,8 +119,11 @@
     element('snow-amount').disabled=!settings.snow;
     element('snow-speed').disabled=!settings.snow;
     if(!settings.snow||settings.amount===0||backgroundPaused()){
-      cancelAnimationFrame(frame);frame=0;lastTime=0;ctx.clearRect(0,0,width,height);
-    }else if(!frame){frame=requestAnimationFrame(draw);}
+      cancelAnimationFrame(frame);frame=0;lastTime=0;rewind=0;ctx.clearRect(0,0,width,height);
+    }else{
+      syncSprites();
+      if(!frame)frame=requestAnimationFrame(draw);
+    }
   }
   function syncScene(){
     document.documentElement.classList.toggle('scene-paused',backgroundPaused());

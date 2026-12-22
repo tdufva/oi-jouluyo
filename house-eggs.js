@@ -1,4 +1,4 @@
-function initHouseEggs() {
+function initHouseEggs(setRewind) {
   const windowButton = document.getElementById('rose-window');
   const roof = windowButton.parentElement;
   const status = document.getElementById('rose-window-status');
@@ -110,9 +110,16 @@ function initHouseEggs() {
   let lastTap = -Infinity;
   let boundWinterWindow;
   let choirAudio;
+  const regularNext = new Set();
+  let eveScene;
 
   function clearScene() {
     clearTimeout(sceneTimer);
+    if (eveScene === 'clock') {
+      house.classList.remove('eve-rewind');
+      setRewind(false);
+    }
+    eveScene = undefined;
     if (choirAudio) {
       choirAudio.pause();
       choirAudio.currentTime = 0;
@@ -130,6 +137,30 @@ function initHouseEggs() {
     scene.innerHTML = art;
     parent.append(scene);
     sceneTimer = setTimeout(clearScene, duration);
+  }
+
+  function playEve(button) {
+    if (!christmasEve.active) return false;
+    const surprise = christmasEve.surprises[button.id];
+    if (!surprise) return false;
+    // Alternate independently at each spot so all the old scenes remain reachable.
+    if (regularNext.delete(button.id)) return false;
+    regularNext.add(button.id);
+    const {name, art, duration, message} = surprise;
+    const mount = name === 'boots' ? button.parentElement : roof;
+    const top = name === 'clock' ? button.getBoundingClientRect().top : mount.getBoundingClientRect().top;
+    if (top < (name === 'clock' ? 45 : 108)) {
+      roof.scrollIntoView({block: 'center', behavior: 'instant'});
+    }
+    showArt(mount, 'eve-' + name, duration, art());
+    scene.style.setProperty('--eve-duration', duration + 'ms');
+    eveScene = name;
+    if (name === 'clock') {
+      house.classList.add('eve-rewind');
+      setRewind(true);
+    }
+    status.textContent = message[lang()];
+    return true;
   }
 
   function playWindowStars(button, isRose) {
@@ -156,6 +187,7 @@ function initHouseEggs() {
   }
 
   function playWindowScene(button) {
+    if (playEve(button)) return;
     const isRose = button === windowButton;
     const name = windowScenes[(isRose ? roseScene++ : winterScene++) % windowScenes.length];
     if (name === 'stars') {
@@ -243,7 +275,7 @@ function initHouseEggs() {
 
   for (const { button, art, mount, duration = 3600, message } of hotspots) {
     button.addEventListener('click', () => {
-      if (rescueActive) return;
+      if (rescueActive || playEve(button)) return;
       if (art === 'choir' && scene?.classList.contains('egg-choir')) {
         clearScene();
         status.textContent = ['Kuoro hiljeni.', 'Kören tystnade.'][lang()];
@@ -263,6 +295,8 @@ function initHouseEggs() {
     });
   }
   function localize() {
+    if (eveScene) clearScene();
+    if (!christmasEve.active) regularNext.clear();
     windowButton.setAttribute('aria-label', ['Ruusuikkunan jouluyllätykset', 'Rosettfönstrets julöverraskningar'][lang()]);
     const winterWindow = document.getElementById('winter-window');
     if (winterWindow && boundWinterWindow !== winterWindow) {
@@ -279,7 +313,7 @@ function initHouseEggs() {
   });
   const modal = document.getElementById('book-modal');
   new MutationObserver(() => {
-    if (modal.open && scene?.classList.contains('egg-choir')) clearScene();
+    if (modal.open && (eveScene || scene?.classList.contains('egg-choir'))) clearScene();
   }).observe(modal, { attributes: true, attributeFilter: ['open'] });
   localize();
 }
